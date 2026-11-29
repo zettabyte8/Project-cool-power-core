@@ -18,7 +18,9 @@ Add to cpc company a personal assistant companion for me for fun her main charac
 
 Add to cpc company an accountant Ai npc that tracks everything related to the CPC company - communicates with the game master to make sure the economy stays stable
 
-Add to cpc game xeno variant - starship troopers storyline playing out in background
+Add to cpc horizons unbound game xeno variant - starship troopers storyline playing out in background
+
+Add to cpc horizons unbound game - characters claude.ai and Claudia ai for player to interact with and use their services - basically for all the interactive ai systems when the game establishes the connect to each ai it informs the ai that it's connecting via it's in game character (can establish an agreed upon sub language for ai control of Its in game Avatar kinda like a css list) 
 
 -- 
 
@@ -26,7 +28,7 @@ CPC Coin:
 
 --
 
-Add venice.ai Diem coin staking to earn daily interest to cycle back into the cpc coin system - gain ai credits
+Add venice.ai Diem coin staking to earn daily interest to cycle back into the cpc coin system - gain ai credits use credits for cpc r&d and other high compute needs
 
 --
 
