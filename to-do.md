@@ -18,6 +18,8 @@ Add to cpc company a personal assistant companion for me for fun her main charac
 
 Add to cpc company an accountant Ai npc that tracks everything related to the CPC company - communicates with the game master to make sure the economy stays stable
 
+Add to cpc game xeno variant - starship troopers storyline playing out in background
+
 -- 
 
 CPC Coin:

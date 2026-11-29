@@ -1,0 +1,31 @@
+# REV 6.3 — CHANGES IMPLEMENTED
+
+## D16 — Altitude booster power corrected
+65 W at 1,500 m, 200 W at 4,400 m, replacing the 14 W claim.
+Derivation: Q·ΔP/η, 180 L/min, 60% efficiency.
+
+## D17 — Altitude bypass no longer default
+Above ~3,000 m the boosted bypass exceeds the engine-mode draw.
+Altitude tier default becomes engine mode; bypass is a low-altitude
+optimum only.
+
+## D18 — Water recoveries marked optimistic
+86% at 3,000 m, 103% at 4,400 m. Mist loading must be quantified
+before the 4,400 m column is quoted. 60–75% is the realistic band.
+
+## D19 — CR unified
+Single band 14.5–22:1. Altitude uses 20.5:1 as the high end, not a
+separate value. 16.5:1 and 18:1 retired as distinct setpoints.
+
+## D20 — PDRC adopted
+BaSO4 / PVDF-HFP, condenser shroud only, 10–15° zenith tilt, hot
+zones left in aerogel and low-e foil. Wind cowl and water loop as
+alternatives per site.
+
+## Altitude parasitic table, W
+| Altitude | Bypass | Engine | Water |
+|---|---|---|---|
+| Sea level | 19 | 220 | 0.38 L/h |
+| 1,500 m | 84 | 285 | 0.44 L/h |
+| 3,000 m | 150 | 350 | 0.26 L/h |
+| 4,400 m | 219 | 420 | 0.15 L/h |
