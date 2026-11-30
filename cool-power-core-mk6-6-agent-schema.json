@@ -1,0 +1,47 @@
+{
+  "system_name": "Cool Power Core (CPC-Mk6.6)",
+  "revision": "Mk6.6",
+  "iteration_number": 40,
+  "cumulative_verified_equations": 160,
+  "governance_mandate": {
+    "purpose": "Strict anthropogenic waste elimination and industrial/military pollution remediation",
+    "virgin_biomass_lockout": "ERR-P05 optical LIBS + moisture gate (<10 ms hardware halt on live chlorophyll/timber)"
+  },
+  "track_a_military_fob_12_pod": {
+    "pods": 12,
+    "operating_hours_yr": 8000,
+    "composite_lhv_mj_kg": 17.49,
+    "acoustic_signature_dba_7m": 46.5,
+    "external_skin_temp_c_max": 48.0,
+    "net_power_kw_ac": 5.68,
+    "annual_power_mwh": 45.44,
+    "annual_potable_water_liters": 28440.0,
+    "waste_remediated_tonnes_yr": 34.62,
+    "convoy_jp8_displaced_liters_yr": 14658.0,
+    "co2e_abated_tonnes_yr": 118.45,
+    "turnkey_capex_usd": 52700.0,
+    "annual_net_savings_usd": 103142.0,
+    "simple_payback_years": 0.51
+  },
+  "track_b_steel_mill_60_pod": {
+    "pods": 60,
+    "operating_hours_yr": 8400,
+    "coanda_static_draw_kpa": -0.2,
+    "composite_lhv_mj_kg": 22.02,
+    "net_power_kw_ac": 28.99,
+    "annual_power_mwh": 243.49,
+    "annual_di_water_liters": 111459.6,
+    "waste_remediated_tonnes_yr": 148.62,
+    "inert_aggregate_recovered_tonnes_yr": 21.4,
+    "co2e_abated_tonnes_yr": 412.8,
+    "turnkey_capex_usd": 200000.0,
+    "annual_net_value_usd": 143107.0,
+    "simple_payback_years": 1.4
+  },
+  "verified_equations_mk6_6": {
+    "M-157": "Track A 12-Pod FOB: 34.62 metric tons/yr burn-pit waste remediated; 28,440.0 L/yr WHO potable water",
+    "M-158": "Track A 12-Pod FOB: 5.68 kW AC (45.44 MWh/yr); 14,658 L/yr convoy JP-8 displaced; 0.51 yr simple payback",
+    "M-159": "Track B 60-Pod Steel Skid: 28.99 kW AC (243.49 MWh/yr); 148.62 metric tons/yr oily scale/plastics remediated",
+    "M-160": "Track B 60-Pod Steel Skid: 111,459.6 L/yr zero-TDS DI water; 412.80 t CO2e/yr abated; 1.40 yr simple payback"
+  }
+}

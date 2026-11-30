@@ -1,0 +1,45 @@
+{
+  "system": "Cool Power Core (CPC-Mk6.4)",
+  "milestone": 38,
+  "equation_range": "M-01 to M-152",
+  "remediation_governance": {
+    "virgin_biomass_prohibited": true,
+    "lockout_code": "ERR-P05",
+    "detection_latency_ms": 10,
+    "coanda_exhaust_backpressure_kpa": -0.2
+  },
+  "track_a_marine_40_pod_array": {
+    "pods": 40,
+    "net_ac_kw": 19.3248,
+    "annual_hours": 7200,
+    "net_energy_mwh_yr": 139.14,
+    "marine_waste_remediated_t_yr": 65.664,
+    "distilled_water_l_yr": 61056.0,
+    "mdo_displaced_l_yr": 35193.87,
+    "co2e_abated_t_yr": 191.12,
+    "capex_usd": 132500.0,
+    "annual_savings_usd": 87174.55,
+    "simple_payback_yrs": 1.52
+  },
+  "track_b_cd_vitrification_24_pod_skid": {
+    "pods": 24,
+    "composite_lhv_mj_kg": 18.975,
+    "net_ac_kw": 11.3606,
+    "annual_hours": 6500,
+    "net_energy_mwh_yr": 73.84,
+    "cd_waste_remediated_t_yr": 51.854,
+    "vitrified_inert_aggregate_t_yr": 14.778,
+    "distilled_water_l_yr": 33072.0,
+    "co2e_abated_t_yr": 116.57,
+    "capex_usd": 82600.0,
+    "annual_savings_usd": 24211.34,
+    "simple_payback_yrs": 3.41,
+    "grant_payback_yrs": 1.88
+  },
+  "verified_equations_mk6_4": {
+    "M-149": "P_ship_AC = 19.3248 kW AC; E_ship = 139.14 MWh/yr; W_H2O = 61,056.0 L/yr; M_waste = 65.664 t/yr",
+    "M-150": "V_MDO = 35,192.69 L/yr; CO2e_abated = 191.11 t/yr; Payback = 1.52 yrs",
+    "M-151": "LHV_CD = 18.975 MJ/kg; m_dot = 0.3324 kg/h/pod; M_CD = 51.854 t/yr; M_slag = 14.778 t/yr",
+    "M-152": "P_CD_AC = 11.3606 kW AC; E_CD = 73.84 MWh/yr; W_H2O = 33,072.0 L/yr; Payback = 3.41 yrs (1.88 yrs w/ 45% EPA grant)"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": "CPC-Mk7.1-2026.11",
+  "system_name": "Cool Power Core (CPC-Mk7.1) \u2014 Green Methanol E-Fuel & DAC Mineral Carbonation Suite",
+  "governance_lockout": {
+    "policy": "STRICT_REMEDIATION_ONLY_NO_VIRGIN_ECOSYSTEM_DESTRUCTION",
+    "fault_code": "ERR-P05",
+    "response_time_ms": 10,
+    "sensors": [
+      "Optical_LIBS_Spectrometer",
+      "NIR_Moisture_Chlorophyll_Gate"
+    ]
+  },
+  "track_a_green_methanol_skid": {
+    "pods": 48,
+    "annual_hours": 8400.0,
+    "composite_lhv_mj_kg": 26.58,
+    "waste_remediated_t_yr": 95.676,
+    "methanol_yield_l_yr": 65537.9,
+    "net_ac_power_kw": 7.4957,
+    "annual_electricity_mwh": 62.96,
+    "distilled_water_l_yr": 85478.4,
+    "co2e_abated_t_yr": 353.28,
+    "net_capex_usd": 98340.0,
+    "net_annual_value_usd": 121096.03,
+    "simple_payback_yr": 0.81
+  },
+  "track_b_dac_mineral_carbonation_skid": {
+    "pods": 32,
+    "annual_hours": 8400.0,
+    "composite_lhv_mj_kg": 19.536,
+    "tailings_plastic_remediated_t_yr": 86.782,
+    "dac_co2_mineralized_t_yr": 124.32,
+    "inert_carbonate_aggregate_t_yr": 267.29,
+    "net_ac_power_kw": 8.5107,
+    "annual_electricity_mwh": 71.49,
+    "distilled_water_l_yr": 56985.6,
+    "total_co2e_abated_t_yr": 335.87,
+    "net_capex_usd": 69960.0,
+    "net_annual_value_usd": 55346.75,
+    "simple_payback_yr": 1.26
+  },
+  "verified_equations": [
+    {
+      "id": "M-177",
+      "verified": true,
+      "waste_t_yr": 95.676,
+      "meoh_l_yr": 65537.9
+    },
+    {
+      "id": "M-178",
+      "verified": true,
+      "net_kw_ac": 7.4957,
+      "payback_yr": 0.81
+    },
+    {
+      "id": "M-179",
+      "verified": true,
+      "dac_co2_t_yr": 124.32,
+      "aggregate_t_yr": 267.29
+    },
+    {
+      "id": "M-180",
+      "verified": true,
+      "net_kw_ac": 8.5107,
+      "payback_yr": 1.26
+    }
+  ],
+  "total_milestones": 45,
+  "total_verified_equations": 180,
+  "lineage": [
+    {
+      "rev": "Mk0",
+      "milestone": "Water-only baseline audit (-47.0 W deficit; 2,379.9 W bulk splitting ceiling)",
+      "equations": "M-01..M-04"
+    },
+    {
+      "rev": "Mk1",
+      "milestone": "90\u00b0C exhaust preheating (-68.23% cavitation drop) + 50 Hz opposed-piston core",
+      "equations": "M-05..M-08"
+    },
+    {
+      "rev": "Mk2",
+      "milestone": "Dual-mode solid/powder fuel (Mode A slow pyrolysis + Mode B 25 \u00b5m micro-mill)",
+      "equations": "M-09..M-12"
+    },
+    {
+      "rev": "Mk3.0",
+      "milestone": "Earth/Mars/Lunar multi-fuel matrix + oxy-fuel CO2/H2O thermal dilution",
+      "equations": "M-13..M-16"
+    },
+    {
+      "rev": "Mk3.1",
+      "milestone": "15 W waste-heat pelletizer + 33.6 kV Al2O3/quartz dielectric stack + cold-start",
+      "equations": "M-17..M-20"
+    },
+    {
+      "rev": "Mk3.2",
+      "milestone": "Baseline vs. efficiency gains (+45.6% rel. gain; 64.21% CHPW) + global impact",
+      "equations": "M-21..M-24"
+    },
+    {
+      "rev": "Mk3.3",
+      "milestone": "Remediation-first mandate (ERR-P05 lockout) + mineral rock fuels (<600\u00b0C cap)",
+      "equations": "M-25..M-28"
+    },
+    {
+      "rev": "Mk3.4",
+      "milestone": "Zero-backpressure (-0.20 kPa) Coand\u0103 exhaust coupling for trucks/rail/ships/kilns",
+      "equations": "M-29..M-31"
+    },
+    {
+      "rev": "Mk3.5",
+      "milestone": "Clamp-on Coand\u0103 CAD collar, fleet ROI (0.90\u20132.69 yr PB) & EPA/IMO compliance",
+      "equations": "M-32..M-35"
+    },
+    {
+      "rev": "Mk3.6",
+      "milestone": "5 standardized remediation pellet recipes + 8-gate FAT + OpenSCAD pelletizer",
+      "equations": "M-36..M-39"
+    },
+    {
+      "rev": "Mk3.7",
+      "milestone": "25,000-hr wear schedule ($0.0140/hr) + fault matrix + OpenSCAD retort/mill",
+      "equations": "M-40..M-43"
+    },
+    {
+      "rev": "Mk3.8",
+      "milestone": "10-subsystem 21.60 kg master pod assembly + 7.83 kg field spare-parts kit",
+      "equations": "M-44..M-47"
+    },
+    {
+      "rev": "Mk3.9",
+      "milestone": "C++17 100 Hz predictive ECU firmware + 50-pod 20-ft ISO micro-plant",
+      "equations": "M-48..M-51"
+    },
+    {
+      "rev": "Mk4.0",
+      "milestone": "33.6 kV ZVS Royer PCB BOM ($132) + Python HIL simulator + 100-host cohort",
+      "equations": "M-52..M-55"
+    },
+    {
+      "rev": "Mk4.1",
+      "milestone": "IPC-2221B HV routing + Seattle/Tacoma port pilot + technician LOTO manual",
+      "equations": "M-56..M-58"
+    },
+    {
+      "rev": "Mk4.2",
+      "milestone": "KiCad 8 4-layer PCB (104 mm slotted creepage) + EPA grant & carbon ledger",
+      "equations": "M-59..M-63"
+    },
+    {
+      "rev": "Mk4.3",
+      "milestone": "RS-274X Gerber fab pack + FastAPI ECDSA Merkle ledger + 10-unit RFQ ($1,237.50)",
+      "equations": "M-64..M-68"
+    },
+    {
+      "rev": "Mk4.4",
+      "milestone": "Python SCPI automated QA bench (28 min/pod) + utility patent disclosure",
+      "equations": "M-69..M-72"
+    },
+    {
+      "rev": "Mk4.5",
+      "milestone": "Formal PCT/USPTO patent (Ref. 100\u2013146) + interactive HTML/JS fleet portal",
+      "equations": "M-73..M-76"
+    },
+    {
+      "rev": "Mk4.6",
+      "milestone": "Investor pitch deck (.pptx) + Coand\u0103 CFD & 33.6 kV plasma kinetics + Seattle pilot",
+      "equations": "M-77..M-80"
+    },
+    {
+      "rev": "Mk4.7",
+      "milestone": "ISO 9001/AS9100 work instructions + 208-pod EPA/DOE grant + exergy whitepaper",
+      "equations": "M-81..M-84"
+    },
+    {
+      "rev": "Mk4.8",
+      "milestone": "Contract manufacturer onboarding (500-unit COGS $1,092.82) + 10-pod Lunar ISRU",
+      "equations": "M-85..M-88"
+    },
+    {
+      "rev": "Mk4.9",
+      "milestone": "ISO 14040 LCA (11.73-day carbon payback, 88.82x EROI) + maritime commissioning",
+      "equations": "M-89..M-92"
+    },
+    {
+      "rev": "Mk5.0",
+      "milestone": "ABS/DNV marine type-approval dossier + 50-pod municipal leachate micro-plant",
+      "equations": "M-93..M-96"
+    },
+    {
+      "rev": "Mk5.1",
+      "milestone": "ATEX/MSHA 20-pod coal-spoil/AMD mining skid + 100-pod IEEE 1547 port microgrid",
+      "equations": "M-97..M-100"
+    },
+    {
+      "rev": "Mk5.2",
+      "milestone": "4-pod MIL-STD-810H disaster trailer + 12-pod ag mulch & brackish desalination",
+      "equations": "M-101..M-104"
+    },
+    {
+      "rev": "Mk5.3",
+      "milestone": "30-pod island seawater/ghost-net microgrid + 20-pod airport GSE apron skid",
+      "equations": "M-105..M-108"
+    },
+    {
+      "rev": "Mk5.4",
+      "milestone": "40-pod data-center e-waste/heat skid + 25-pod WWTP biosolids/PFAS module",
+      "equations": "M-109..M-112"
+    },
+    {
+      "rev": "Mk5.5",
+      "milestone": "16-pod hospital RMW sterilization skid + 10-pod wildfire deadfall-slash trailer",
+      "equations": "M-113..M-116"
+    },
+    {
+      "rev": "Mk5.6",
+      "milestone": "24-pod offshore oil-rig bilge-sludge skid + 100k-pod master compendium",
+      "equations": "M-117..M-120"
+    },
+    {
+      "rev": "Mk5.7",
+      "milestone": "50-pod cement/steel kiln flue-gas skid + 6-pod spacecraft closed-loop ECLSS",
+      "equations": "M-121..M-124"
+    },
+    {
+      "rev": "Mk5.8",
+      "milestone": "32-pod textile microfiber/dye-house skid + 18-pod oilfield flare/brine module",
+      "equations": "M-125..M-128"
+    },
+    {
+      "rev": "Mk5.9",
+      "milestone": "28-pod brewery spent-grain/CIP skid + 36-pod automotive shredder/tire skid",
+      "equations": "M-129..M-132"
+    },
+    {
+      "rev": "Mk6.0",
+      "milestone": "30-pod pulp/paper reject-fiber skid + 100k-pod unified equation handbook",
+      "equations": "M-133..M-136"
+    },
+    {
+      "rev": "Mk6.1",
+      "milestone": "24-pod semiconductor fab PFC/UPW skid + 20-pod Arctic permafrost CHP plant",
+      "equations": "M-137..M-140"
+    },
+    {
+      "rev": "Mk6.2",
+      "milestone": "20-pod chemical/API solvent skid + 8-pod railroad shunting hybrid retrofit",
+      "equations": "M-141..M-144"
+    },
+    {
+      "rev": "Mk6.3",
+      "milestone": "Regional 10k-pod/yr assembly hub & 3-tier IP licensing + 100k-pod benchmark",
+      "equations": "M-145..M-148"
+    },
+    {
+      "rev": "Mk6.4",
+      "milestone": "40-pod heavy marine container-ship ISO array + 24-pod C&D waste vitrification",
+      "equations": "M-149..M-152"
+    },
+    {
+      "rev": "Mk6.5",
+      "milestone": "250k-pod planetary benchmark + turnkey 150-pod port/municipal procurement RFP",
+      "equations": "M-153..M-156"
+    },
+    {
+      "rev": "Mk6.6",
+      "milestone": "12-pod tactical military FOB burn-pit replacement + 60-pod steel-mill EAF skid",
+      "equations": "M-157..M-160"
+    },
+    {
+      "rev": "Mk6.7",
+      "milestone": "48-pod glass/aluminum smelter SPL skid + 16-pod subterranean TBM tunnel skid",
+      "equations": "M-161..M-164"
+    },
+    {
+      "rev": "Mk6.8",
+      "milestone": "300k-pod planetary benchmark + 20-pod commercial aquaculture RAS bio-skid",
+      "equations": "M-165..M-168"
+    },
+    {
+      "rev": "Mk6.9",
+      "milestone": "24-pod dairy/poultry farm bio-skid + 36-pod urban EV charging & litter kiosk",
+      "equations": "M-169..M-172"
+    },
+    {
+      "rev": "Mk7.0",
+      "milestone": "400k-pod planetary benchmark + 60-pod Fischer-Tropsch SAF syngas precursor skid",
+      "equations": "M-173..M-176"
+    },
+    {
+      "rev": "Mk7.1",
+      "milestone": "48-pod Green Methanol marine e-fuel skid + 32-pod DAC & mineral carbonation",
+      "equations": "M-177..M-180"
+    }
+  ]
+}

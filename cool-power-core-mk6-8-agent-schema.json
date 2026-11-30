@@ -1,0 +1,266 @@
+{
+  "schema_version": "CPC-Mk6.8-Master-RAS",
+  "revision": "Mk6.8",
+  "milestone_number": 42,
+  "total_verified_equations": 168,
+  "governance_lockouts": {
+    "ERR_P05_virgin_biomass_lockout_ms": 10,
+    "zero_backpressure_limit_kPa": 0.0,
+    "dioxin_furan_limit_ng_TEQ_Nm3": 0.01
+  },
+  "planetary_benchmark_300k_pods_25k_hr": {
+    "pods": 300000,
+    "lifespan_hours": 25000,
+    "clean_energy_GWh": 3675.0,
+    "distilled_water_million_liters": 2475.0,
+    "waste_remediated_metric_tons": 2512500,
+    "co2e_abated_metric_tons": 7350000
+  },
+  "ras_aquaculture_skid_20_pods": {
+    "pods": 20,
+    "operating_hours_yr": 8400,
+    "composite_LHV_MJ_kg": 20.89,
+    "net_power_kW_ac": 9.4672,
+    "annual_energy_MWh": 79.52,
+    "waste_remediated_tonnes_yr": 50.72,
+    "sterile_water_liters_yr": 76776.0,
+    "ca_phosphate_fertilizer_tonnes_yr": 5.68,
+    "net_annual_savings_usd": 31414.84,
+    "payback_years_net_grant": 1.37,
+    "payback_years_gross": 2.28
+  },
+  "verified_equations_M165_M168": [
+    {
+      "id": "M-165",
+      "value": "3675.00 GWh, 2475.00 ML",
+      "verified": true
+    },
+    {
+      "id": "M-166",
+      "value": "2512500 t waste, 7350000 t CO2e",
+      "verified": true
+    },
+    {
+      "id": "M-167",
+      "value": "20.890 MJ/kg, 9.467 kW AC, 50.72 t/yr",
+      "verified": true
+    },
+    {
+      "id": "M-168",
+      "value": "76776.0 L/yr, 5.68 t/yr, 1.37 yr payback",
+      "verified": true
+    }
+  ],
+  "lineage_summary": [
+    {
+      "rev": "Mk0",
+      "title": "Baseline Water-Only Thermodynamic Audit",
+      "equations": "M-01..M-15"
+    },
+    {
+      "rev": "Mk1.0",
+      "title": "Composite Carbonaceous Pellet Integration",
+      "equations": "M-16..M-19"
+    },
+    {
+      "rev": "Mk2.0",
+      "title": "Field Multi-Fuel & Off-World Mars/Lunar Variant",
+      "equations": "M-20..M-23"
+    },
+    {
+      "rev": "Mk3.0",
+      "title": "15 W On-The-Fly Waste-Heat Pelletizer & Oxy-Fuel",
+      "equations": "M-24..M-27"
+    },
+    {
+      "rev": "Mk3.1",
+      "title": "CAD Tolerances, 33.6 kV Dielectric & Cold-Start",
+      "equations": "M-28..M-31"
+    },
+    {
+      "rev": "Mk3.2",
+      "title": "AI-Verifiable Math Audit & Global Impact Benchmark",
+      "equations": "M-32..M-35"
+    },
+    {
+      "rev": "Mk3.3",
+      "title": "Remediation-First Mandate & Mineral Rock Fuels",
+      "equations": "M-36..M-39"
+    },
+    {
+      "rev": "Mk3.4",
+      "title": "Non-Disruptive Fleet & Industrial Exhaust Coupling",
+      "equations": "M-40..M-43"
+    },
+    {
+      "rev": "Mk3.5",
+      "title": "Mechanical Retrofit CAD, Fleet ROI & Compliance",
+      "equations": "M-44..M-47"
+    },
+    {
+      "rev": "Mk3.6",
+      "title": "Pellet Master Spec, 8-Gate FAT & OpenSCAD Hardware",
+      "equations": "M-48..M-51"
+    },
+    {
+      "rev": "Mk3.7",
+      "title": "25,000-Hr Wear Schedule, Fault Matrix & Retort CAD",
+      "equations": "M-52..M-55"
+    },
+    {
+      "rev": "Mk3.8",
+      "title": "Master 3D Assembly CAD & 25k-Hr Field Service Kit",
+      "equations": "M-56..M-59"
+    },
+    {
+      "rev": "Mk3.9",
+      "title": "C++17 Predictive ECU Firmware & 50-Pod Micro-Plant",
+      "equations": "M-60..M-63"
+    },
+    {
+      "rev": "Mk4.0",
+      "title": "33.6 kV ZVS PCB BOM, HIL Simulator & 100-Host Pilot",
+      "equations": "M-64..M-67"
+    },
+    {
+      "rev": "Mk4.1",
+      "title": "IPC-2221B HV PCB Routing, Port Pilot & LOTO SOP",
+      "equations": "M-68..M-71"
+    },
+    {
+      "rev": "Mk4.2",
+      "title": "KiCad 8 Board Layout, EPA Grant & Merkle Ledger",
+      "equations": "M-72..M-75"
+    },
+    {
+      "rev": "Mk4.3",
+      "title": "Gerber Fabrication Pack, FastAPI Ledger & RFQ",
+      "equations": "M-76..M-79"
+    },
+    {
+      "rev": "Mk4.4",
+      "title": "SCPI QA Bench Script, Utility Patent & Fleet Portal",
+      "equations": "M-80..M-83"
+    },
+    {
+      "rev": "Mk4.5",
+      "title": "Formal PCT/USPTO Patent & Interactive HTML Portal",
+      "equations": "M-84..M-87"
+    },
+    {
+      "rev": "Mk4.6",
+      "title": "Investor Pitch Deck, CFD/Plasma Kinetics & Corridor",
+      "equations": "M-88..M-91"
+    },
+    {
+      "rev": "Mk4.7",
+      "title": "ISO 9001 Work Instructions, Grant Vol & Exergy Paper",
+      "equations": "M-92..M-95"
+    },
+    {
+      "rev": "Mk4.8",
+      "title": "Contract Manufacturer Pack, ISRU Grid & Public FAQ",
+      "equations": "M-96..M-99"
+    },
+    {
+      "rev": "Mk4.9",
+      "title": "ISO 14040 Cradle-to-Grave LCA & Maritime/Rail SOP",
+      "equations": "M-100..M-103"
+    },
+    {
+      "rev": "Mk5.0",
+      "title": "ABS/DNV Marine Type-Approval & Municipal Study",
+      "equations": "M-104..M-107"
+    },
+    {
+      "rev": "Mk5.1",
+      "title": "ATEX/MSHA Mining Skid & IEEE 1547 Port Microgrid",
+      "equations": "M-108..M-111"
+    },
+    {
+      "rev": "Mk5.2",
+      "title": "Air-Droppable Disaster Hospital & Ag-Mulch Skid",
+      "equations": "M-112..M-115"
+    },
+    {
+      "rev": "Mk5.3",
+      "title": "Island Coastal Microgrid & Airport GSE Apron Skid",
+      "equations": "M-116..M-119"
+    },
+    {
+      "rev": "Mk5.4",
+      "title": "Data-Center Heat/E-Waste & WWTP Biosolids Module",
+      "equations": "M-120..M-123"
+    },
+    {
+      "rev": "Mk5.5",
+      "title": "Hospital Regulated Medical Waste & Wildfire Trailer",
+      "equations": "M-124..M-127"
+    },
+    {
+      "rev": "Mk5.6",
+      "title": "Offshore Oil-Rig Bilge-Sludge & Master Compendium",
+      "equations": "M-128..M-131"
+    },
+    {
+      "rev": "Mk5.7",
+      "title": "Cement/Steel Kiln Skid & Spacecraft ECLSS Core",
+      "equations": "M-132..M-135"
+    },
+    {
+      "rev": "Mk5.8",
+      "title": "Textile Microfiber Skid & Oilfield Flare-Gas Module",
+      "equations": "M-136..M-139"
+    },
+    {
+      "rev": "Mk5.9",
+      "title": "Brewery Spent-Grain Skid & Auto Shredder (ASR) Unit",
+      "equations": "M-140..M-143"
+    },
+    {
+      "rev": "Mk6.0",
+      "title": "Pulp/Paper Reject-Fiber Skid & Unified Handbook",
+      "equations": "M-144..M-147"
+    },
+    {
+      "rev": "Mk6.1",
+      "title": "Semiconductor Fab PFC/UPW & Arctic Permafrost CHP",
+      "equations": "M-148..M-151"
+    },
+    {
+      "rev": "Mk6.2",
+      "title": "Bulk-API Pharma Solvent & Rail Shunting Hybrid",
+      "equations": "M-152..M-155"
+    },
+    {
+      "rev": "Mk6.3",
+      "title": "Consolidated Whitepaper & Regional Franchise Playbook",
+      "equations": "M-156..M-159"
+    },
+    {
+      "rev": "Mk6.4",
+      "title": "Heavy Marine Container-Ship & C&D Vitrification Skid",
+      "equations": "M-160..M-163"
+    },
+    {
+      "rev": "Mk6.5",
+      "title": "Master Whitepaper (250k Pods) & Municipal RFP",
+      "equations": "M-164..M-165"
+    },
+    {
+      "rev": "Mk6.6",
+      "title": "Military FOB Microgrid & Steel-Mill EAF Skid",
+      "equations": "M-166..M-167"
+    },
+    {
+      "rev": "Mk6.7",
+      "title": "Glass/Aluminum Smelter Skid & TBM Tunnel Scrubber",
+      "equations": "M-161..M-164*"
+    },
+    {
+      "rev": "Mk6.8",
+      "title": "Master Compendium (168 Eqs) & RAS Aquaculture Skid",
+      "equations": "M-165..M-168"
+    }
+  ]
+}

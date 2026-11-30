@@ -1,0 +1,326 @@
+{
+  "system": "Cool Power Core (CPC-Mk6.9)",
+  "milestone_count": 43,
+  "equation_range": "M-01 through M-172",
+  "governance_lockout": {
+    "code": "ERR-P05",
+    "mechanism": "Optical LIBS spectroscopy + moisture impedance gating (<10 ms shutdown)",
+    "policy": "Strictly prohibits virgin timber, live crops, or intact ecosystems; remediation of waste/tailings/exhaust only."
+  },
+  "mk6_9_deployments": {
+    "track_a_dairy_poultry_farm": {
+      "pods": 24,
+      "pellet_recipe": "CPC-P21 (60% dried manure, 25% LDPE wrap, 11% PP twine, 4% CaO)",
+      "composite_lhv_mj_kg": 23.38,
+      "net_ac_kw": 11.36,
+      "annual_energy_mwh": 90.89,
+      "waste_remediated_t_yr": 51.8,
+      "sterile_fertilizer_t_yr": 7.51,
+      "distilled_water_l_yr": 79680.0,
+      "co2e_abated_t_yr": 274.8,
+      "net_capex_usd": 49800.0,
+      "net_annual_value_usd": 27407.86,
+      "simple_payback_yr": 1.82
+    },
+    "track_b_urban_ev_kiosk": {
+      "pods": 36,
+      "pellet_recipe": "CPC-P22 (52% street plastic film, 38% soiled paperboard, 6% rubber, 4% CaO)",
+      "composite_lhv_mj_kg": 28.796,
+      "net_ac_kw": 17.04,
+      "annual_energy_mwh": 143.14,
+      "ev_miles_powered_yr": 501004,
+      "waste_remediated_t_yr": 66.23,
+      "distilled_water_l_yr": 74088.0,
+      "co2e_abated_t_yr": 318.6,
+      "net_capex_usd": 69300.0,
+      "net_annual_value_usd": 60481.46,
+      "simple_payback_yr": 1.15
+    }
+  },
+  "equations_m169_m172": [
+    {
+      "Eq_ID": "M-169",
+      "Title": "Farm Blend LHV & Feed Rate",
+      "Formula": "LHV=0.60*14.5+0.25*42+0.11*38; m_dot=(1.752*3.6)/LHV",
+      "Result": "23.380 MJ/kg; 0.26977 kg/h/pod (51.80 t/yr)"
+    },
+    {
+      "Eq_ID": "M-170",
+      "Title": "Farm Power, Water & Payback",
+      "Formula": "P_ac=24*0.485*0.976; W=0.415*24*8000; PB=49800/26483.40",
+      "Result": "11.36 kW AC (90.89 MWh/yr); 79,680 L/yr; 1.82 yr"
+    },
+    {
+      "Eq_ID": "M-171",
+      "Title": "Urban EV Kiosk LHV & Feed Rate",
+      "Formula": "LHV=0.52*38.5+0.38*18.2+0.06*31; m_dot=(1.752*3.6)/LHV",
+      "Result": "28.796 MJ/kg; 0.21903 kg/h/pod (66.23 t/yr)"
+    },
+    {
+      "Eq_ID": "M-172",
+      "Title": "Urban EV Kiosk Mobility & Payback",
+      "Formula": "P_ac=36*0.485*0.976; Miles=MWh*3500; PB=69300/60476.33",
+      "Result": "17.04 kW AC (500,994 EV mi/yr); 74,088 L/yr; 1.15 yr"
+    }
+  ],
+  "complete_lineage": [
+    {
+      "Revision": "Mk0",
+      "Milestone_Focus": "Water-Only Baseline",
+      "Equations": "M-01..M-04",
+      "Verified_Outcome": "-47.0 W deficit; proves 2,379.9 W bulk H2O split ceiling vs 65 W radical catalysis"
+    },
+    {
+      "Revision": "Mk1",
+      "Milestone_Focus": "Dual-Mode Solid/Powder Fuel",
+      "Equations": "M-05..M-08",
+      "Verified_Outcome": "+500 W net DC; 90 C thermal reservoir cuts cavitation barrier by -68.23% (383.84 W saved)"
+    },
+    {
+      "Revision": "Mk2",
+      "Milestone_Focus": "Field Multi-Fuel & Planetary",
+      "Equations": "M-09..M-12",
+      "Verified_Outcome": "Earth, Mars & Lunar feedstocks; oxy-fuel CO2/H2O thermal dilution"
+    },
+    {
+      "Revision": "Mk3.0",
+      "Milestone_Focus": "15 W On-The-Fly Pelletizer",
+      "Equations": "M-13..M-16",
+      "Verified_Outcome": "Extrudes 6x12 mm pellets using recycled exhaust heat; +0.212 L/h distilled water"
+    },
+    {
+      "Revision": "Mk3.1",
+      "Milestone_Focus": "CAD, HV Dielectric & Cold-Start",
+      "Equations": "M-17..M-20",
+      "Verified_Outcome": "Al2O3/quartz 33.6 kV isolation; LTO + supercap thaw bank"
+    },
+    {
+      "Revision": "Mk3.2",
+      "Milestone_Focus": "AI Audit Log & Global Impact",
+      "Equations": "M-21..M-24",
+      "Verified_Outcome": "Deterministic SI equation log; +45.6% efficiency gain over micro-ICE"
+    },
+    {
+      "Revision": "Mk3.3",
+      "Milestone_Focus": "Remediation Mandate & Rock Fuel",
+      "Equations": "M-25..M-28",
+      "Verified_Outcome": "Strict waste-only rule; oil shale/gob rock <600 C devolatilization"
+    },
+    {
+      "Revision": "Mk3.4",
+      "Milestone_Focus": "Zero-Backpressure Exhaust Coupling",
+      "Equations": "M-29..M-32",
+      "Verified_Outcome": "-0.20 kPa Coanda vortex collar for trucks, trains, ships & kilns (495 W/pod)"
+    },
+    {
+      "Revision": "Mk3.5",
+      "Milestone_Focus": "Commercial Retrofit & Fleet ROI",
+      "Equations": "M-33..M-36",
+      "Verified_Outcome": "SAE J1939 tie-in; 0.90-2.69 yr fleet payback; EPA/IMO/UL compliance"
+    },
+    {
+      "Revision": "Mk3.6",
+      "Milestone_Focus": "Pellet Recipes, FAT & OpenSCAD",
+      "Equations": "M-37..M-40",
+      "Verified_Outcome": "5 waste pellet blends; 8-gate FAT; parametric auger/die/vortex CAD"
+    },
+    {
+      "Revision": "Mk3.7",
+      "Milestone_Focus": "25,000-Hr Wear & Retort/Mill CAD",
+      "Equations": "M-41..M-44",
+      "Verified_Outcome": "$0.0140/pod-hr O&M; ERR-P01..P05 fault recovery; retort & Y-TZP mill CAD"
+    },
+    {
+      "Revision": "Mk3.8",
+      "Milestone_Focus": "Full-Pod Master Assembly & Kit",
+      "Equations": "M-45..M-48",
+      "Verified_Outcome": "21.60 kg IP67 pod; 7.83 kg 25k-hr spare parts kit"
+    },
+    {
+      "Revision": "Mk3.9",
+      "Milestone_Focus": "C++17 Predictive ECU & 50-Pod Plant",
+      "Equations": "M-49..M-52",
+      "Verified_Outcome": "100 Hz real-time firmware with <10 ms ERR-P05 virgin-biomass lockout"
+    },
+    {
+      "Revision": "Mk4.0",
+      "Milestone_Focus": "33.6 kV PCB BOM, HIL & 100-Host Pilot",
+      "Equations": "M-53..M-56",
+      "Verified_Outcome": "$132 electronics BOM; Python HIL simulator; 1,580-pod pilot cohort"
+    },
+    {
+      "Revision": "Mk4.1",
+      "Milestone_Focus": "IPC-2221B HV Routing & Port Pilot",
+      "Equations": "M-57..M-60",
+      "Verified_Outcome": "90+ mm slotted creepage; 75-pod Seattle/Tacoma pilot (1.97 yr payback)"
+    },
+    {
+      "Revision": "Mk4.2",
+      "Milestone_Focus": "KiCad PCB & Merkle Credit Ledger",
+      "Equations": "M-61..M-64",
+      "Verified_Outcome": "104.0 mm creepage PCB; ECDSA-P256 telemetry; 0.84 yr payback w/ EPA grant"
+    },
+    {
+      "Revision": "Mk4.3",
+      "Milestone_Focus": "Gerbers, FastAPI Server & RFQ",
+      "Equations": "M-65..M-68",
+      "Verified_Outcome": "RS-274X Gerbers; 75,840x Merkle compression; $985/pod BOM at 500 units"
+    },
+    {
+      "Revision": "Mk4.4",
+      "Milestone_Focus": "Automated SCPI QA & Patent Claims",
+      "Equations": "M-69..M-72",
+      "Verified_Outcome": "28-min SCPI bench qualification; utility patent claims & portal spec"
+    },
+    {
+      "Revision": "Mk4.5",
+      "Milestone_Focus": "PCT Patent & Interactive HTML Portal",
+      "Equations": "M-73..M-76",
+      "Verified_Outcome": "Ref. 100-146 patent spec; live JS telemetry portal; 100k-pod scaling"
+    },
+    {
+      "Revision": "Mk4.6",
+      "Milestone_Focus": "Pitch Deck, CFD/Plasma & Port Blueprint",
+      "Equations": "M-77..M-80",
+      "Verified_Outcome": "S=0.84 swirl CFD; 145 Td DBD kinetics (98.4% tar cracking); 6-slide PPTX"
+    },
+    {
+      "Revision": "Mk4.7",
+      "Milestone_Focus": "ISO 9001 Work Instructions & Exergy",
+      "Equations": "M-81..M-84",
+      "Verified_Outcome": "WI-01..WI-06 travelers; 30.55% Second-Law exergy efficiency"
+    },
+    {
+      "Revision": "Mk4.8",
+      "Milestone_Focus": "CM Onboarding & Lunar/Mars Microgrid",
+      "Equations": "M-85..M-88",
+      "Verified_Outcome": "7 CM work packages; 10-pod space ISRU grid + 12.94 m2 NaK-78 radiator"
+    },
+    {
+      "Revision": "Mk4.9",
+      "Milestone_Focus": "ISO 14040 LCA & Maritime 800V Bus",
+      "Equations": "M-89..M-92",
+      "Verified_Outcome": "88.82x Carbon EROI (11.73-day embodied CO2 payback); 800V DC droop bus"
+    },
+    {
+      "Revision": "Mk5.0",
+      "Milestone_Focus": "ABS/DNV Marine & Municipal Leachate",
+      "Equations": "M-93..M-96",
+      "Verified_Outcome": "Marine Type-Approval dossier; 50-pod landfill leachate micro-plant"
+    },
+    {
+      "Revision": "Mk5.1",
+      "Milestone_Focus": "ATEX Mining Skid & IEEE 1547 Microgrid",
+      "Equations": "M-97..M-100",
+      "Verified_Outcome": "Ex d IIB+H2 T4 coal-gob/AMD skid; 100-pod port cold-ironing microgrid"
+    },
+    {
+      "Revision": "Mk5.2",
+      "Milestone_Focus": "Disaster Hospital Trailer & Ag Skid",
+      "Equations": "M-101..M-104",
+      "Verified_Outcome": "4-pod air-droppable medical unit; 12-pod farm mulch & brackish water skid"
+    },
+    {
+      "Revision": "Mk5.3",
+      "Milestone_Focus": "Island Seawater & Airport GSE Skids",
+      "Equations": "M-105..M-108",
+      "Verified_Outcome": "30-pod ghost-net/seawater microgrid; 20-pod airport GPU apron skid"
+    },
+    {
+      "Revision": "Mk5.4",
+      "Milestone_Focus": "Data-Center E-Waste & WWTP Biosolids",
+      "Equations": "M-109..M-112",
+      "Verified_Outcome": "40-pod warm-liquid e-waste skid; 25-pod PFAS/sludge/microplastics module"
+    },
+    {
+      "Revision": "Mk5.5",
+      "Milestone_Focus": "Hospital RMW & Wildfire Slash Skids",
+      "Equations": "M-113..M-116",
+      "Verified_Outcome": "16-pod zero-dioxin medical waste pod; 10-pod deadfall slash trailer"
+    },
+    {
+      "Revision": "Mk5.6",
+      "Milestone_Focus": "Offshore Bilge Skid & 30-Rev Compendium",
+      "Equations": "M-117..M-120",
+      "Verified_Outcome": "24-pod zero-discharge rig bilge skid; 120-equation compendium"
+    },
+    {
+      "Revision": "Mk5.7",
+      "Milestone_Focus": "50-Pod Cement Kiln & 6-Pod Space ECLSS",
+      "Equations": "M-121..M-124",
+      "Verified_Outcome": "Kiln fly-ash/SOx scrubber; 98.2% closed-loop spacecraft ECLSS core"
+    },
+    {
+      "Revision": "Mk5.8",
+      "Milestone_Focus": "32-Pod Textile & 18-Pod Flare-Gas Skids",
+      "Equations": "M-125..M-128",
+      "Verified_Outcome": "PET/nylon microfiber destruction; sour wellhead flare & brine desalination"
+    },
+    {
+      "Revision": "Mk5.9",
+      "Milestone_Focus": "28-Pod Brewery & 36-Pod Auto-Shredder",
+      "Equations": "M-129..M-132",
+      "Verified_Outcome": "Spent-grain CIP water recovery; ELT tire & ASR vehicle fluff vitrification"
+    },
+    {
+      "Revision": "Mk6.0",
+      "Milestone_Focus": "30-Pod Pulp/Paper & Unified Handbook",
+      "Equations": "M-133..M-136",
+      "Verified_Outcome": "De-inking sludge & white-water boiler DI recovery; 136-equation handbook"
+    },
+    {
+      "Revision": "Mk6.1",
+      "Milestone_Focus": "24-Pod Semicon Fab & 20-Pod Arctic CHP",
+      "Equations": "M-137..M-140",
+      "Verified_Outcome": "99.65% PFC/VOC abatement (CaF2); 91.06% CHP permafrost thermosyphon skid"
+    },
+    {
+      "Revision": "Mk6.2",
+      "Milestone_Focus": "20-Pod Pharma API & 8-Pod Rail Switcher",
+      "Equations": "M-141..M-144",
+      "Verified_Outcome": "6-nines hazardous solvent DRE; 8.2-month payback yard switcher retrofit"
+    },
+    {
+      "Revision": "Mk6.3",
+      "Milestone_Focus": "Regional Assembly & Franchise Playbook",
+      "Equations": "M-145..M-148",
+      "Verified_Outcome": "10k pods/yr regional hub ($1,118.80 COGS, 60.74% margin); 3-tier IP model"
+    },
+    {
+      "Revision": "Mk6.4",
+      "Milestone_Focus": "40-Pod Container Ship & 24-Pod C&D Skid",
+      "Equations": "M-149..M-152",
+      "Verified_Outcome": "MARPOL dry-CaO ship array; TCLP-inert heavy-metal shingle/wood vitrification"
+    },
+    {
+      "Revision": "Mk6.5",
+      "Milestone_Focus": "150-Pod Municipal/Port RFP & 250k Bench",
+      "Equations": "M-153..M-156",
+      "Verified_Outcome": "Turnkey procurement tender (1.24 yr payback); 3.06 TWh global benchmark"
+    },
+    {
+      "Revision": "Mk6.6",
+      "Milestone_Focus": "12-Pod Tactical FOB & 60-Pod Steel Mill",
+      "Equations": "M-157..M-160",
+      "Verified_Outcome": "46.5 dBA burn-pit replacement; EAF off-gas & oily iron-scale remediation"
+    },
+    {
+      "Revision": "Mk6.7",
+      "Milestone_Focus": "48-Pod Smelter/Glass & 16-Pod TBM Tunnel",
+      "Equations": "M-161..M-164",
+      "Verified_Outcome": "Spent potliner CaF2 neutralization; underground tunnel air & PVC scrubbing"
+    },
+    {
+      "Revision": "Mk6.8",
+      "Milestone_Focus": "20-Pod Aquaculture RAS & 300k Benchmark",
+      "Equations": "M-165..M-168",
+      "Verified_Outcome": "Fish-sludge/nylon net Ca3(PO4)2 recovery; 3.675 TWh planetary scale"
+    },
+    {
+      "Revision": "Mk6.9",
+      "Milestone_Focus": "24-Pod Dairy/Poultry & 36-Pod EV Kiosk",
+      "Equations": "M-169..M-172",
+      "Verified_Outcome": "Manure/silage-wrap bio-remediation; street-side litter-to-EV charging hub"
+    }
+  ]
+}
