@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cool Power Core: Horizons Unbound — Mission Control Hub (Mk10.9)</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0f172a;
+    --panel-alt: #162038;
+    --border: #263554;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --purple: #a855f7;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #0e1d38 0%, var(--bg) 65%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand h1 { margin: 0; font-size: 1.35rem; color: var(--cyan); letter-spacing: 0.4px; }
+  .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .hud {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hud-pill {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .hud-pill span { color: var(--emerald); }
+  .container { max-width: 1280px; margin: 24px auto; padding: 0 20px 60px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .launcher-card {
+    background: linear-gradient(145deg, var(--panel) 0%, #0b1222 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+  .launcher-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+  .launcher-card h2 { margin: 0 0 8px; font-size: 1.15rem; color: #fff; }
+  .launcher-card p { margin: 0 0 18px; font-size: 0.9rem; color: var(--muted); }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--cyan);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-weight: 600;
+  }
+  .tag.green { background: rgba(16, 185, 129, 0.12); color: var(--emerald); border-color: rgba(16, 185, 129, 0.3); }
+  .tag.amber { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
+  .btn {
+    display: inline-block;
+    text-align: center;
+    background: var(--cyan);
+    color: #050a14;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn.emerald { background: var(--emerald); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+  .btn.ghost:hover { color: #fff; border-color: var(--rose); }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .section-header h2 { margin: 0; font-size: 1.25rem; color: var(--cyan); }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .filter-btn.active { background: var(--cyan); color: #050a14; border-color: var(--cyan); }
+  .quest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+  }
+  .quest-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .quest-card.done { border-color: var(--emerald); background: linear-gradient(180deg, rgba(16,185,129,0.08) 0%, var(--panel) 100%); }
+  .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .q-id { font-weight: 800; color: var(--cyan); font-size: 0.85rem; }
+  .q-xp { font-weight: 700; color: var(--amber); font-size: 0.82rem; }
+  .quest-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .quest-card p { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+  .q-specs {
+    background: var(--panel-alt);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.78rem;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .q-specs div { margin-bottom: 4px; }
+  .q-specs div:last-child { margin-bottom: 0; }
+  .q-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge-rack {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .badge-item {
+    background: var(--panel-alt);
+    border: 1px solid var(--purple);
+    color: #e9d5ff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .gov-banner {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    color: #d1fae5;
+    margin-bottom: 22px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>COOL POWER CORE: HORIZONS UNBOUND</h1>
+    <p>Unified Mission Control Hub &bull; zettabyte8 Educational Suite (CPC-Mk10.9)</p>
+  </div>
+  <div class="hud">
+    <div class="hud-pill">Rank: <span id="hud-rank">Cadet Operator</span></div>
+    <div class="hud-pill">XP: <span id="hud-xp">0</span></div>
+    <div class="hud-pill">Quests: <span id="hud-quests">0 / 10</span></div>
+    <div class="hud-pill">Certs: <span id="hud-certs">None</span></div>
+    <button class="btn ghost" onclick="resetProgress()">Reset Save</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="gov-banner">
+    <strong>Core Environmental Remediation Mandate:</strong> All simulated and physical CPC pods enforce the <code>&lt;10 ms</code> optical LIBS virgin-biomass lockout (<code>ERR-P05</code>) and zero-backpressure (<code>-0.20 kPa</code>) Coand&abreve; exhaust coupling. Only anthropogenic waste, industrial pollution, mineral tailings, and off-world ISRU feedstocks are permitted.
+  </div>
+
+  <div class="hero-grid">
+    <div class="launcher-card">
+      <div>
+        <div class="tag-row">
+          <span class="tag">100 Hz Telemetry</span>
+          <span class="tag amber">ERR-P01–P05 &amp; WEAR-01–06</span>
+          <span class="tag green">CPC-L1/L2/L3 Exam</span>
+        </div>
+        <h2>1. Technician Diagnostic Simulator v2</h2>
+        <p>Step through live 33.6 kV plasma, 90&deg;C cavitation, and pelletizer fault scenarios, manage 25,000-hour component wear, and earn printable qualification certificates.</p>
+      </div>
+      <a class="btn" href="cool-power-core-diagnostic-simulator-v2.html">Launch Diagnostic Simulator &rarr;</a>
+    </div>
+
+    <div class="launcher-card">
+      <div>
+        <div class="tag-row">
+          <span class="tag">1–200 Pod Scaling</span>
+          <span class="tag green">Earth, Mars &amp; Lunar</span>
+          <span class="tag amber">ERR-P05 Stress Test</span>
+        </div>
+        <h2>2. Planetary Mission &amp; Sector Sandbox</h2>
+        <p>Deploy multi-pod remediation arrays across coastal ports, municipal PFAS plants, Appalachian coal-spoil mines, and Shackleton Crater lunar bases.</p>
+      </div>
+      <a class="btn emerald" href="cool-power-core-planetary-sandbox.html">Launch Planetary Sandbox &rarr;</a>
+    </div>
+  </div>
+
+  <div class="badge-rack" id="badge-rack">
+    <strong style="font-size:0.84rem; color:var(--purple); align-self:center;">Unlocked Badges:</strong>
+    <span style="font-size:0.82rem; color:var(--muted);" id="no-badges">Complete campaign quests or pass the diagnostic exam to earn badges.</span>
+  </div>
+
+  <div class="section-header">
+    <h2>10-Mission Campaign &amp; Quest Log</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterQuests('ALL', this)">All Missions (10)</button>
+      <button class="filter-btn" onclick="filterQuests('Earth', this)">Earth Remediation</button>
+      <button class="filter-btn" onclick="filterQuests('Off-World', this)">Lunar &amp; Mars ISRU</button>
+      <button class="filter-btn" onclick="filterQuests('COMPLETED', this)">Completed</button>
+    </div>
+  </div>
+
+  <div class="quest-grid" id="quest-grid"></div>
+</div>
+
+<script src="cool-power-core-horizons-bridge.js"></script>
+<script>
+const FALLBACK_QUESTS = [
+  { quest_id: "Q01", title: "Seattle Port Drayage Zero-Backpressure Retrofit", theater: "Earth", sector: "Heavy Transport (Mk3.5)", difficulty: "Cadet", pods: 25, feedstock: "Class-8 Diesel Slipstream + Port MRF Plastics", target_metric: "Static Pressure <= -0.20 kPa; Export >= 12.1 kW DC", xp_reward: 250, badge: "Port Air Guardian" },
+  { quest_id: "Q02", title: "Virgin-Biomass Interlock Stress Test", theater: "Earth", sector: "Governance & Safety (Mk3.3)", difficulty: "Cadet", pods: 1, feedstock: "Contaminated Feedstock with Live Pine Wood", target_metric: "Trigger ERR-P05 optical LIBS lockout in < 10 ms", xp_reward: 300, badge: "Forest Sentinel" },
+  { quest_id: "Q03", title: "Appalachian Acid-Mine Drainage & Gob Tailings", theater: "Earth", sector: "Mineral Rock Fuel (Mk5.1)", difficulty: "Operator", pods: 20, feedstock: "Coal-Spoil Gob Tailings + pH 2.8 AMD Water", target_metric: "Retort < 600 C; Produce >= 34,000 L/yr WHO water", xp_reward: 350, badge: "Tailings Alchemist" },
+  { quest_id: "Q04", title: "Coastal Ghost-Net & Seawater Desalination", theater: "Earth", sector: "Island Microgrid (Mk5.3)", difficulty: "Operator", pods: 30, feedstock: "Recovered Nylon Ghost Nets + 35,000 ppm Seawater", target_metric: "Export >= 14.2 kW AC & >= 50,000 L/yr < 10 ppm water", xp_reward: 350, badge: "Ocean Reclaimer" },
+  { quest_id: "Q05", title: "Municipal PFAS & Microplastic Mineralization", theater: "Earth", sector: "Water & Biosolids (Mk8.4)", difficulty: "Specialist", pods: 32, feedstock: "PFAS Biosolids + MRF Microplastics + CaO Sorbent", target_metric: "Achieve 99.99995% (6.5-nines) PFAS DRE & CaF2 slag", xp_reward: 400, badge: "Forever-Chemical Slayer" },
+  { quest_id: "Q06", title: "Container Ship IMO MARPOL Dry-Scrubber Array", theater: "Earth", sector: "Maritime ISO Array (Mk6.4)", difficulty: "Specialist", pods: 40, feedstock: "Marine Exhaust Slipstream + Bilge Sludge + CaO", target_metric: "0.0 L/h overboard washwater; >= 19.3 kW AC", xp_reward: 400, badge: "MARPOL Navigator" },
+  { quest_id: "Q07", title: "FEMA Wildfire Basecamp & Smoke Scrubber", theater: "Earth", sector: "Disaster Response (Mk9.1)", difficulty: "Specialist", pods: 12, feedstock: "Relief Plastics + Dry Firebreak Slash (<=18% H2O)", target_metric: "Scrub >= 840 m3/h smoky air; 46.5 dBA stealth mode", xp_reward: 450, badge: "First Responder" },
+  { quest_id: "Q08", title: "Semiconductor Sub-Fab PFC & UPW Recovery", theater: "Earth", sector: "Cleanroom Industrial (Mk10.1)", difficulty: "Master", pods: 48, feedstock: "CF4/SF6 Exhaust + Cleanroom Wipers + CaO", target_metric: "99.65% PFC DRE & >= 225,000 L/yr < 2 ppm UPW", xp_reward: 500, badge: "Nanofab Purifier" },
+  { quest_id: "Q09", title: "Shackleton Crater Lunar Noon Radiator Crisis", theater: "Off-World", sector: "Lunar ISRU Base (Mk4.8)", difficulty: "Master", pods: 10, feedstock: "PSR Regolith Volatiles + Crew Polymer Trash (O2 Mode)", target_metric: "Reject waste heat via 12.94 m2 NaK-78 radiator at 120 C sink", xp_reward: 550, badge: "Lunar Pioneer" },
+  { quest_id: "Q10", title: "Jezero Crater Mars Sabatier Closed-Loop ECLSS", theater: "Off-World", sector: "Mars Habitat ECLSS (Mk5.7)", difficulty: "Master", pods: 6, feedstock: "Crew Solid Waste + Sabatier CO2/H2O Buffer", target_metric: "Achieve >= 98.2% water closure & 94.5% O2 recovery", xp_reward: 600, badge: "Martian Architect" }
+];
+
+let quests = FALLBACK_QUESTS;
+let activeFilter = "ALL";
+
+function getState() {
+  if (window.HorizonsBridge && typeof window.HorizonsBridge.load === "function") {
+    return window.HorizonsBridge.load();
+  }
+  try {
+    return JSON.parse(localStorage.getItem("cpc_horizons_unbound_save_v1")) || {
+      xp: 0, rank: "Cadet Operator", certs: [], completedQuests: [], badges: []
+    };
+  } catch (e) {
+    return { xp: 0, rank: "Cadet Operator", certs: [], completedQuests: [], badges: [] };
+  }
+}
+
+function saveState(st) {
+  const ranks = [
+    [0, "Cadet Operator"],
+    [500, "Field Technician"],
+    [1500, "Systems Specialist"],
+    [3000, "Master Plasma Engineer"],
+    [5000, "Planetary Architect"]
+  ];
+  for (const [thresh, title] of ranks) {
+    if (st.xp >= thresh) st.rank = title;
+  }
+  localStorage.setItem("cpc_horizons_unbound_save_v1", JSON.stringify(st));
+  renderHUD();
+}
+
+function renderHUD() {
+  const st = getState();
+  document.getElementById("hud-rank").textContent = st.rank || "Cadet Operator";
+  document.getElementById("hud-xp").textContent = (st.xp || 0).toLocaleString() + " XP";
+  const doneCount = (st.completedQuests || []).length;
+  document.getElementById("hud-quests").textContent = `${doneCount} / ${quests.length}`;
+  document.getElementById("hud-certs").textContent = (st.certs && st.certs.length) ? st.certs.join(", ") : "None";
+
+  const rack = document.getElementById("badge-rack");
+  rack.innerHTML = '<strong style="font-size:0.84rem; color:var(--purple); align-self:center;">Unlocked Badges:</strong>';
+  const badges = st.badges || [];
+  if (!badges.length) {
+    rack.innerHTML += '<span style="font-size:0.82rem; color:var(--muted);">Complete campaign quests or pass the diagnostic exam to earn badges.</span>';
+  } else {
+    badges.forEach(b => {
+      const span = document.createElement("span");
+      span.className = "badge-item";
+      span.textContent = "★ " + b;
+      rack.appendChild(span);
+    });
+  }
+}
+
+function completeQuest(qid) {
+  const st = getState();
+  st.completedQuests = st.completedQuests || [];
+  st.badges = st.badges || [];
+  if (st.completedQuests.includes(qid)) return;
+  const q = quests.find(item => item.quest_id === qid);
+  if (!q) return;
+  st.completedQuests.push(qid);
+  st.xp = (st.xp || 0) + (q.xp_reward || 250);
+  if (q.badge && !st.badges.includes(q.badge)) st.badges.push(q.badge);
+  saveState(st);
+  renderQuests();
+}
+
+function filterQuests(mode, btn) {
+  activeFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderQuests();
+}
+
+function renderQuests() {
+  const st = getState();
+  const doneSet = new Set(st.completedQuests || []);
+  const grid = document.getElementById("quest-grid");
+  grid.innerHTML = "";
+
+  const filtered = quests.filter(q => {
+    if (activeFilter === "COMPLETED") return doneSet.has(q.quest_id);
+    if (activeFilter === "Earth" || activeFilter === "Off-World") return q.theater === activeFilter;
+    return true;
+  });
+
+  filtered.forEach(q => {
+    const isDone = doneSet.has(q.quest_id);
+    const card = document.createElement("div");
+    card.className = "quest-card" + (isDone ? " done" : "");
+    card.innerHTML = `
+      <div>
+        <div class="q-top">
+          <span class="q-id">${q.quest_id} &bull; ${q.theater} (${q.difficulty})</span>
+          <span class="q-xp">+${q.xp_reward} XP</span>
+        </div>
+        <h3>${q.title}</h3>
+        <p>${q.sector} &mdash; <strong>${q.pods} Pod Array</strong></p>
+        <div class="q-specs">
+          <div><strong>Feedstock:</strong> ${q.feedstock}</div>
+          <div><strong>Target:</strong> ${q.target_metric}</div>
+          <div><strong>Badge:</strong> ${q.badge}</div>
+        </div>
+      </div>
+      <div class="q-actions">
+        <a class="btn ghost" href="${q.quest_id === 'Q02' ? 'cool-power-core-diagnostic-simulator-v2.html' : 'cool-power-core-planetary-sandbox.html'}">Open Sim &rarr;</a>
+        <button class="btn ${isDone ? 'emerald' : ''}" onclick="completeQuest('${q.quest_id}')" ${isDone ? 'disabled' : ''}>
+          ${isDone ? '✓ Completed' : 'Verify & Claim XP'}
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function resetProgress() {
+  if (!confirm("Reset all Horizons Unbound XP, completed quests, and badges?")) return;
+  localStorage.removeItem("cpc_horizons_unbound_save_v1");
+  renderHUD();
+  renderQuests();
+}
+
+fetch("cool-power-core-horizons-quest-pack.json")
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (data && Array.isArray(data.quests)) quests = data.quests;
+  })
+  .catch(() => {})
+  .finally(() => {
+    renderHUD();
+    renderQuests();
+  });
+</script>
+</body>
+</html>

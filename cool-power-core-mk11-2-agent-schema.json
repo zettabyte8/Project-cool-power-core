@@ -1,0 +1,29 @@
+{
+  "checkpoint_id": "CPC-MK11.2-M84-HELMET-CAD-V3",
+  "milestone": 84,
+  "revision": "CPC-Mk11.2",
+  "verified_equations_total": 291,
+  "governance_mandate": {
+    "environmental_remediation_only": true,
+    "virgin_biomass_lockout_code": "ERR-P05",
+    "optical_libs_gate_ms": 8.2,
+    "zero_backpressure_kpa": -0.2
+  },
+  "backpack_free_helmet_cpc_h01": {
+    "total_mass_g": 2480,
+    "net_power_w": 38.0,
+    "thermal_input_w": 155.1,
+    "fuel_consumption_g_h": 19.59,
+    "dual_cheek_cartridge_g": 160.0,
+    "autonomous_runtime_h": 8.17,
+    "neck_torque_Nm": 0.341,
+    "hydration_yield_ml_h": 26.4,
+    "epm_neck_ring_release_s": 1.8
+  },
+  "equations_added": {
+    "M-288": "m_fuel = (38.0 W / 0.245) / 7916.67 Wh/kg = 19.59 g/h",
+    "M-289": "t_run = 160.0 g / 19.5918 g/h = 8.17 h",
+    "M-290": "tau_neck = 2.480 kg * 9.80665 m/s^2 * 0.014 m = 0.341 Nm",
+    "M-291": "V_H2O_net = 18.2 + 16.5 - 8.3 = 26.4 mL/h"
+  }
+}

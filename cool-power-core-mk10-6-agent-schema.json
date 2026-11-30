@@ -1,0 +1,41 @@
+{
+  "checkpoint_id": "CPC-MK10.6-M78-EDU-SIMULATOR",
+  "revision": "CPC-Mk10.6",
+  "milestone": 78,
+  "timestamp_utc": "2026-11-30T00:53:34.229084Z",
+  "target_repository": "https://github.com/zettabyte8/project-cool-power-core",
+  "game_title": "Cool Power Core: Horizons Unbound",
+  "deliverables": {
+    "interactive_simulator": "cool-power-core-diagnostic-simulator.html",
+    "github_integration_guide": "cool-power-core-mk10-6-github-integration.md",
+    "agent_schema": "cool-power-core-mk10-6-agent-schema.json",
+    "session_archive": "cool-power-core-complete-session-archive-mk10-6.zip"
+  },
+  "simulator_modules": {
+    "fault_scenarios": [
+      "ERR-P01",
+      "ERR-P02",
+      "ERR-P03",
+      "ERR-P04",
+      "ERR-P05"
+    ],
+    "wear_components": [
+      "WEAR-01",
+      "WEAR-02",
+      "WEAR-03",
+      "WEAR-04",
+      "WEAR-05",
+      "WEAR-06"
+    ],
+    "certification_tiers": [
+      "CPC-L1 Operator",
+      "CPC-L2 Field Tech",
+      "CPC-L3 Master HV/Plasma Specialist"
+    ],
+    "mineral_rock_wear_multiplier": 3.11,
+    "libs_lockout_threshold_ms": 10.0,
+    "scheduled_availability_pct": 99.9913
+  },
+  "cumulative_equations_verified": 279,
+  "cumulative_sectors_modeled": 52
+}

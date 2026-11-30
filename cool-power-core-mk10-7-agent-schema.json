@@ -1,0 +1,34 @@
+{
+  "checkpoint_id": "CPC-MK10.7-M79-SANDBOX-BRIDGE",
+  "timestamp_utc": "2026-11-30T00:58:00Z",
+  "milestone": 79,
+  "revision": "Mk10.7",
+  "total_verified_equations": 283,
+  "repository_target": "zettabyte8/project-cool-power-core",
+  "game_title": "Cool Power Core: Horizons Unbound",
+  "deliverables": [
+    "cool-power-core-planetary-sandbox.html",
+    "cool-power-core-horizons-bridge.js",
+    "cool-power-core-mk10-7-sandbox-guide.md",
+    "cool-power-core-mk10-7-agent-schema.json",
+    "cool-power-core-complete-session-archive-mk10-7.zip"
+  ],
+  "bridge_api": {
+    "storage_key": "cpc_horizons_unbound_save_v1",
+    "postmessage_event": "CPC_HORIZONS_STATE_UPDATE",
+    "methods": [
+      "loadState()",
+      "saveState(state)",
+      "recordFaultResolution(faultCode, xpDelta)",
+      "unlockCertification(certTier, scorePct, xpDelta)",
+      "recordMissionDeployment(params)",
+      "resetState()"
+    ]
+  },
+  "governance_invariants": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS spectral halt)",
+    "exhaust_backpressure_limit_kpa": 0.0,
+    "nominal_coanda_draw_kpa": -0.2,
+    "hv_hipot_rating_kv": 50.0
+  }
+}

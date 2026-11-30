@@ -1,0 +1,163 @@
+{
+  "pack_id": "CPC-HORIZONS-QUEST-PACK-V1",
+  "version": "CPC-Mk10.8",
+  "game_title": "Cool Power Core: Horizons Unbound",
+  "repository": "https://github.com/zettabyte8/project-cool-power-core",
+  "governance_rules": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS gate)",
+    "zero_backpressure_limit_kpa": 0.0
+  },
+  "quests": [
+    {
+      "quest_id": "Q01-SEATTLE-DRAYAGE",
+      "title": "Emerald City Port Drayage Retrofit",
+      "sector": "Heavy Transport (Class-8 Semi Fleet)",
+      "location": "Port of Seattle & Tacoma, WA",
+      "recommended_pods": 60,
+      "feedstock": "Host Diesel Exhaust Slipstream (-0.20 kPa Coanda) + Port Plastic Trim",
+      "objectives": {
+        "min_power_mwh_yr": 250.0,
+        "min_water_l_yr": 90000,
+        "min_co2e_abated_t_yr": 450.0,
+        "max_backpressure_kpa": 0.0
+      },
+      "xp_reward": 250,
+      "unlocks_badge": "Harbor Clean-Air Specialist"
+    },
+    {
+      "quest_id": "Q02-PFAS-DESTRUCTION",
+      "title": "Forever-Chemical Mineralization",
+      "sector": "Municipal PFAS & Microplastic Plant",
+      "location": "Great Lakes Municipal Utility",
+      "recommended_pods": 32,
+      "feedstock": "Concentrated PFAS Leachate + MRF Polyolefins + 6 wt% Dry CaO",
+      "objectives": {
+        "min_dre_percent": 99.9999,
+        "min_caf2_mineralized_kg_yr": 20.0,
+        "min_water_l_yr": 55000
+      },
+      "xp_reward": 300,
+      "unlocks_badge": "Fluorine Mineralizer"
+    },
+    {
+      "quest_id": "Q03-APPALACHIAN-GOB",
+      "title": "Acid-Mine Tailings Reclamation",
+      "sector": "Underground Mining & Coal-Spoil Gob Remediation",
+      "location": "Appalachian Legacy Mine Site",
+      "recommended_pods": 20,
+      "feedstock": "Coal-Spoil Gob Rock (<600 C cap) + pH 2.8 Acid-Mine Drainage",
+      "objectives": {
+        "min_tailings_remediated_t_yr": 110.0,
+        "min_water_l_yr": 30000,
+        "wear_multiplier_accounted": 3.11
+      },
+      "xp_reward": 325,
+      "unlocks_badge": "Geogenic Reclamation Engineer"
+    },
+    {
+      "quest_id": "Q04-MARITIME-CONTAINER",
+      "title": "Zero-Washwater Ocean Crossing",
+      "sector": "Heavy Marine Container Vessel (40-Pod ISO Array)",
+      "location": "Trans-Pacific Shipping Corridor",
+      "recommended_pods": 40,
+      "feedstock": "Marine Diesel Exhaust + Shipboard Plastics + Oily Bilge Sludge + Dry CaO",
+      "objectives": {
+        "overboard_washwater_l_hr": 0.0,
+        "min_water_l_yr": 60000,
+        "min_power_mwh_yr": 135.0
+      },
+      "xp_reward": 350,
+      "unlocks_badge": "MARPOL Annex VI Master"
+    },
+    {
+      "quest_id": "Q05-SEMICONDUCTOR-FAB",
+      "title": "Sub-Fab PFC Abatement & UPW Loop",
+      "sector": "Semiconductor & Electronics Fab",
+      "location": "Silicon Forest Sub-Fab Facility",
+      "recommended_pods": 48,
+      "feedstock": "CF4/C2F6/SF6 Exhaust + Cleanroom PP/HDPE Wipers + Photoresist",
+      "objectives": {
+        "min_pfc_destroyed_t_yr": 140.0,
+        "min_upw_distillate_l_yr": 210000,
+        "max_water_tds_ppm": 2.0
+      },
+      "xp_reward": 375,
+      "unlocks_badge": "Ultrapure Sub-Fab Architect"
+    },
+    {
+      "quest_id": "Q06-PACIFIC-GYRE-ISLAND",
+      "title": "Ghost-Net & Seawater Microgrid",
+      "sector": "Island & Remote Coastal Microgrid",
+      "location": "Pacific Atoll Community",
+      "recommended_pods": 30,
+      "feedstock": "Recovered Marine HDPE/Nylon Ghost Nets + 35,000 ppm Seawater",
+      "objectives": {
+        "min_marine_plastic_t_yr": 60.0,
+        "min_potable_water_l_yr": 48000,
+        "min_power_mwh_yr": 105.0
+      },
+      "xp_reward": 350,
+      "unlocks_badge": "Ocean Steward"
+    },
+    {
+      "quest_id": "Q07-ARCTIC-PERMAFROST",
+      "title": "Zero-Thaw Permafrost CHP Station",
+      "sector": "Cold-Climate Arctic Community Micro-Plant",
+      "location": "North Slope, Alaska (-45 C Ambient)",
+      "recommended_pods": 20,
+      "feedstock": "Sorted Municipal Plastics + Dewatered Fish/Sewage Sludge",
+      "objectives": {
+        "permafrost_ground_thaw_c": 0.0,
+        "min_chp_efficiency_pct": 90.0,
+        "min_potable_water_l_yr": 85000
+      },
+      "xp_reward": 400,
+      "unlocks_badge": "Cryosphere Thermal Specialist"
+    },
+    {
+      "quest_id": "Q08-WILDFIRE-SLASH-GUARD",
+      "title": "Firebreak Deadfall & Smoke Shield",
+      "sector": "Wildfire Smoke & Forest-Thinning Slash Trailer",
+      "location": "Cascade Mountains, WA",
+      "recommended_pods": 10,
+      "feedstock": "Dry Firebreak Deadfall Slash (<=18% moisture) + Smoky Ambient Air",
+      "objectives": {
+        "libs_lockout_verified": true,
+        "min_smoke_air_scrubbed_m3_hr": 700.0,
+        "min_potable_water_l_yr": 12000
+      },
+      "xp_reward": 350,
+      "unlocks_badge": "Forest Boundary Guardian"
+    },
+    {
+      "quest_id": "Q09-LUNAR-SHACKLETON",
+      "title": "Shackleton Rim Closed-Loop ECLSS",
+      "sector": "Lunar Polar Base ISRU & Life Support",
+      "location": "Shackleton Crater Rim, Moon",
+      "recommended_pods": 10,
+      "feedstock": "PSR Regolith Volatiles + Habitat Polymer Waste + 99.5% O2 Buffer",
+      "objectives": {
+        "min_water_loop_closure_pct": 98.0,
+        "min_potable_water_l_yr": 16500,
+        "min_power_mwh_yr": 35.0
+      },
+      "xp_reward": 500,
+      "unlocks_badge": "Lunar ISRU Commander"
+    },
+    {
+      "quest_id": "Q10-MARS-SABATIER",
+      "title": "Jezero Sabatier & Polymer Habitat",
+      "sector": "Martian Surface Closed-Loop Habitat",
+      "location": "Jezero Crater, Mars",
+      "recommended_pods": 6,
+      "feedstock": "Sabatier Tail-Gas + Crew Solid Waste + Regolith Organics",
+      "objectives": {
+        "min_oxygen_recovery_pct": 94.0,
+        "min_water_l_yr": 10000,
+        "sterile_ash_purity_pct": 99.0
+      },
+      "xp_reward": 600,
+      "unlocks_badge": "Interplanetary Life-Support Master"
+    }
+  ]
+}

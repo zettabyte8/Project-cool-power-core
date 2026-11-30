@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cool Power Core: Horizons Unbound — Planetary Mission & Sector Sandbox</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --panel: #131b2e;
+    --panel-alt: #18233c;
+    --border: #263554;
+    --accent: #00e5ff;
+    --green: #00e676;
+    --amber: #ffab00;
+    --red: #ff5252;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(90deg, #0d1526, #13223f);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 1.25rem; color: var(--accent); letter-spacing: 0.4px; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .badge-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill span { color: var(--accent); }
+  .container { max-width: 1320px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+  @media (max-width: 960px) { .container { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .mission-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .mission-btn:hover, .mission-btn.active { border-color: var(--accent); background: #1a2b4c; }
+  .mission-btn .m-title { font-weight: 700; font-size: 0.92rem; color: var(--accent); }
+  .mission-btn .m-sub { font-size: 0.78rem; color: var(--muted); }
+  .control-group { margin-bottom: 14px; }
+  .control-group label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: var(--muted); }
+  .control-group label strong { color: #fff; }
+  input[type=range], select {
+    width: 100%;
+    background: var(--panel-alt);
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .kpi .k-label { font-size: 0.76rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; }
+  .kpi .k-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; color: var(--accent); }
+  .kpi .k-sub { font-size: 0.76rem; color: var(--green); margin-top: 2px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  button.action {
+    background: var(--accent);
+    color: #05101c;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  button.action.secondary { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); }
+  button.action.danger { background: rgba(255,82,82,0.18); color: var(--red); border: 1px solid var(--red); }
+  .alert-box {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+  }
+  .alert-ok { border-color: var(--green); color: var(--green); }
+  .alert-lockout { border-color: var(--red); color: var(--red); background: rgba(255,82,82,0.12); }
+  .log-list { max-height: 220px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #080c15; padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
+  .log-item { padding: 4px 0; border-bottom: 1px solid #162038; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>COOL POWER CORE: HORIZONS UNBOUND — PLANETARY SANDBOX</h1>
+    <p>Interactive Multi-Sector Deployment Simulator &amp; Game Telemetry Bridge (Mk10.7)</p>
+  </div>
+  <div class="badge-bar">
+    <div class="pill">Player Rank: <span id="playerRank">Cadet Operator</span></div>
+    <div class="pill">Total XP: <span id="playerXp">0</span></div>
+    <div class="pill">Certs Unlocked: <span id="playerCerts">None</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Left Column: Mission Selector & Controls -->
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2>1. Select Deployment Theater</h2>
+      <div id="missionList"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Configure Pod Array &amp; Feedstock</h2>
+      <div class="control-group">
+        <label>Deployed Pods <strong id="podCountLabel">40 Pods</strong></label>
+        <input type="range" id="podSlider" min="1" max="200" value="40" />
+      </div>
+      <div class="control-group">
+        <label>Operating Hours / Year <strong id="hoursLabel">8,400 hr/yr</strong></label>
+        <input type="range" id="hoursSlider" min="2000" max="8760" step="100" value="8400" />
+      </div>
+      <div class="control-group">
+        <label>Primary Remediation Feedstock</label>
+        <select id="feedstockSelect">
+          <option value="mrf_plastic">MRF Non-Recyclable Plastics + Sludge (24.1 MJ/kg)</option>
+          <option value="exhaust_coupled">Zero-Backpressure Coandă Exhaust Slipstream (-0.20 kPa)</option>
+          <option value="mineral_rock">Mineral Coal-Spoil / Kerogen Tailings (8.5 MJ/kg, 3.11x Wear)</option>
+          <option value="pfas_biosolids">Municipal PFAS &amp; Microplastic Biosolids (6.5-Nines DRE)</option>
+          <option value="lunar_isru">Lunar/Martian Regolith Organics + O2 Closed-Loop</option>
+          <option value="virgin_timber">TEST: Live Virgin Forest Timber (Triggers ERR-P05)</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="action" id="deployBtn">Deploy &amp; Award Mission XP</button>
+        <button class="action secondary" id="exportSaveBtn">Export Save JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Live Telemetry, KPIs & Bridge Log -->
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <h2 id="theaterHeader">Theater: Port of Seattle / Tacoma Maritime Corridor</h2>
+      <p id="theaterDesc" style="font-size:0.88rem; color:var(--muted); margin-top:0;"></p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="k-label">Net Export Power</div>
+          <div class="k-val" id="kpiPower">19.32 kW</div>
+          <div class="k-sub" id="kpiEnergy">162.29 MWh/yr</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Distilled Water (&lt;10 ppm)</div>
+          <div class="k-val" id="kpiWater">71,232 L/yr</div>
+          <div class="k-sub" id="kpiWaterRate">8.48 L/hr</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Waste / Tailings Remediated</div>
+          <div class="k-val" id="kpiWaste">98.52 t/yr</div>
+          <div class="k-sub" id="kpiAsh">Inert Mineral Aggregate</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">CO2e Abated &amp; Payback</div>
+          <div class="k-val" id="kpiCo2">245.4 t/yr</div>
+          <div class="k-sub" id="kpiPayback">1.18 yr Simple Payback</div>
+        </div>
+      </div>
+
+      <div id="governanceBanner" class="alert-box alert-ok">
+        <strong>GOVERNANCE OK:</strong> Optical LIBS spectrometer verified anthropogenic waste / exhaust slipstream. Zero backpressure (-0.20 kPa) and &lt;0.01 ng TEQ/Nm³ dioxins confirmed.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Horizons Unbound Telemetry &amp; Save-Bridge Log</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+        Synchronized with <code>localStorage['cpc_horizons_unbound_save_v1']</code>. Progress from the Technician Diagnostic Simulator &amp; Certification Exam automatically syncs here.
+      </p>
+      <div class="log-list" id="eventLog"></div>
+    </div>
+  </div>
+</div>
+
+<script src="cool-power-core-horizons-bridge.js"></script>
+<script>
+const MISSIONS = [
+  {
+    id: "seattle_port",
+    name: "Port of Seattle / Tacoma Corridor",
+    sub: "Maritime ISO Array & Drayage Retrofit",
+    desc: "Bolt-on Coandă exhaust collars (-0.20 kPa) + port plastic pelletizing with IMO MARPOL Annex VI dry CaO SOx scrubbing and zero overboard washwater.",
+    defaultPods: 40,
+    defaultFeed: "exhaust_coupled",
+    xpReward: 250
+  },
+  {
+    id: "municipal_pfas",
+    name: "Municipal PFAS & Leachate Micro-Plant",
+    sub: "3,000°C ZVS Plasma Mineralization",
+    desc: "Destroys forever chemicals (PFAS) at 99.99995% DRE, locking fluorine into inert synthetic fluorite (CaF2) while exporting WHO-grade distilled water.",
+    defaultPods: 32,
+    defaultFeed: "pfas_biosolids",
+    xpReward: 300
+  },
+  {
+    id: "mining_tailings",
+    name: "Appalachian Coal-Spoil & AMD Remediation",
+    sub: "ATEX Zone 1 Mineral Rock Fuel Skid",
+    desc: "Devolatilizes acid-mine gob piles below 600°C to avoid carbonate calcination penalties while distilling pH 2.8 acid mine drainage.",
+    defaultPods: 20,
+    defaultFeed: "mineral_rock",
+    xpReward: 350
+  },
+  {
+    id: "lunar_shackleton",
+    name: "Lunar Shackleton Rim ISRU Base",
+    sub: "Closed-Loop Oxy-Fuel ECLSS Core",
+    desc: "Operates on 99.5% O2 + 68% recycled CO2/H2O buffer with a 1.65 m² NaK-78 radiator, turning crew waste & PSR organics into potable water and power.",
+    defaultPods: 10,
+    defaultFeed: "lunar_isru",
+    xpReward: 500
+  }
+];
+
+let activeMission = MISSIONS[0];
+
+function renderMissionButtons() {
+  const container = document.getElementById("missionList");
+  container.innerHTML = "";
+  MISSIONS.forEach(m => {
+    const btn = document.createElement("button");
+    btn.className = "mission-btn" + (m.id === activeMission.id ? " active" : "");
+    btn.innerHTML = `<div class="m-title">${m.name}</div><div class="m-sub">${m.sub} (${m.defaultPods} Pods)</div>`;
+    btn.onclick = () => {
+      activeMission = m;
+      document.getElementById("podSlider").value = m.defaultPods;
+      document.getElementById("feedstockSelect").value = m.defaultFeed;
+      renderMissionButtons();
+      recalculate();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function recalculate() {
+  const pods = parseInt(document.getElementById("podSlider").value, 10);
+  const hours = parseInt(document.getElementById("hoursSlider").value, 10);
+  const feed = document.getElementById("feedstockSelect").value;
+
+  document.getElementById("podCountLabel").textContent = `${pods} Pod${pods > 1 ? "s" : ""}`;
+  document.getElementById("hoursLabel").textContent = `${hours.toLocaleString()} hr/yr`;
+  document.getElementById("theaterHeader").textContent = `Theater: ${activeMission.name}`;
+  document.getElementById("theaterDesc").textContent = activeMission.desc;
+
+  const banner = document.getElementById("governanceBanner");
+  const deployBtn = document.getElementById("deployBtn");
+
+  if (feed === "virgin_timber") {
+    banner.className = "alert-box alert-lockout";
+    banner.innerHTML = "<strong>ERR-P05 OPTICAL LIBS LOCKOUT (8.4 ms):</strong> Live chlorophyll / virgin wood spectral signature detected! Pneumatic feed gate slammed shut. Virgin ecosystem destruction is strictly prohibited.";
+    document.getElementById("kpiPower").textContent = "0.00 kW";
+    document.getElementById("kpiEnergy").textContent = "HALTED (ERR-P05)";
+    document.getElementById("kpiWater").textContent = "0 L/yr";
+    document.getElementById("kpiWaterRate").textContent = "0.00 L/hr";
+    document.getElementById("kpiWaste").textContent = "0.00 t/yr";
+    document.getElementById("kpiCo2").textContent = "0.0 t/yr";
+    document.getElementById("kpiPayback").textContent = "LOCKED OUT";
+    deployBtn.disabled = true;
+    deployBtn.style.opacity = "0.5";
+    return;
+  }
+
+  deployBtn.disabled = false;
+  deployBtn.style.opacity = "1";
+
+  const profiles = {
+    mrf_plastic: { kwPerPod: 0.4734, waterPerHr: 0.212, wasteKgHr: 0.279, co2PerPodYr: 5.85, payback: 1.24, note: "Inert Silicate/CaSO4 Aggregate" },
+    exhaust_coupled: { kwPerPod: 0.4831, waterPerHr: 0.212, wasteKgHr: 0.250, co2PerPodYr: 6.14, payback: 0.96, note: "Zero-Backpressure (-0.20 kPa) Stack Polish" },
+    mineral_rock: { kwPerPod: 0.4636, waterPerHr: 0.212, wasteKgHr: 0.742, co2PerPodYr: 5.42, payback: 1.48, note: "Sub-600°C Devolatilization + CaSO4" },
+    pfas_biosolids: { kwPerPod: 0.4734, waterPerHr: 0.212, wasteKgHr: 0.295, co2PerPodYr: 6.45, payback: 1.15, note: "99.99995% PFAS DRE -> CaF2 Fluorite" },
+    lunar_isru: { kwPerPod: 0.4450, waterPerHr: 0.212, wasteKgHr: 0.268, co2PerPodYr: 5.10, payback: 0.85, note: "98.2% ECLSS Water Closure + Liq. CO2" }
+  };
+
+  const p = profiles[feed];
+  const totalKw = pods * p.kwPerPod;
+  const totalMwh = (totalKw * hours) / 1000;
+  const waterHr = pods * p.waterPerHr;
+  const waterYr = waterHr * hours;
+  const wasteYr = (pods * p.wasteKgHr * hours) / 1000;
+  const co2Yr = pods * p.co2PerPodYr * (hours / 8400);
+
+  document.getElementById("kpiPower").textContent = `${totalKw.toFixed(2)} kW`;
+  document.getElementById("kpiEnergy").textContent = `${totalMwh.toFixed(2)} MWh/yr`;
+  document.getElementById("kpiWater").textContent = `${Math.round(waterYr).toLocaleString()} L/yr`;
+  document.getElementById("kpiWaterRate").textContent = `${waterHr.toFixed(2)} L/hr`;
+  document.getElementById("kpiWaste").textContent = `${wasteYr.toFixed(2)} t/yr`;
+  document.getElementById("kpiAsh").textContent = p.note;
+  document.getElementById("kpiCo2").textContent = `${co2Yr.toFixed(1)} t/yr`;
+  document.getElementById("kpiPayback").textContent = `${p.payback.toFixed(2)} yr Simple Payback`;
+
+  banner.className = "alert-box alert-ok";
+  banner.innerHTML = `<strong>GOVERNANCE OK:</strong> Optical LIBS spectrometer verified waste/tailings feedstock. 104.0 mm slotted HV creepage &amp; 50 kV hipot margin active.`;
+}
+
+function refreshHeader() {
+  const state = window.CPCHorizonsBridge.loadState();
+  document.getElementById("playerRank").textContent = state.rank;
+  document.getElementById("playerXp").textContent = state.xp.toLocaleString();
+  document.getElementById("playerCerts").textContent = state.certifications.length ? state.certifications.join(", ") : "None";
+
+  const logEl = document.getElementById("eventLog");
+  logEl.innerHTML = state.history.slice().reverse().map(item =>
+    `<div class="log-item">[${item.timestamp}] <strong>${item.event}</strong> (+${item.xpDelta} XP) — ${item.detail}</div>`
+  ).join("") || `<div class="log-item">No mission deployments logged yet. Configure an array and click Deploy.</div>`;
+}
+
+document.getElementById("podSlider").oninput = recalculate;
+document.getElementById("hoursSlider").oninput = recalculate;
+document.getElementById("feedstockSelect").onchange = recalculate;
+
+document.getElementById("deployBtn").onclick = () => {
+  const pods = parseInt(document.getElementById("podSlider").value, 10);
+  const feed = document.getElementById("feedstockSelect").value;
+  window.CPCHorizonsBridge.recordMissionDeployment({
+    missionId: activeMission.id,
+    missionName: activeMission.name,
+    pods,
+    feedstock: feed,
+    xpAwarded: activeMission.xpReward
+  });
+  refreshHeader();
+};
+
+document.getElementById("exportSaveBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(window.CPCHorizonsBridge.loadState(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "cpc-horizons-unbound-player-save.json";
+  a.click();
+};
+
+renderMissionButtons();
+recalculate();
+refreshHeader();
+</script>
+</body>
+</html>

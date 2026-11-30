@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Power Core: Horizons Unbound v3 — Backpack-Free Helmet &amp; Certification Academy</title>
+<style>
+  :root { --bg:#090d16; --panel:#111827; --card:#1e293b; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --text:#f8fafc; --muted:#94a3b8; }
+  * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); }
+  header { background:linear-gradient(90deg,#0f172a,#1e293b); padding:14px 22px; border-bottom:2px solid var(--accent); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .brand h1 { margin:0; font-size:1.25rem; color:var(--accent); letter-spacing:0.5px; }
+  .brand small { color:var(--muted); font-size:0.78rem; }
+  .hud { display:flex; gap:12px; flex-wrap:wrap; }
+  .hud-pill { background:#0f172a; border:1px solid #334155; padding:6px 12px; border-radius:8px; font-size:0.82rem; }
+  .hud-pill strong { color:var(--green); }
+  nav { display:flex; background:#0f172a; border-bottom:1px solid #1e293b; overflow-x:auto; }
+  nav button { background:none; border:none; color:var(--muted); padding:12px 18px; cursor:pointer; font-weight:600; font-size:0.86rem; border-bottom:3px solid transparent; white-space:nowrap; }
+  nav button.active { color:var(--accent); border-bottom-color:var(--accent); background:#111827; }
+  main { max-width:1180px; margin:18px auto; padding:0 16px; }
+  .tab { display:none; }
+  .tab.active { display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid #1e293b; border-radius:10px; padding:15px; }
+  .card h3 { margin:0 0 8px 0; color:var(--accent); font-size:1rem; }
+  .btn { background:var(--accent); color:#090d16; border:none; padding:8px 14px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.82rem; margin:4px 4px 0 0; }
+  .btn.green { background:var(--green); }
+  .btn.amber { background:var(--amber); }
+  .btn.red { background:var(--red); color:#fff; }
+  .btn:disabled { opacity:0.45; cursor:not-allowed; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; background:#1e293b; color:var(--accent); }
+  .log { background:#090d16; border:1px solid #1e293b; border-radius:6px; padding:10px; font-family:monospace; font-size:0.8rem; max-height:165px; overflow-y:auto; color:#cbd5e1; margin-top:10px; }
+  .q-opt { display:block; margin:6px 0; padding:7px 10px; background:var(--card); border-radius:6px; cursor:pointer; font-size:0.84rem; }
+  .diploma { display:none; background:#f8fafc; color:#0f172a; border:6px double #0284c7; padding:24px; border-radius:10px; text-align:center; margin-top:16px; }
+  @media print { body * { visibility:hidden; } .diploma, .diploma * { visibility:visible; } .diploma { position:fixed; left:0; top:0; width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>COOL POWER CORE: HORIZONS UNBOUND v3</h1>
+    <small>Mk11.2 Educational Suite &bull; Backpack-Free Helmet (CPC-H01) + Quick-Doff Suits + Certification Academy</small>
+  </div>
+  <div class="hud">
+    <div class="hud-pill">Rank: <strong id="hud-rank">Cadet Operator</strong></div>
+    <div class="hud-pill">XP: <strong id="hud-xp">0</strong></div>
+    <div class="hud-pill">Quests: <strong id="hud-quests">0 / 15</strong></div>
+    <div class="hud-pill">Cert: <strong id="hud-cert">None</strong></div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('quests',this)">1. Campaign Quests (Q01–Q15)</button>
+  <button onclick="showTab('suits',this)">2. Helmet-Only (CPC-H01) &amp; Suits</button>
+  <button onclick="showTab('diag',this)">3. 100 Hz Core &amp; LIBS Lockout</button>
+  <button onclick="showTab('exam',this)">4. CPC-L1/L2/L3 Certification Exam</button>
+</nav>
+
+<main>
+  <!-- TAB 1: QUESTS -->
+  <div id="tab-quests" class="tab active">
+    <div class="card" style="margin-bottom:14px;">
+      <h3>Remediation Mandate &amp; Campaign Overview</h3>
+      <p style="margin:0;color:var(--muted);font-size:0.86rem;">Deploy Cool Power Core systems across urban ports, toxic tailings, lunar craters, and acute disaster zones. Every unit enforces the <strong>&lt;10 ms optical LIBS virgin-biomass lockout (ERR-P05)</strong>—only anthropogenic waste, smog, contaminated water, and mineral tailings may be remediated.</p>
+    </div>
+    <div class="grid" id="quest-list"></div>
+  </div>
+
+  <!-- TAB 2: HELMET-ONLY & SUITS -->
+  <div id="tab-suits" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h3>Wearable Variant Selector</h3>
+        <select id="suit-select" onchange="updateSuitUI()" style="width:100%;padding:8px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:6px;margin-bottom:10px;">
+          <option value="H01">CPC-H01: Backpack-Free Life-Support Helmet (2.48 kg | 38 W DC | 8.17 hr)</option>
+          <option value="S01">CPC-S01: Urban Collapse / Smoke / CBRN Suit (5.40 kg | 110 W DC | 14.2 hr)</option>
+          <option value="S02">CPC-S02: Wildfire Line Rescue Suit + 280W Chiller (5.80 kg | 115 W DC | 13.6 hr)</option>
+          <option value="S03">CPC-S03: Chemical / Flood Hazmat Suit (6.20 kg | 120 W DC | 13.1 hr)</option>
+          <option value="S04">CPC-S04: Lunar / Mars Vacuum EVA Suit (6.80 kg | 120 W DC | 12.8 hr)</option>
+        </select>
+        <div id="suit-specs" style="font-size:0.84rem;line-height:1.5;color:#cbd5e1;"></div>
+        <div style="margin-top:10px;">
+          <button class="btn amber" onclick="toggleHelmet()">1.8s EPM Magnetic Collar: <span id="collar-state">LOCKED (+450 Pa)</span></button>
+          <button class="btn green" onclick="runSortie()">Deploy Rescue Sortie (+65 XP)</button>
+          <button class="btn" onclick="swapCartridge()">Swap 80g Waste Fuel Cartridges (+30 XP)</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Suit &amp; Helmet Telemetry Log</h3>
+        <div style="font-size:0.84rem;">
+          <div>Cartridge Fuel: <strong id="fuel-pct" style="color:var(--green);">100%</strong> | Neck Torque: <strong id="neck-torque" style="color:var(--accent);">0.341 Nm</strong></div>
+          <div>Hydration Output: <strong id="water-rate" style="color:var(--accent);">26.4 mL/h</strong> | Crown Temp: <strong style="color:var(--green);">21.4 °C</strong></div>
+        </div>
+        <div class="log" id="suit-log">[SYSTEM] CPC-H01 Backpack-Free Helmet initialized. Occipital 12x18mm micro-core nominal.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: DIAGNOSTICS -->
+  <div id="tab-diag" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h3>100 Hz Fault Injection &amp; Optical LIBS Governance</h3>
+        <p style="font-size:0.82rem;color:var(--muted);">Simulate live anomalies and verify automated ECU protection:</p>
+        <button class="btn red" onclick="injectFault('ERR-P05')">Feed Virgin Wood (ERR-P05 LIBS Lockout)</button>
+        <button class="btn amber" onclick="injectFault('ERR-P01')">High Moisture &gt;22% (ERR-P01)</button>
+        <button class="btn amber" onclick="injectFault('ERR-P04')">High Sulfur/PVC (ERR-P04 CaO Dosing)</button>
+        <button class="btn green" onclick="clearFault()">Execute ECU Recovery (+75 XP)</button>
+        <div class="log" id="diag-log">[100 Hz ECU] Coandă draw: -0.20 kPa | Reservoir: 90.0 °C | 33.6 kV Plasma: NOMINAL.</div>
+      </div>
+      <div class="card">
+        <h3>25,000-Hr Predictive Wear Lab (WEAR-01–06)</h3>
+        <p style="font-size:0.82rem;color:var(--muted);">Simulate abrasive mineral rock tailings (3.11&times; wear) vs. standard waste pellets:</p>
+        <button class="btn" onclick="advanceHours(1500, 1.0)">Run 1,500h Poly-Wood (1.0&times;)</button>
+        <button class="btn amber" onclick="advanceHours(1500, 3.11)">Run 1,500h Mineral Rock (3.11&times;)</button>
+        <button class="btn green" onclick="serviceWear()">Service WC-Co Die &amp; Y-TZP Burr (+45 XP)</button>
+        <div style="margin-top:10px;font-size:0.84rem;">
+          <div>WC-Co Pellet Die Health: <strong id="die-hp" style="color:var(--green);">100%</strong></div>
+          <div>5 &mu;m Air Bearing Purge: <strong style="color:var(--green);">NOMINAL (99.9913% Uptime)</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: CERTIFICATION EXAM -->
+  <div id="tab-exam" class="tab">
+    <div class="card">
+      <h3>CPC-L1 / L2 / L3 Field-Service Qualification Exam (&ge; 80% to Certify)</h3>
+      <div id="exam-questions"></div>
+      <div style="margin-top:12px;">
+        <input id="trainee-name" type="text" placeholder="Enter Trainee Full Name for Diploma" style="padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#f8fafc;width:260px;">
+        <button class="btn green" onclick="gradeExam()">Submit Exam &amp; Issue Diploma (+500 XP)</button>
+      </div>
+      <div id="exam-result" style="margin-top:10px;font-weight:700;"></div>
+      <div class="diploma" id="diploma-box">
+        <h2 style="margin:0;color:#0369a1;">CERTIFICATE OF FIELD-SERVICE QUALIFICATION</h2>
+        <p style="margin:6px 0;">This certifies that</p>
+        <h1 id="dip-name" style="margin:6px 0;color:#0f172a;border-bottom:2px solid #0f172a;display:inline-block;padding:0 24px;">Trainee</h1>
+        <p>has demonstrated mastery in <strong>Cool Power Core (CPC-Mk11.2)</strong> thermodynamics, <strong>CPC-H01 Backpack-Free Helmet</strong> life support, 1.8s EPM quick-doff emergency rescue, and &lt;10 ms optical LIBS environmental governance.</p>
+        <p style="font-size:0.85rem;color:#334155;">Qualification Tier: <strong>CPC-L3 Master HV/Plasma &amp; Life-Support Specialist</strong> &bull; Verified Equations M-01–M-291</p>
+        <button class="btn" onclick="window.print()">Print / Save PDF Diploma</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SAVE_KEY = 'cpc_horizons_unbound_save_v1';
+let state = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') || { xp: 0, quests: [], cert: 'None' };
+let collarLocked = true, fuelPct = 100, dieHp = 100, activeFault = null;
+
+const questsData = [
+  { id:'Q01', title:'Seattle Port Drayage Retrofit', desc:'Deploy Coandă collar (-0.20 kPa) on Class-8 truck.', xp:250 },
+  { id:'Q02', title:'Municipal PFAS Destruction', desc:'Mineralize PFAS at 3,000 °C plasma into CaF2.', xp:300 },
+  { id:'Q03', title:'Appalachian Coal-Spoil Tailings', desc:'Process gob rock at <600 °C without CaCO3 penalty.', xp:300 },
+  { id:'Q04', title:'Marine Container Vessel Array', desc:'40-pod 800V DC bus + zero-washwater CaO SOx capture.', xp:350 },
+  { id:'Q05', title:'LIBS Virgin-Biomass Lockout Test', desc:'Verify <10 ms optical halt on live wood feed (ERR-P05).', xp:300 },
+  { id:'Q06', title:'Semiconductor Sub-Fab PFC Abatement', desc:'Destroy CF4/SF6 and recover <2 ppm pre-UPW water.', xp:350 },
+  { id:'Q07', title:'Lithium Black-Mass Plasma Strip', desc:'Strip PVDF binders and recover Li/Ni/Co/Mn oxides.', xp:350 },
+  { id:'Q08', title:'Solar PV & Wind Blade Reclamation', desc:'Reclaim silicon wafers and E-glass fibers cleanly.', xp:350 },
+  { id:'Q09', title:'Lunar Shackleton PSR Water Core', desc:'Operate 99.5% O2 oxy-fuel core with NaK-78 radiator.', xp:450 },
+  { id:'Q10', title:'Mars Jezero Sabatier ISRU Loop', desc:'Co-process crew polymer waste + Sabatier CH4.', xp:500 },
+  { id:'Q11', title:'Urban Collapse Quick-Doff Rescue', desc:'Use 1.8s EPM collar to share hydration with trapped survivor.', xp:350 },
+  { id:'Q12', title:'Wildfire Line Entry (CPC-S02)', desc:'Maintain 280 W_th active vest cooling in 65 °C smoke.', xp:350 },
+  { id:'Q13', title:'Chemical Spill Neutralization (CPC-S03)', desc:'Scrub HCl/Cl2 vapors via Hastelloy/CaO suit core.', xp:350 },
+  { id:'Q14', title:'Backpack-Free Subway Tunnel Sprint', desc:'Enter 60 cm crawlspace wearing only 2.48 kg CPC-H01 helmet.', xp:450 },
+  { id:'Q15', title:'8-Hour Autonomous Helmet Endurance', desc:'Complete full 8.17 hr rescue shift on dual 80g cheek cartridges.', xp:500 }
+];
+
+const suitSpecs = {
+  H01: { mass:'2.48 kg (No Backpack)', pwr:'38.0 W DC', run:'8.17 hr', h2o:'26.4 mL/h', trq:'0.341 Nm', note:'12x18mm 65Hz occipital micro-core + graphene crown heat-pipe + dual 80g cheek cartridges.' },
+  S01: { mass:'5.40 kg (With Backpack)', pwr:'110.0 W DC', run:'14.20 hr', h2o:'55.0 mL/h', trq:'0.210 Nm', note:'Full torso 240 W_th liquid cooling vest + victim buddy-hydration manifold.' },
+  S02: { mass:'5.80 kg (With Backpack)', pwr:'115.0 W DC', run:'13.60 hr', h2o:'52.0 mL/h', trq:'0.220 Nm', note:'280 W_th active Peltier heat-rejection vest for wildfire thermal shielding.' },
+  S03: { mass:'6.20 kg (With Backpack)', pwr:'120.0 W DC', run:'13.10 hr', h2o:'50.0 mL/h', trq:'0.230 Nm', note:'Hastelloy C-276 micro-condenser + dry CaO acid-gas cartridge.' },
+  S04: { mass:'6.80 kg (With Backpack)', pwr:'120.0 W DC', run:'12.80 hr', h2o:'52.0 mL/h', trq:'0.240 Nm', note:'YSZ O2-ion membrane pump + vacuum differential collar interlock.' }
+};
+
+const examBank = [
+  { q:'1. How does the CPC-H01 helmet operate without a backpack?', opts:['A) Lithium-only battery','B) Occipital 12x18mm opposed-piston micro-core (38 W DC) + dual 80g waste-fuel cartridges','C) External power cord'], ans:1 },
+  { q:'2. How fast does the Electro-Permanent Magnetic (EPM) collar release in emergencies?', opts:['A) 1.8 seconds','B) 45 seconds','C) 3 minutes'], ans:0 },
+  { q:'3. What happens if virgin living wood is fed into any Cool Power Core unit?', opts:['A) Output increases 20%','B) Optical LIBS triggers ERR-P05 lockout in <10 ms','C) Nothing happens'], ans:1 },
+  { q:'4. What static pressure drop does the Coandă vortex collar maintain on host exhaust?', opts:['A) +15 kPa backpressure','B) -0.20 kPa (zero parasitic backpressure)','C) +5.0 kPa'], ans:1 },
+  { q:'5. Why is the waste-heat reservoir kept preheated to 90 °C?', opts:['A) Reduces cavitation pressure barrier by 68.23%','B) Freezes exhaust moisture','C) Cools the 3,000 °C plasma'], ans:0 },
+  { q:'6. What is the maximum temperature cap for carbonate mineral tailings (CaCO3)?', opts:['A) 1,200 °C','B) < 600 °C (avoids 733.36 W endothermic calcination penalty)','C) 2,500 °C'], ans:1 }
+];
+
+function saveState() {
+  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  document.getElementById('hud-xp').textContent = state.xp;
+  document.getElementById('hud-quests').textContent = state.quests.length + ' / 15';
+  document.getElementById('hud-cert').textContent = state.cert;
+  const r = state.xp >= 3500 ? 'Grand Remediation Architect' : state.xp >= 1800 ? 'Master Life-Support Specialist' : state.xp >= 600 ? 'Field Technician' : 'Cadet Operator';
+  document.getElementById('hud-rank').textContent = r;
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderQuests() {
+  const box = document.getElementById('quest-list');
+  box.innerHTML = questsData.map(q => {
+    const done = state.quests.includes(q.id);
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;"><span class="badge">${q.id}</span><span class="badge" style="color:var(--green);">+${q.xp} XP</span></div>
+      <h3 style="margin-top:8px;">${q.title}</h3>
+      <p style="font-size:0.83rem;color:var(--muted);">${q.desc}</p>
+      <button class="btn ${done?'green':''}" onclick="completeQuest('${q.id}',${q.xp})">${done?'Completed ✓':'Execute Mission'}</button>
+    </div>`;
+  }).join('');
+}
+
+function completeQuest(id, xp) {
+  if (!state.quests.includes(id)) { state.quests.push(id); state.xp += xp; saveState(); renderQuests(); }
+}
+
+function updateSuitUI() {
+  const s = suitSpecs[document.getElementById('suit-select').value];
+  document.getElementById('suit-specs').innerHTML = `<strong>Mass:</strong> ${s.mass} &bull; <strong>Output:</strong> ${s.pwr} &bull; <strong>Runtime:</strong> ${s.run}<br>${s.note}`;
+  document.getElementById('neck-torque').textContent = s.trq;
+  document.getElementById('water-rate').textContent = s.h2o;
+}
+
+function toggleHelmet() {
+  const v = document.getElementById('suit-select').value;
+  if (v === 'S04' && collarLocked) {
+    logSuit('[SAFETY INTERLOCK] Equalizing Lunar/Mars suit pressure before 1.8s EPM release...');
+  }
+  collarLocked = !collarLocked;
+  document.getElementById('collar-state').textContent = collarLocked ? 'LOCKED (+450 Pa)' : 'RELEASED (1.8s EPM)';
+  logSuit(collarLocked ? '[EPM COLLAR] Magnetic ring engaged in 1.8s. +450 Pa dual-lip seal active.' : '[EPM COLLAR] Helmet doffed in 1.8s! Ready for victim hydration or rapid egress.');
+}
+
+function runSortie() {
+  if (!collarLocked) { logSuit('[WARN] Lock 1.8s EPM collar before entering hazardous zone!'); return; }
+  if (fuelPct < 15) { logSuit('[WARN] Cartridge low! Swap 80g waste-fuel cartridges first.'); return; }
+  fuelPct = Math.max(0, fuelPct - 25);
+  document.getElementById('fuel-pct').textContent = fuelPct + '%';
+  state.xp += 65; saveState();
+  logSuit('[SORTIE COMPLETE] +65 XP! Zero-smoke air scrubbing & closed-loop hydration nominal.');
+}
+
+function swapCartridge() {
+  fuelPct = 100;
+  document.getElementById('fuel-pct').textContent = '100%';
+  state.xp += 30; saveState();
+  logSuit('[MAINTENANCE] Dual 80g reformed-plastic cartridges snapped in (8.17 hr runtime restored). +30 XP.');
+}
+
+function logSuit(msg) {
+  const el = document.getElementById('suit-log');
+  el.innerHTML = msg + '<br>' + el.innerHTML;
+}
+
+function injectFault(code) {
+  activeFault = code;
+  const msgs = {
+    'ERR-P05': '[CRITICAL LOCKOUT] Optical LIBS detected chlorophyll/lignin ratio of living biomass! Auger halted in 8.2 ms (<10 ms limit).',
+    'ERR-P01': '[FAULT ERR-P01] Feedstock moisture 24.5% (>22% limit). Diverting exhaust heat to pre-dryer.',
+    'ERR-P04': '[FAULT ERR-P04] High PVC/sulfur spike detected. Increasing dry CaO sorbent dosing to 6.5 wt%.'
+  };
+  document.getElementById('diag-log').innerHTML = msgs[code] + '<br>' + document.getElementById('diag-log').innerHTML;
+}
+
+function clearFault() {
+  if (!activeFault) return;
+  document.getElementById('diag-log').innerHTML = `[RESOLVED ${activeFault}] Subsystem purged & verified nominal. +75 XP.<br>` + document.getElementById('diag-log').innerHTML;
+  activeFault = null; state.xp += 75; saveState();
+}
+
+function advanceHours(hrs, mult) {
+  const wear = (hrs / 14000) * 100 * mult;
+  dieHp = Math.max(0, Math.round(dieHp - wear));
+  document.getElementById('die-hp').textContent = dieHp + '%';
+}
+
+function serviceWear() {
+  dieHp = 100; document.getElementById('die-hp').textContent = '100%';
+  state.xp += 45; saveState();
+}
+
+function renderExam() {
+  document.getElementById('exam-questions').innerHTML = examBank.map((item, idx) => `
+    <div style="margin-bottom:10px;">
+      <strong>${item.q}</strong>
+      ${item.opts.map((o, oi) => `<label class="q-opt"><input type="radio" name="q${idx}" value="${oi}"> ${o}</label>`).join('')}
+    </div>
+  `).join('');
+}
+
+function gradeExam() {
+  let score = 0;
+  examBank.forEach((item, idx) => {
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (sel && parseInt(sel.value) === item.ans) score++;
+  });
+  const pct = Math.round((score / examBank.length) * 100);
+  const res = document.getElementById('exam-result');
+  if (pct >= 80) {
+    state.cert = 'CPC-L3 Master Specialist';
+    state.xp += 500; saveState();
+    res.style.color = 'var(--green)';
+    res.textContent = `PASSED (${pct}% — ${score}/6)! Qualification CPC-L3 unlocked (+500 XP).`;
+    document.getElementById('dip-name').textContent = document.getElementById('trainee-name').value.trim() || 'Certified Field Operator';
+    document.getElementById('diploma-box').style.display = 'block';
+  } else {
+    res.style.color = 'var(--red)';
+    res.textContent = `Score: ${pct}% (${score}/6). Minimum 80% required—review specs and retry!`;
+  }
+}
+
+renderQuests(); updateSuitUI(); renderExam(); saveState();
+</script>
+</body>
+</html>

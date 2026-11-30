@@ -1,0 +1,59 @@
+{
+  "checkpoint_id": "CPC-MK10.3-M75-AUDIT-CURRICULUM",
+  "milestone": 75,
+  "revision": "Mk10.3",
+  "equations_verified_range": "M-01 to M-269",
+  "governance": {
+    "mandate": "Environmental remediation and waste-to-resource recovery only",
+    "virgin_biomass_lockout": "ERR-P05 optical LIBS < 10 ms hardware trip (verified 8.4 ms)",
+    "exhaust_backpressure_sla": "<= 0.00 kPa (-0.20 kPa Coanda negative draw)"
+  },
+  "verified_equations_mk10_3": {
+    "M-265": {
+      "name": "Second-Law Exergy Efficiency",
+      "formula": "eta_II = Ex_out / Ex_in",
+      "result_pct": 30.56,
+      "first_law_elec_pct": 27.68
+    },
+    "M-266": {
+      "name": "Bulk Dissociation vs Radical Catalysis",
+      "formula": "f_rad = P_plasma_cav / (m_dot_H2O * dH_dissoc)",
+      "bulk_ceiling_W": 2379.93,
+      "radical_fraction_pct": 2.73
+    },
+    "M-267": {
+      "name": "Institutional Unit Economics & Host NPV",
+      "hub_cogs_usd": 1125.86,
+      "gross_margin_pct": 60.5,
+      "payback_grant_yr": 1.26,
+      "payback_unsub_yr": 2.29,
+      "npv_10yr_grant_usd": 6786.55
+    },
+    "M-268": {
+      "name": "25,000-Hr O&M Cost & Fleet Availability",
+      "core_om_usd_hr": 0.014,
+      "full_om_usd_hr": 0.02236,
+      "downtime_min": 130,
+      "availability_pct": 99.9913
+    },
+    "M-269": {
+      "name": "40-Hr Technician Certification & SLA",
+      "curriculum_hours": 40.0,
+      "tiers": [
+        "CPC-L1 (16h)",
+        "CPC-L2 (16h)",
+        "CPC-L3 (8h)"
+      ],
+      "err_p05_trip_ms": 8.4,
+      "hipot_margin_x": 1.49
+    }
+  },
+  "certifications": [
+    "UL 2200 / IEC 62109-1",
+    "EPA 40 CFR 1036/1037 & CARB DECS",
+    "IMO MARPOL Annex VI / MEPC.340(77)",
+    "EPA 40 CFR 60 / MACT (<0.01 ng TEQ/Nm3)",
+    "WHO Potable & ISO 22241-1 (<10 ppm TDS)",
+    "EPA RCRA 40 CFR 261 TCLP-Inert Aggregate"
+  ]
+}

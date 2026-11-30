@@ -1,0 +1,44 @@
+{
+  "checkpoint_id": "CPC-MK11.0-M82-SUIT-TERMSHEET",
+  "revision": "CPC-Mk11.0",
+  "milestone": 82,
+  "verified_equations_total": 283,
+  "governance_lockout": {
+    "fault_code": "ERR-P05",
+    "detection_method": "Optical LIBS + Moisture Impedance",
+    "response_time_ms": 8.4,
+    "mandate": "Strict remediation of anthropogenic waste, exhaust, tailings, and ISRU volatiles; zero virgin forest destruction."
+  },
+  "eva_suit_micro_core": {
+    "dry_mass_kg": 6.8,
+    "continuous_power_w": 120.0,
+    "recycled_thermal_w": 95.0,
+    "distilled_water_l_per_hr": 0.052,
+    "o2_scrub_purity_pct": 99.6,
+    "cartridge_mass_g": 420.0,
+    "autonomy_hr": 14.0,
+    "game_module": "cool-power-core-suit-maintenance.html"
+  },
+  "series_a_and_credit_facility": {
+    "series_a_equity_usd": 18500000,
+    "pre_money_valuation_usd": 55500000,
+    "post_money_valuation_usd": 74000000,
+    "tranches_usd": [
+      7500000,
+      5500000,
+      5500000
+    ],
+    "senior_debt_facility_usd": 15000000,
+    "debt_apr_pct": 7.5,
+    "annual_debt_service_usd": 3707471,
+    "min_dscr_covenant": 1.1,
+    "actual_avg_dscr": 5.59,
+    "audited_equity_irr_pct": 58.62
+  },
+  "new_equations": {
+    "M-280": "P_suit = 120.0 W DC (0.2474 * 485 W pod); E_eva_8h = 960.0 Wh",
+    "M-281": "m_dot_H2O_suit = 0.052 L/h (0.416 L per 8h EVA); eta_water_loop = 98.4%",
+    "M-282": "V_post = $55.50M + $18.50M = $74.00M; Ownership_SeriesA = 25.00%",
+    "M-283": "DS_annual = $15.00M * [0.075*(1.075)^5 / ((1.075)^5 - 1)] = $3,707,471/yr"
+  }
+}

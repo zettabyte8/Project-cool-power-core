@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cool Power Core: Horizons Unbound — Technician Diagnostic Simulator v2</title>
+<script src="cool-power-core-horizons-bridge.js"></script>
+<style>
+  :root {
+    --bg: #0b111a;
+    --panel: #131c2b;
+    --border: #23334d;
+    --accent: #00e5a8;
+    --warn: #ffb020;
+    --danger: #ff4d4d;
+    --info: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header {
+    background: linear-gradient(90deg, #0f172a, #16243b);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 1.25rem; color: var(--accent); letter-spacing: 0.4px; }
+  .hud { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }
+  .badge {
+    background: #1e293b;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .badge span { color: var(--accent); }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #0e1623;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  nav button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  nav button.active, nav button:hover {
+    background: var(--accent);
+    color: #041019;
+    border-color: var(--accent);
+  }
+  main { max-width: 1180px; margin: 20px auto; padding: 0 20px; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card h3 { margin: 0 0 10px 0; font-size: 1rem; color: var(--info); }
+  .metric { font-size: 1.65rem; font-weight: 700; color: var(--accent); }
+  .metric.warn { color: var(--warn); }
+  .metric.danger { color: var(--danger); }
+  .btn {
+    background: #1e293b;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #041019; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.9; color: #041019; }
+  .btn-danger { border-color: var(--danger); color: var(--danger); }
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+  .log-box {
+    background: #070b12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    max-height: 220px;
+    overflow-y: auto;
+    color: #a7f3d0;
+  }
+  progress { width: 100%; height: 12px; border-radius: 6px; overflow: hidden; }
+  .question { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .question label { display: block; margin: 6px 0; cursor: pointer; }
+  #certBanner {
+    display: none;
+    background: linear-gradient(135deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  @media print {
+    header, nav, #tab-faults, #tab-wear, #examForm, .no-print { display: none !important; }
+    #certBanner { display: block !important; color: #000; background: #fff; border: 3px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>COOL POWER CORE: HORIZONS UNBOUND — DIAGNOSTIC SIMULATOR v2</h1>
+    <div style="font-size:0.8rem; color:var(--muted);">CPC-Mk10.8 | Synchronized with Horizons Unbound Save Bridge &amp; Planetary Sandbox</div>
+  </div>
+  <div class="hud">
+    <div class="badge">Rank: <span id="hudRank">Cadet Technician</span></div>
+    <div class="badge">XP: <span id="hudXp">0</span></div>
+    <div class="badge">Certs: <span id="hudCerts">None</span></div>
+    <a href="cool-power-core-planetary-sandbox.html" class="btn btn-primary" style="text-decoration:none; font-size:0.82rem;">Open Planetary Sandbox &rarr;</a>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('faults', this)">1. Live Fault Simulator (ERR-P01–P05)</button>
+  <button onclick="switchTab('wear', this)">2. 25,000-Hr Wear Lab (WEAR-01–06)</button>
+  <button onclick="switchTab('exam', this)">3. Certification Exam (CPC-L1/L2/L3)</button>
+</nav>
+
+<main>
+  <!-- TAB 1: FAULT SIMULATOR -->
+  <section id="tab-faults" class="tab active">
+    <div class="grid">
+      <div class="card">
+        <h3>Net DC Output &amp; Frequency</h3>
+        <div class="metric" id="telPower">485.0 W</div>
+        <div style="font-size:0.85rem; color:var(--muted);">Opposed Piston: <span id="telFreq">50.0 Hz</span> | Bearing: <span id="telRunout">1.85 &mu;m</span></div>
+      </div>
+      <div class="card">
+        <h3>33.6 kV Plasma &amp; Reservoir</h3>
+        <div class="metric" id="telKv">33.60 kV</div>
+        <div style="font-size:0.85rem; color:var(--muted);">Reservoir: <span id="telTemp">90.0 &deg;C</span> | Coand&#259;: <span id="telCoanda">-0.20 kPa</span></div>
+      </div>
+      <div class="card">
+        <h3>Optical LIBS Governance Gate</h3>
+        <div class="metric" id="telLibs">VERIFIED WASTE</div>
+        <div style="font-size:0.85rem; color:var(--muted);">Lockout Latency: <span id="telLatency">8.4 ms (&lt;10 ms)</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Inject Field Fault Scenario</h3>
+      <button class="btn btn-danger" onclick="injectFault('ERR-P01')">ERR-P01: High Feedstock Moisture (28%)</button>
+      <button class="btn btn-danger" onclick="injectFault('ERR-P02')">ERR-P02: Low-Binder Pellet Crumble</button>
+      <button class="btn btn-danger" onclick="injectFault('ERR-P03')">ERR-P03: High-Plastic Die Viscosity Jam</button>
+      <button class="btn btn-danger" onclick="injectFault('ERR-P04')">ERR-P04: High-Sulfur / PVC Acid Spike</button>
+      <button class="btn btn-danger" onclick="injectFault('ERR-P05')">ERR-P05: Virgin Timber / Live Biomass</button>
+      <button class="btn" onclick="resetNormal()">Clear / Normal Cruise</button>
+
+      <div id="faultDiagnosticPanel" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:none;">
+        <h3 id="faultTitle" style="color:var(--warn);">Active Fault</h3>
+        <p id="faultDesc" style="margin:6px 0 12px 0;"></p>
+        <div id="faultActions"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>100 Hz ECU Diagnostic Telemetry Log</h3>
+      <div class="log-box" id="faultLog">[00:00.00] ECU Boot OK. 100 Hz loop active. LIBS optical gate armed (8.4 ms).</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WEAR LAB -->
+  <section id="tab-wear" class="tab">
+    <div class="card" style="margin-bottom:16px;">
+      <h3>25,000-Hour Predictive Maintenance Simulator</h3>
+      <p style="font-size:0.9rem; color:var(--muted);">Simulate runtime hours across standard waste poly-wood (1.0&times; wear) or abrasive mineral rock tailings (3.11&times; wear multiplier).</p>
+      <div style="margin-bottom:12px;">
+        <label style="margin-right:16px;"><input type="radio" name="feedMode" value="1.0" checked /> Standard Waste Poly-Wood (1.0&times; Abrasion)</label>
+        <label><input type="radio" name="feedMode" value="3.11" /> Mineral Rock Tailings / Kerogen (3.11&times; Abrasion)</label>
+      </div>
+      <button class="btn btn-primary" onclick="advanceHours(1000)">Advance +1,000 Hours</button>
+      <button class="btn btn-primary" onclick="advanceHours(5000)">Advance +5,000 Hours</button>
+      <button class="btn" onclick="resetWear()">Reset to 0 Hours</button>
+      <div style="margin-top:12px; font-weight:600;">
+        Cumulative Runtime: <span id="wearHours" style="color:var(--accent);">0</span> / 25,000 hrs |
+        Scheduled Downtime: <span id="wearDowntime" style="color:var(--info);">0</span> min |
+        Availability: <span id="wearAvail" style="color:var(--accent);">100.0000%</span>
+      </div>
+    </div>
+
+    <div class="grid" id="wearGrid"></div>
+  </section>
+
+  <!-- TAB 3: CERTIFICATION EXAM -->
+  <section id="tab-exam" class="tab">
+    <div class="card">
+      <h3>Field-Service Qualification Exam (CPC-L1 / CPC-L2 / CPC-L3)</h3>
+      <p style="font-size:0.9rem; color:var(--muted);">Score &ge; 80% (5/6) to unlock your Field Technician Certification, earn +500 XP in Horizons Unbound, and generate a printable certificate.</p>
+      <div style="margin-bottom:14px;">
+        <label>Trainee Name / Callsign: <input type="text" id="traineeName" value="Field Engineer" style="background:#0b111a; color:#fff; border:1px solid var(--border); padding:6px 10px; border-radius:4px;" /></label>
+      </div>
+      <form id="examForm">
+        <div class="question">
+          <strong>1. What is the maximum optical LIBS lockout latency permitted when virgin wood or live chlorophyll is detected (ERR-P05)?</strong>
+          <label><input type="radio" name="q1" value="a" /> &lt; 10 ms (8.4 ms verified hardware gate)</label>
+          <label><input type="radio" name="q1" value="b" /> 2.5 seconds after combustion</label>
+          <label><input type="radio" name="q1" value="c" /> 500 ms via exhaust O2 sensor</label>
+        </div>
+        <div class="question">
+          <strong>2. How does preheating the water reservoir to 90 &deg;C via waste heat affect ultrasonic cavitation?</strong>
+          <label><input type="radio" name="q2" value="a" /> Increases cavitation energy required by 40%</label>
+          <label><input type="radio" name="q2" value="b" /> Reduces the cavitation pressure barrier by 68.23% (saving 383.84 W_th)</label>
+          <label><input type="radio" name="q2" value="c" /> Eliminates the need for the 33.6 kV plasma core</label>
+        </div>
+        <div class="question">
+          <strong>3. What static pressure differential must the Coand&#259; exhaust collar maintain on host truck/ship stacks?</strong>
+          <label><input type="radio" name="q3" value="a" /> +12.5 kPa positive backpressure</label>
+          <label><input type="radio" name="q3" value="b" /> &le; 0.00 kPa (-0.20 kPa negative vortex draw / zero backpressure)</label>
+          <label><input type="radio" name="q3" value="c" /> +4.2 kPa boost pressure</label>
+        </div>
+        <div class="question">
+          <strong>4. When processing abrasive mineral rock tailings (CPC-P03), what wear multiplier applies to the WC-Co ring die (WEAR-01)?</strong>
+          <label><input type="radio" name="q4" value="a" /> 0.50&times; (slower wear)</label>
+          <label><input type="radio" name="q4" value="b" /> 3.11&times; (reducing interval from 14,000 h to 4,500 h)</label>
+          <label><input type="radio" name="q4" value="c" /> 10.0&times; (hourly replacement)</label>
+        </div>
+        <div class="question">
+          <strong>5. Which corrective sequence resolves ERR-P04 (High-Sulfur / PVC Acid Gas Spike)?</strong>
+          <label><input type="radio" name="q5" value="a" /> Increase dry CaO sorbent dosing to 6.5 wt% and verify SCR/condenser pH</label>
+          <label><input type="radio" name="q5" value="b" /> Shut off the water reservoir and vent raw flue gas</label>
+          <label><input type="radio" name="q5" value="c" /> Bypass the 33.6 kV plasma arc</label>
+        </div>
+        <div class="question">
+          <strong>6. What is the maximum reactor temperature cap when devolatilizing carbonate-rich mineral rock fuel to avoid endothermic CaCO3 calcination losses?</strong>
+          <label><input type="radio" name="q6" value="a" /> &lt; 600 &deg;C (540–580 &deg;C window)</label>
+          <label><input type="radio" name="q6" value="b" /> 1,450 &deg;C</label>
+          <label><input type="radio" name="q6" value="c" /> 2,200 &deg;C</label>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="gradeExam()">Submit Exam &amp; Sync Bridge</button>
+      </form>
+
+      <div id="certBanner">
+        <div style="font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent);">Cool Power Core: Horizons Unbound</div>
+        <h2 style="margin:8px 0;">CERTIFICATE OF FIELD-SERVICE QUALIFICATION</h2>
+        <p>Awarded to <strong id="certRecipient" style="font-size:1.2rem;">Field Engineer</strong></p>
+        <p id="certDetails">Certified in CPC-L1 Operator, CPC-L2 Field Technician &amp; CPC-L3 Master HV/Plasma Diagnostics</p>
+        <p style="font-size:0.85rem; color:var(--muted);">Verified Score: <span id="certScore"></span> | Bridged to Horizons Unbound Save Profile</p>
+        <button class="btn btn-primary no-print" onclick="window.print()">Print / Save PDF Certificate</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Fallback bridge if standalone file is opened without external JS present
+if (!window.HorizonsBridge) {
+  window.HorizonsBridge = {
+    KEY: 'cpc_horizons_unbound_save_v1',
+    load() {
+      try {
+        return JSON.parse(localStorage.getItem(this.KEY)) || { xp: 0, rank: 'Cadet Technician', certs: [], faultsResolved: [], missions: {} };
+      } catch(e) { return { xp: 0, rank: 'Cadet Technician', certs: [], faultsResolved: [], missions: {} }; }
+    },
+    save(state) {
+      if (state.xp >= 1000) state.rank = 'Master Plasma Engineer';
+      else if (state.xp >= 500) state.rank = 'Certified Field Specialist';
+      else if (state.xp >= 150) state.rank = 'Junior Core Technician';
+      localStorage.setItem(this.KEY, JSON.stringify(state));
+      window.postMessage({ type: 'CPC_BRIDGE_UPDATE', payload: state }, '*');
+      return state;
+    },
+    awardXP(pts, reason) {
+      const s = this.load();
+      s.xp += pts;
+      return this.save(s);
+    },
+    unlockCert(certId) {
+      const s = this.load();
+      if (!s.certs.includes(certId)) s.certs.push(certId);
+      return this.save(s);
+    },
+    recordFaultFixed(code) {
+      const s = this.load();
+      if (!s.faultsResolved.includes(code)) {
+        s.faultsResolved.push(code);
+        s.xp += 75;
+      }
+      return this.save(s);
+    }
+  };
+}
+
+function refreshHUD() {
+  const s = window.HorizonsBridge.load();
+  document.getElementById('hudRank').textContent = s.rank || 'Cadet Technician';
+  document.getElementById('hudXp').textContent = s.xp || 0;
+  document.getElementById('hudCerts').textContent = (s.certs && s.certs.length) ? s.certs.join(', ') : 'None';
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function logMsg(msg, isWarn=false) {
+  const box = document.getElementById('faultLog');
+  const t = new Date().toTimeString().split(' ')[0];
+  const line = document.createElement('div');
+  line.style.color = isWarn ? '#ffb020' : '#a7f3d0';
+  line.textContent = `[${t}] ${msg}`;
+  box.prepend(line);
+}
+
+const FAULTS = {
+  'ERR-P01': {
+    title: 'ERR-P01: High Feedstock Moisture Detected (28.4% > 18.0% Limit)',
+    desc: 'Excess water vapor is quenching the pyrolysis retort and dropping reservoir temperature to 76.2 °C.',
+    tel: { power: '392.0 W', freq: '46.5 Hz', kv: '31.80 kV', temp: '76.2 °C', libs: 'MOISTURE WARN' },
+    options: [
+      { text: 'Divert 100% exhaust slipstream to pre-dryer & trim water injection to 0.32 L/h', correct: true },
+      { text: 'Increase water injection to 0.90 L/h to flood the cavitator', correct: false }
+    ]
+  },
+  'ERR-P02': {
+    title: 'ERR-P02: Low-Binder Pellet Crumble (Fines > 12%)',
+    desc: 'Cellulosic feedstock lacks thermoplastic binder; uncompacted dust is causing pressure fluctuations.',
+    tel: { power: '418.5 W', freq: '48.1 Hz', kv: '33.10 kV', temp: '88.5 °C', libs: 'LOW BINDER' },
+    options: [
+      { text: 'Blend 15 wt% waste LDPE/polyolefin wrapper into hopper & switch to Mode B micro-mill', correct: true },
+      { text: 'Add raw green wood chips to increase sap viscosity', correct: false }
+    ]
+  },
+  'ERR-P03': {
+    title: 'ERR-P03: High-Plastic Die Viscosity Jam (Auger Torque 118%)',
+    desc: 'Pure polyolefin stream over-softened in the 145 °C WC-Co die, spiking auger drive current.',
+    tel: { power: '440.0 W', freq: '49.0 Hz', kv: '33.60 kV', temp: '92.4 °C', libs: 'DIE TORQUE HI' },
+    options: [
+      { text: 'Pulse auger reverse 1.5 s, reduce die heat to 115 °C, and co-feed 35 wt% dried sludge/char', correct: true },
+      { text: 'Force auger forward at 200% current until die clears', correct: false }
+    ]
+  },
+  'ERR-P04': {
+    title: 'ERR-P04: High-Sulfur / PVC Acid Gas Spike (HCl/SO2 > Threshold)',
+    desc: 'Halogenated PVC or high-sulfur tire/tailings detected by downstream stack sensor.',
+    tel: { power: '478.0 W', freq: '50.0 Hz', kv: '33.60 kV', temp: '90.1 °C', libs: 'ACID SCRUB HI' },
+    options: [
+      { text: 'Boost dry CaO/Na2CO3 sorbent feeder to 6.5 wt% & engage dual-stage halide quench', correct: true },
+      { text: 'Disable the SCR catalyst and bypass the condenser', correct: false }
+    ]
+  },
+  'ERR-P05': {
+    title: 'ERR-P05: VIRGIN TIMBER / LIVE CHLOROPHYLL DETECTED (8.4 ms Lockout)',
+    desc: 'Optical LIBS spectrometer detected live plant chlorophyll/virgin wood. Hardware hopper gate slammed shut in 8.4 ms!',
+    tel: { power: '0.0 W (SAFE)', freq: '0.0 Hz', kv: '0.00 kV', temp: '89.8 °C', libs: 'LOCKED (ERR-P05)' },
+    options: [
+      { text: 'Purge hopper of virgin biomass, load verified MRF plastic/sludge waste, and reset LIBS gate', correct: true },
+      { text: 'Override the optical LIBS sensor in firmware to burn the timber', correct: false }
+    ]
+  }
+};
+
+let activeFaultCode = null;
+
+function injectFault(code) {
+  activeFaultCode = code;
+  const f = FAULTS[code];
+  document.getElementById('telPower').textContent = f.tel.power;
+  document.getElementById('telPower').className = 'metric danger';
+  document.getElementById('telFreq').textContent = f.tel.freq;
+  document.getElementById('telKv').textContent = f.tel.kv;
+  document.getElementById('telTemp').textContent = f.tel.temp;
+  document.getElementById('telLibs').textContent = f.tel.libs;
+  document.getElementById('telLibs').className = 'metric warn';
+
+  const panel = document.getElementById('faultDiagnosticPanel');
+  panel.style.display = 'block';
+  document.getElementById('faultTitle').textContent = f.title;
+  document.getElementById('faultDesc').textContent = f.desc;
+
+  const actions = document.getElementById('faultActions');
+  actions.innerHTML = '';
+  f.options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'btn';
+    b.textContent = opt.text;
+    b.onclick = () => resolveFault(code, opt.correct);
+    actions.appendChild(b);
+  });
+  logMsg(`FAULT TRIGGERED: ${f.title}`, true);
+}
+
+function resolveFault(code, isCorrect) {
+  if (isCorrect) {
+    window.HorizonsBridge.recordFaultFixed(code);
+    refreshHUD();
+    logMsg(`RESOLVED ${code}: Correct remediation procedure executed (+75 XP synced to Horizons Unbound).`);
+    resetNormal();
+  } else {
+    logMsg(`INCORRECT ACTION for ${code}: Violates Cool Power Core safety/remediation protocol! Try again.`, true);
+  }
+}
+
+function resetNormal() {
+  activeFaultCode = null;
+  document.getElementById('faultDiagnosticPanel').style.display = 'none';
+  document.getElementById('telPower').textContent = '485.0 W';
+  document.getElementById('telPower').className = 'metric';
+  document.getElementById('telFreq').textContent = '50.0 Hz';
+  document.getElementById('telKv').textContent = '33.60 kV';
+  document.getElementById('telTemp').textContent = '90.0 °C';
+  document.getElementById('telLibs').textContent = 'VERIFIED WASTE';
+  document.getElementById('telLibs').className = 'metric';
+}
+
+// WEAR LAB
+const WEAR_ITEMS = [
+  { id: 'WEAR-01', name: 'WC-Co Pellet Ring Die', baseLife: 14000, swapMin: 12, abrasiveAffected: true },
+  { id: 'WEAR-02', name: 'TiAlN 17-4 PH Auger Screw', baseLife: 18000, swapMin: 15, abrasiveAffected: true },
+  { id: 'WEAR-03', name: 'Y-TZP Zirconia Micro-Mill Burrs', baseLife: 12500, swapMin: 10, abrasiveAffected: true },
+  { id: 'WEAR-04', name: 'CPM M4 Rotary Shear Blade', baseLife: 8500, swapMin: 5, abrasiveAffected: true },
+  { id: 'WEAR-05', name: 'Al2O3 / Quartz HV Plasma Liner', baseLife: 12500, swapMin: 18, abrasiveAffected: false },
+  { id: 'WEAR-06', name: '5 µm Air-Bearing Purge Filter', baseLife: 5000, swapMin: 2, abrasiveAffected: false }
+];
+
+let simHours = 0;
+let totalDowntimeMin = 0;
+let wearCounters = WEAR_ITEMS.map(() => 0);
+
+function renderWear() {
+  const grid = document.getElementById('wearGrid');
+  grid.innerHTML = '';
+  const mult = parseFloat(document.querySelector('input[name="feedMode"]:checked').value);
+  WEAR_ITEMS.forEach((item, idx) => {
+    const effLife = item.abrasiveAffected ? Math.round(item.baseLife / mult) : item.baseLife;
+    const pct = Math.min(100, Math.round((wearCounters[idx] / effLife) * 100));
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <h3>${item.id}: ${item.name}</h3>
+      <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
+        Effective Interval: <strong>${effLife.toLocaleString()} hrs</strong> (${item.swapMin} min swap)
+      </div>
+      <progress value="${pct}" max="100"></progress>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+        <span style="font-size:0.85rem;">Wear: <strong>${pct}%</strong> (${Math.round(wearCounters[idx])} h)</span>
+        <button class="btn" style="padding:4px 10px; font-size:0.8rem;" onclick="swapPart(${idx})">Swap Part</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('wearHours').textContent = simHours.toLocaleString();
+  document.getElementById('wearDowntime').textContent = totalDowntimeMin;
+  const avail = simHours === 0 ? 100 : ((simHours * 60 - totalDowntimeMin) / (simHours * 60)) * 100;
+  document.getElementById('wearAvail').textContent = avail.toFixed(4) + '%';
+}
+
+function advanceHours(hrs) {
+  simHours += hrs;
+  WEAR_ITEMS.forEach((_, idx) => { wearCounters[idx] += hrs; });
+  renderWear();
+}
+
+function swapPart(idx) {
+  wearCounters[idx] = 0;
+  totalDowntimeMin += WEAR_ITEMS[idx].swapMin;
+  window.HorizonsBridge.awardXP(25, 'Preventative Maintenance Swap');
+  refreshHUD();
+  renderWear();
+}
+
+function resetWear() {
+  simHours = 0;
+  totalDowntimeMin = 0;
+  wearCounters = WEAR_ITEMS.map(() => 0);
+  renderWear();
+}
+
+// EXAM
+function gradeExam() {
+  const ans = { q1: 'a', q2: 'b', q3: 'b', q4: 'b', q5: 'a', q6: 'a' };
+  let score = 0;
+  for (let k in ans) {
+    const sel = document.querySelector(`input[name="${k}"]:checked`);
+    if (sel && sel.value === ans[k]) score++;
+  }
+  const pct = Math.round((score / 6) * 100);
+  if (score >= 5) {
+    const name = document.getElementById('traineeName').value || 'Field Engineer';
+    document.getElementById('certRecipient').textContent = name;
+    document.getElementById('certScore').textContent = `${score}/6 (${pct}%)`;
+    document.getElementById('certBanner').style.display = 'block';
+    window.HorizonsBridge.unlockCert('CPC-L1');
+    window.HorizonsBridge.unlockCert('CPC-L2');
+    window.HorizonsBridge.unlockCert('CPC-L3');
+    window.HorizonsBridge.awardXP(500, 'Passed Field-Service Qualification Exam');
+    refreshHUD();
+  } else {
+    alert(`Score: ${score}/6 (${pct}%). Minimum 5/6 (80%) required to certify. Review the Fault Simulator and Wear Lab and try again!`);
+  }
+}
+
+refreshHUD();
+renderWear();
+</script>
+</body>
+</html>

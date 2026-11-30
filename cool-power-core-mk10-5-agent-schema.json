@@ -1,0 +1,31 @@
+{
+  "checkpoint_id": "CPC-MK10.5-M77-SERIES-A-DECK",
+  "revision": "Mk10.5",
+  "milestone": 77,
+  "verified_equations_range": "M-01 to M-279",
+  "deliverable": "cool-power-core-mk10-5-series-a-pitch-deck.pptx",
+  "slides_count": 10,
+  "audited_financials": {
+    "series_a_equity_usd": 18500000,
+    "senior_project_debt_usd": 15000000,
+    "debt_apr_pct": 7.5,
+    "annual_debt_service_usd": 3707471,
+    "equity_irr_pct": 58.62,
+    "npv_10pct_wacc_usd": 34250000,
+    "five_yr_cumulative_revenue_usd": 240477000,
+    "five_yr_cumulative_ebitda_usd": 83541000,
+    "five_yr_cumulative_fcf_usd": 43386000,
+    "avg_dscr": 5.59,
+    "cumulative_pods_y5": 70500,
+    "hardware_msrp_usd": 2850.0,
+    "hub_cogs_usd": 1125.86,
+    "hardware_gross_margin_pct": 60.5,
+    "annual_saas_per_pod_usd": 256.0
+  },
+  "new_equations_mk10_5": {
+    "M-276": "Five-Year Cumulative Revenue = 7.765 + 25.488 + 49.278 + 68.648 + 89.298 = $240.477M",
+    "M-277": "Five-Year Cumulative EBITDA = 1.584 + 7.641 + 16.418 + 24.477 + 33.421 = $83.541M (34.74% blended margin)",
+    "M-278": "Year-5 SaaS Revenue Share = $18.048M / $89.298M = 20.21% recurring annuity share",
+    "M-279": "Use-of-Proceeds Sum = $6.20M + $4.10M + $3.40M + $2.80M + $2.00M = $18.500M (100.0% allocated)"
+  }
+}

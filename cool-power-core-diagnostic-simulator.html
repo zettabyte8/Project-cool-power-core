@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Power Core: Horizons Unbound — Technician Diagnostic Simulator & Certification Exam</title>
+<style>
+  :root {
+    --bg: #0b111e;
+    --panel: #131c2e;
+    --panel-alt: #19243b;
+    --border: #263554;
+    --accent: #00e5ff;
+    --accent-dim: rgba(0, 229, 255, 0.14);
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --mono: 'Courier New', Courier, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 1.25rem; color: #fff; letter-spacing: 0.4px; }
+  header .sub { font-size: 0.85rem; color: var(--muted); }
+  .badge-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .badge {
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .badge.earned { background: rgba(16, 185, 129, 0.18); border-color: var(--green); color: #6ee7b7; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: #fff; border-color: var(--accent); }
+  .tab-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 10px;
+  }
+  .gauge {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .gauge .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+  .gauge .val { font-size: 1.15rem; font-family: var(--mono); font-weight: bold; color: #fff; margin-top: 2px; }
+  .gauge.warn { border-color: var(--amber); background: rgba(245, 158, 11, 0.1); }
+  .gauge.warn .val { color: #fcd34d; }
+  .gauge.crit { border-color: var(--red); background: rgba(239, 68, 68, 0.14); }
+  .gauge.crit .val { color: #fca5a5; }
+  .gauge.ok { border-color: var(--green); }
+  .gauge.ok .val { color: #6ee7b7; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  button.action {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  button.action:hover { border-color: var(--accent); color: #fff; }
+  button.action.fault { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+  button.action.fault:hover { background: rgba(239, 68, 68, 0.18); border-color: var(--red); }
+  button.action.primary { background: var(--accent); color: #05101c; border-color: var(--accent); font-weight: 700; }
+  button.action.primary:hover { filter: brightness(1.1); }
+  .terminal {
+    background: #060a12;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #93c5fd;
+    height: 185px;
+    overflow-y: auto;
+  }
+  .terminal div { margin-bottom: 4px; }
+  .log-err { color: #f87171; }
+  .log-warn { color: #fbbf24; }
+  .log-ok { color: #34d399; }
+  .step-box {
+    background: var(--panel-alt);
+    border-left: 3px solid var(--amber);
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+  .step-box.resolved { border-left-color: var(--green); }
+  .choice-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .choice-btn {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.86rem;
+  }
+  .choice-btn:hover { border-color: var(--accent); background: var(--accent-dim); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--accent); font-size: 0.78rem; text-transform: uppercase; }
+  .prog-bar { width: 100%; height: 10px; background: #090e17; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; background: var(--green); transition: width 0.25s ease; }
+  .exam-q { background: var(--panel-alt); padding: 14px; border-radius: 6px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .exam-q h4 { margin-bottom: 8px; font-size: 0.92rem; color: #fff; }
+  .exam-opt { display: block; margin: 6px 0; font-size: 0.86rem; cursor: pointer; }
+  .cert-box {
+    border: 2px solid var(--green);
+    background: linear-gradient(135deg, #0d1d26 0%, #102a27 100%);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 14px;
+    display: none;
+  }
+  .cert-box h3 { color: #6ee7b7; font-size: 1.25rem; margin-bottom: 6px; }
+  input[type="text"] {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 260px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>COOL POWER CORE: HORIZONS UNBOUND — DIAGNOSTIC SIMULATOR</h1>
+    <div class="sub">CPC-Mk10.6 Interactive Field-Service Trainer &amp; Certification Module (zettabyte8 / project-cool-power-core)</div>
+    <div class="badge-bar">
+      <span class="badge" id="badge-l1">CPC-L1 OPERATOR: LOCKED</span>
+      <span class="badge" id="badge-l2">CPC-L2 FIELD TECH: LOCKED</span>
+      <span class="badge" id="badge-l3">CPC-L3 MASTER HV: LOCKED</span>
+    </div>
+  </div>
+  <div style="text-align:right; font-family:var(--mono); font-size:0.8rem; color:var(--muted);">
+    <div>ECU LOOP: <span style="color:var(--green);">100 Hz ACTIVE</span></div>
+    <div>LIBS LOCKOUT: <span style="color:var(--accent);">&lt; 10 ms ARMED</span></div>
+    <div>SCORE: <span id="hud-score" style="color:#fff; font-weight:bold;">0</span> XP</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('sim', this)">1. Live Fault Simulator (ERR-P01–P05)</button>
+  <button class="tab-btn" onclick="switchTab('wear', this)">2. Predictive Wear Lab (WEAR-01–06)</button>
+  <button class="tab-btn" onclick="switchTab('exam', this)">3. CPC-L1 / L2 / L3 Certification Exam</button>
+</div>
+
+<!-- TAB 1: LIVE FAULT SIMULATOR -->
+<div id="tab-sim" class="view active">
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <h2>Live Pod Telemetry (0.2 Hz Merkle Stream)</h2>
+        <div class="telemetry-grid">
+          <div class="gauge ok" id="g-state"><div class="lbl">ECU State</div><div class="val" id="t-state">CRUISE_PYRO</div></div>
+          <div class="gauge ok" id="g-power"><div class="lbl">Net DC Export</div><div class="val" id="t-power">485.4 W</div></div>
+          <div class="gauge ok" id="g-hv"><div class="lbl">ZVS Corona HV</div><div class="val" id="t-hv">33.61 kV</div></div>
+          <div class="gauge ok" id="g-res"><div class="lbl">Thermal Reservoir</div><div class="val" id="t-res">90.2 °C</div></div>
+          <div class="gauge ok" id="g-moist"><div class="lbl">Feed Moisture</div><div class="val" id="t-moist">11.4 %</div></div>
+          <div class="gauge ok" id="g-auger"><div class="lbl">Auger Torque</div><div class="val" id="t-auger">4.2 Nm</div></div>
+          <div class="gauge ok" id="g-gas"><div class="lbl">Stack HCl / SO₂</div><div class="val" id="t-gas">1.8 ppm</div></div>
+          <div class="gauge ok" id="g-libs"><div class="lbl">Optical LIBS Scan</div><div class="val" id="t-libs">ANTHROPOGENIC</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Inject Fault Scenario (Trainee Assessment)</h2>
+        <div class="btn-group">
+          <button class="action fault" onclick="triggerFault('ERR-P01')">Inject ERR-P01 (High Moisture)</button>
+          <button class="action fault" onclick="triggerFault('ERR-P02')">Inject ERR-P02 (Low Binder Friability)</button>
+          <button class="action fault" onclick="triggerFault('ERR-P03')">Inject ERR-P03 (High-Plastic Surge)</button>
+          <button class="action fault" onclick="triggerFault('ERR-P04')">Inject ERR-P04 (HCl / SO₂ Spike)</button>
+          <button class="action fault" onclick="triggerFault('ERR-P05')">Inject ERR-P05 (Virgin Biomass)</button>
+          <button class="action" onclick="resetPod()">Reset Pod to Nominal</button>
+        </div>
+        <div id="diag-panel" class="step-box resolved">
+          <strong>System Nominal:</strong> Select any <code>ERR-P01</code> through <code>ERR-P05</code> fault above to practice step-by-step root-cause diagnosis and ECU recovery.
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>ECU Telemetry &amp; Diagnostic Event Log</h2>
+        <div class="terminal" id="term-log">
+          <div class="log-ok">[00:00.00] CPC-Mk10.6 STM32H743 ECU initialized (100 Hz deterministic loop).</div>
+          <div class="log-ok">[00:00.10] 50 kV DC dielectric potting check PASS (18.0 uA leakage).</div>
+          <div class="log-ok">[00:00.20] Optical LIBS spectrometer active: virgin-biomass lockout ARMED (&lt;10 ms).</div>
+          <div>[00:00.30] Nominal cruise active: 485.4 W DC export, +0.212 L/h distilled water.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Diagnostic Reference Quick-Card</h2>
+        <table>
+          <thead><tr><th>Code</th><th>Trigger Threshold</th><th>Automated &amp; Field Action</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ERR-P01</strong></td><td>Moisture &gt; 18.0%</td><td>Divert 100% high-temp exhaust to drying jacket; pause auger 45 s.</td></tr>
+            <tr><td><strong>ERR-P02</strong></td><td>Pellet density &lt; 0.85 g/cm³</td><td>Dose 8% waste LDPE binder trim; increase die heat to 135 °C.</td></tr>
+            <tr><td><strong>ERR-P03</strong></td><td>Torque &gt; 9.5 Nm (plastic surge)</td><td>Reverse auger 1.5 turns; open Coandă bypass to cool die to 105 °C.</td></tr>
+            <tr><td><strong>ERR-P04</strong></td><td>Stack HCl/SO₂ &gt; 15 ppm</td><td>Boost dry CaO sorbent feed to 6.5 wt%; verify SCR temp &gt; 260 °C.</td></tr>
+            <tr><td><strong>ERR-P05</strong></td><td>LIBS chlorophyll / K-line (&lt;10 ms)</td><td>Hard-lockout shear &amp; auger; purge hopper; log ECDSA audit event.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: PREDICTIVE WEAR LAB -->
+<div id="tab-wear" class="view">
+  <div class="card">
+    <h2>25,000-Hour Predictive Wear &amp; Abrasive Multiplier Lab (WEAR-01 to WEAR-06)</h2>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+      Simulate operating hours across different remediation feedstocks. Abrasive mineral tailings ("rock fuel") apply a <strong>3.11× wear multiplier</strong> to pelletizer and micro-mill surfaces while keeping core O&amp;M near $0.0140/hr.
+    </p>
+    <div class="btn-group">
+      <button class="action primary" onclick="advanceHours(1000, 1.0)">+1,000 Hrs (Standard Poly-Wood 1.0×)</button>
+      <button class="action primary" onclick="advanceHours(1000, 3.11)">+1,000 Hrs (Mineral Rock Fuel 3.11×)</button>
+      <button class="action" onclick="serviceAllWorn()">Service / Swap Due Components</button>
+      <button class="action" onclick="resetWear()">Reset Wear Counters (0 Hrs)</button>
+    </div>
+    <div style="margin-bottom:12px; font-family:var(--mono); font-size:0.88rem;">
+      CUMULATIVE RUNTIME: <span id="wear-hours" style="color:var(--accent); font-weight:bold;">0</span> hrs |
+      TOTAL SCHEDULED DOWNTIME: <span id="wear-downtime" style="color:#fff;">0</span> min |
+      AVAILABILITY: <span id="wear-avail" style="color:var(--green);">100.000%</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Component &amp; Material</th>
+          <th>Base Interval</th>
+          <th>Swap Time</th>
+          <th>Remaining Life</th>
+          <th>Health Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="wear-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 3: CERTIFICATION EXAM -->
+<div id="tab-exam" class="view">
+  <div class="card">
+    <h2>Technician Certification Assessment (CPC-L1 / CPC-L2 / CPC-L3)</h2>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+      Enter your trainee name or GitHub handle and answer all 6 field-service questions. Scoring <strong>80% or higher</strong> unlocks your official <em>Cool Power Core: Horizons Unbound</em> Field Specialist Certificate.
+    </p>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:0.85rem; color:var(--muted); margin-right:8px;">Trainee Name / Handle:</label>
+      <input type="text" id="trainee-name" placeholder="e.g., Alex Mercer / zettabyte8">
+    </div>
+    <div id="exam-container"></div>
+    <button class="action primary" onclick="gradeExam()">Submit Certification Exam</button>
+
+    <div class="cert-box" id="cert-output">
+      <h3>CERTIFICATE OF FIELD-SERVICE QUALIFICATION</h3>
+      <p style="font-size:0.9rem; color:#e2e8f0;">This certifies that <strong id="cert-holder" style="color:var(--accent);">Trainee</strong> has successfully demonstrated proficiency in Cool Power Core (CPC-Mk10.6) thermodynamic bounds, optical LIBS governance, predictive wear maintenance, and high-voltage fault diagnostics.</p>
+      <p style="font-family:var(--mono); font-size:0.8rem; color:#6ee7b7; margin-top:8px;" id="cert-meta"></p>
+      <button class="action" style="margin-top:12px;" onclick="window.print()">Print / Save Certificate PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let xp = 0;
+  let activeFault = null;
+  let faultStep = 0;
+
+  const faults = {
+    'ERR-P01': {
+      title: 'ERR-P01: Feedstock High Moisture (> 18.0%)',
+      telemetry: { state: 'DRYING_HOLD', power: '310.2 W', hv: '33.58 kV', res: '88.9 °C', moist: '24.6 %', auger: '3.9 Nm', gas: '2.1 ppm', libs: 'ANTHROPOGENIC' },
+      crit: ['g-moist'], warn: ['g-state', 'g-power'],
+      steps: [
+        {
+          q: 'Step 1 (Root Cause): Moisture impedance sensor reads 24.6% on wet municipal biosolids/plastics, threatening 90 °C reservoir stability. What is the first automated ECU response?',
+          options: [
+            { text: 'Divert 100% high-temp exhaust slipstream to the drying jacket and pause pellet auger for 45 s', ok: true },
+            { text: 'Increase ZVS plasma voltage to 60 kV to boil the hopper', ok: false },
+            { text: 'Bypass the 5 um air-bearing HEPA purge shield', ok: false }
+          ]
+        },
+        {
+          q: 'Step 2 (Field Verification): After the 45 s thermal drying cycle brings moisture down to 13.8%, what must the technician verify before resuming normal cruise?',
+          options: [
+            { text: 'Confirm pellet die temperature is 115–135 °C and condensate drain trap is clear', ok: true },
+            { text: 'Disable the optical LIBS spectrometer', ok: false },
+            { text: 'Drain the 90 °C thermal water reservoir completely', ok: false }
+          ]
+        }
+      ]
+    },
+    'ERR-P02': {
+      title: 'ERR-P02: Low Binder Friability (< 0.85 g/cm³)',
+      telemetry: { state: 'BINDER_TRIM', power: '395.0 W', hv: '33.60 kV', res: '90.1 °C', moist: '9.8 %', auger: '2.1 Nm', gas: '2.4 ppm', libs: 'ANTHROPOGENIC' },
+      crit: ['g-auger'], warn: ['g-state', 'g-power'],
+      steps: [
+        {
+          q: 'Step 1 (Root Cause): Mineral coal-spoil pellets are crumbling before entering the pyrolysis retort. Which trim action restores structural pellet density?',
+          options: [
+            { text: 'Dose 8 wt% shredded waste LDPE/polyolefin binder and raise WC-Co die temp to 135 °C', ok: true },
+            { text: 'Add raw river water directly into the 33.6 kV corona gap', ok: false },
+            { text: 'Cut linear alternator frequency from 50 Hz to 10 Hz', ok: false }
+          ]
+        },
+        {
+          q: 'Step 2 (Dust Protection): While friable dust was present, which subsystem prevented abrasive particles from entering the 5 um air bearings?',
+          options: [
+            { text: 'Positive-pressure HEPA purge bleed from the VGT cold side + electrostatic ash precipitator', ok: true },
+            { text: 'Gravity settling inside the alternator magnets', ok: false },
+            { text: 'Open atmospheric vents on the bearing housing', ok: false }
+          ]
+        }
+      ]
+    },
+    'ERR-P03': {
+      title: 'ERR-P03: High-Plastic Thermal Surge (Torque > 9.5 Nm)',
+      telemetry: { state: 'AUGER_REV_COOL', power: '340.5 W', hv: '33.59 kV', res: '91.4 °C', moist: '6.2 %', auger: '11.4 Nm', gas: '3.0 ppm', libs: 'ANTHROPOGENIC' },
+      crit: ['g-auger'], warn: ['g-state', 'g-res'],
+      steps: [
+        {
+          q: 'Step 1 (Anti-Jam Protocol): High-HDPE e-waste melted prematurely in the feed throat, spiking auger torque to 11.4 Nm. What sequence clears the throat?',
+          options: [
+            { text: 'Reverse 17-4 PH auger 1.5 turns and open the Coandă cooling bypass to drop die temp to 105 °C', ok: true },
+            { text: 'Force forward auger current to 300% rated amperage', ok: false },
+            { text: 'Shut off the 90 °C reservoir circulation pump', ok: false }
+          ]
+        },
+        {
+          q: 'Step 2 (Feed Blending): How should the operator rebalance the hopper feed to prevent repeat plastic surging?',
+          options: [
+            { text: 'Blend 35–45 wt% higher-melting mineral tailings or dried biosolids with the polyolefin stream', ok: true },
+            { text: 'Feed 100% pure low-melting wax without carrier solids', ok: false },
+            { text: 'Remove the tungsten-carbide ring die completely', ok: false }
+          ]
+        }
+      ]
+    },
+    'ERR-P04': {
+      title: 'ERR-P04: Acid-Gas Spike (Stack HCl / SO₂ > 15 ppm)',
+      telemetry: { state: 'SORBENT_BOOST', power: '460.8 W', hv: '33.62 kV', res: '90.3 °C', moist: '10.5 %', auger: '4.5 Nm', gas: '22.4 ppm', libs: 'ANTHROPOGENIC' },
+      crit: ['g-gas'], warn: ['g-state'],
+      steps: [
+        {
+          q: 'Step 1 (Halide / Sulfur Capture): Shredded PVC/rubber triggered an HCl/SO₂ spike to 22.4 ppm. What is the immediate chemical neutralization action?',
+          options: [
+            { text: 'Boost dry CaO / Na₂CO₃ sorbent dosing to 6.5 wt% and confirm V₂O₅/TiO₂ SCR temp > 260 °C', ok: true },
+            { text: 'Vent raw exhaust ahead of the SCR honeycomb block', ok: false },
+            { text: 'Turn off the 33.6 kV ZVS plasma radical generator', ok: false }
+          ]
+        },
+        {
+          q: 'Step 2 (Byproduct Verification): What form does the captured chlorine/sulfur take after reacting with CaO in the hot-swap canister?',
+          options: [
+            { text: 'Inert, non-leachable solid CaCl₂ / CaSO₄ (synthetic gypsum) mineral cake with zero washwater', ok: true },
+            { text: 'Toxic liquid acid discharged overboard', ok: false },
+            { text: 'Unbound chlorine gas stored in the air bearings', ok: false }
+          ]
+        }
+      ]
+    },
+    'ERR-P05': {
+      title: 'ERR-P05: Optical LIBS Virgin-Biomass Lockout (< 10 ms)',
+      telemetry: { state: 'LOCKOUT_ERR_P05', power: '0.0 W', hv: '0.00 kV', res: '89.5 °C', moist: '42.0 %', auger: '0.0 Nm', gas: '0.0 ppm', libs: 'VIRGIN_BIOMASS_HALT' },
+      crit: ['g-state', 'g-libs', 'g-power'], warn: ['g-moist'],
+      steps: [
+        {
+          q: 'Step 1 (Remediation Governance): The optical LIBS spectrometer detected live chlorophyll and potassium lines in 8.4 ms and halted the pod. Why is this lockout mandatory?',
+          options: [
+            { text: 'To strictly prohibit harvesting living trees or ecosystems—enforcing anthropogenic waste & tailings remediation only', ok: true },
+            { text: 'Because green wood has too high an energy density for the alternator', ok: false },
+            { text: 'To save battery power during sunny afternoons', ok: false }
+          ]
+        },
+        {
+          q: 'Step 2 (Clearing Lockout): What is the required procedure to clear ERR-P05 and restore operation?',
+          options: [
+            { text: 'Purge the contaminated hopper, load verified anthropogenic waste/tailings, and sign the ECDSA-P256 audit reset', ok: true },
+            { text: 'Tape over the sapphire optical spectrometer window', ok: false },
+            { text: 'Jump the safety relay inside the potted HV stack', ok: false }
+          ]
+        }
+      ]
+    }
+  };
+
+  function logMsg(msg, cls='') {
+    const el = document.getElementById('term-log');
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = `[${new Date().toTimeString().split(' ')[0]}] ${msg}`;
+    el.appendChild(d);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function addXP(pts) {
+    xp += pts;
+    document.getElementById('hud-score').textContent = xp;
+    if (xp >= 100) {
+      const b1 = document.getElementById('badge-l1');
+      b1.textContent = 'CPC-L1 OPERATOR: EARNED';
+      b1.classList.add('earned');
+    }
+    if (xp >= 250) {
+      const b2 = document.getElementById('badge-l2');
+      b2.textContent = 'CPC-L2 FIELD TECH: EARNED';
+      b2.classList.add('earned');
+    }
+  }
+
+  function applyTelemetry(t, critList=[], warnList=[]) {
+    document.getElementById('t-state').textContent = t.state;
+    document.getElementById('t-power').textContent = t.power;
+    document.getElementById('t-hv').textContent = t.hv;
+    document.getElementById('t-res').textContent = t.res;
+    document.getElementById('t-moist').textContent = t.moist;
+    document.getElementById('t-auger').textContent = t.auger;
+    document.getElementById('t-gas').textContent = t.gas;
+    document.getElementById('t-libs').textContent = t.libs;
+
+    ['g-state','g-power','g-hv','g-res','g-moist','g-auger','g-gas','g-libs'].forEach(id => {
+      const el = document.getElementById(id);
+      el.className = 'gauge ok';
+      if (warnList.includes(id)) el.className = 'gauge warn';
+      if (critList.includes(id)) el.className = 'gauge crit';
+    });
+  }
+
+  function triggerFault(code) {
+    activeFault = code;
+    faultStep = 0;
+    const f = faults[code];
+    applyTelemetry(f.telemetry, f.crit, f.warn);
+    logMsg(`ALERT: ${f.title} triggered!`, 'log-err');
+    renderFaultStep();
+  }
+
+  function renderFaultStep() {
+    const panel = document.getElementById('diag-panel');
+    const f = faults[activeFault];
+    if (!f) return;
+    if (faultStep >= f.steps.length) {
+      panel.className = 'step-box resolved';
+      panel.innerHTML = `<strong>${activeFault} Resolved (+50 XP):</strong> Telemetry restored to nominal cruise. Select another fault scenario or proceed to the Predictive Wear Lab.`;
+      resetPod(false);
+      addXP(50);
+      logMsg(`${activeFault} cleared and verified by technician (+50 XP).`, 'log-ok');
+      activeFault = null;
+      return;
+    }
+    const s = f.steps[faultStep];
+    panel.className = 'step-box';
+    let html = `<div><strong>${f.title}</strong></div><div style="margin-top:6px; font-size:0.88rem;">${s.q}</div><div class="choice-list">`;
+    s.options.forEach((opt, idx) => {
+      html += `<button class="choice-btn" onclick="answerFault(${idx})">${opt.text}</button>`;
+    });
+    html += `</div>`;
+    panel.innerHTML = html;
+  }
+
+  function answerFault(idx) {
+    const f = faults[activeFault];
+    const s = f.steps[faultStep];
+    if (s.options[idx].ok) {
+      logMsg(`Step ${faultStep + 1} PASS: Correct diagnostic action selected.`, 'log-ok');
+      faultStep++;
+      renderFaultStep();
+    } else {
+      logMsg(`Step ${faultStep + 1} FAIL: Unsafe or ineffective action. Review SOP quick-card and retry.`, 'log-warn');
+    }
+  }
+
+  function resetPod(logIt=true) {
+    applyTelemetry({ state: 'CRUISE_PYRO', power: '485.4 W', hv: '33.61 kV', res: '90.2 °C', moist: '11.4 %', auger: '4.2 Nm', gas: '1.8 ppm', libs: 'ANTHROPOGENIC' });
+    if (logIt) {
+      activeFault = null;
+      const panel = document.getElementById('diag-panel');
+      panel.className = 'step-box resolved';
+      panel.innerHTML = `<strong>System Nominal:</strong> Pod reset to baseline cruise parameters.`;
+      logMsg('Pod reset to nominal state.', 'log-ok');
+    }
+  }
+
+  // WEAR LAB LOGIC
+  let totalHours = 0;
+  let totalDowntime = 0;
+  const wearItems = [
+    { id: 'WEAR-01', name: 'WC-Co 4-Hole Pellet Ring Die', interval: 14000, swapMin: 12, used: 0 },
+    { id: 'WEAR-02', name: 'TiAlN-Coated 17-4 PH Feed Auger', interval: 18000, swapMin: 15, used: 0 },
+    { id: 'WEAR-03', name: 'Y-TZP Zirconia Micro-Mill Burrs', interval: 12500, swapMin: 10, used: 0 },
+    { id: 'WEAR-04', name: 'CPM M4 Solenoid Shear Blade', interval: 10000, swapMin: 5, used: 0 },
+    { id: 'WEAR-05', name: 'Al₂O₃ / Fused Quartz Plasma Liner', interval: 25000, swapMin: 20, used: 0 },
+    { id: 'WEAR-06', name: '5 µm Aerostatic Air-Bearing Sleeves', interval: 25000, swapMin: 25, used: 0 }
+  ];
+
+  function renderWear() {
+    const tbody = document.getElementById('wear-tbody');
+    tbody.innerHTML = '';
+    wearItems.forEach((w, idx) => {
+      const rem = Math.max(0, w.interval - w.used);
+      const pct = Math.round((rem / w.interval) * 100);
+      let status = '<span style="color:var(--green);">HEALTHY</span>';
+      let barColor = 'var(--green)';
+      if (pct <= 20 && pct > 0) { status = '<span style="color:var(--amber);">SCHEDULE SWAP</span>'; barColor = 'var(--amber)'; }
+      if (pct === 0) { status = '<span style="color:var(--red); font-weight:bold;">DUE NOW</span>'; barColor = 'var(--red)'; }
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${w.id}</strong></td>
+        <td>${w.name}</td>
+        <td>${w.interval.toLocaleString()} hrs</td>
+        <td>${w.swapMin} min</td>
+        <td>
+          <div style="font-family:var(--mono); font-size:0.78rem; margin-bottom:3px;">${Math.round(rem).toLocaleString()} hrs (${pct}%)</div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%; background:${barColor};"></div></div>
+        </td>
+        <td>${status}</td>
+        <td><button class="action" onclick="swapOne(${idx})">Swap (${w.swapMin}m)</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+    document.getElementById('wear-hours').textContent = totalHours.toLocaleString();
+    document.getElementById('wear-downtime').textContent = totalDowntime;
+    const avail = totalHours === 0 ? 100 : ((totalHours * 60 - totalDowntime) / (totalHours * 60)) * 100;
+    document.getElementById('wear-avail').textContent = avail.toFixed(4) + '%';
+  }
+
+  function advanceHours(hrs, mult) {
+    totalHours += hrs;
+    wearItems.forEach(w => {
+      // Mineral rock multiplier affects mechanical pellet/mill items WEAR-01..04
+      const factor = (w.id === 'WEAR-05' || w.id === 'WEAR-06') ? 1.0 : mult;
+      w.used += hrs * factor;
+    });
+    renderWear();
+  }
+
+  function swapOne(idx) {
+    const w = wearItems[idx];
+    if (w.used > 0) {
+      w.used = 0;
+      totalDowntime += w.swapMin;
+      addXP(25);
+      renderWear();
+    }
+  }
+
+  function serviceAllWorn() {
+    let swapped = 0;
+    wearItems.forEach(w => {
+      if ((w.interval - w.used) / w.interval <= 0.25) {
+        w.used = 0;
+        totalDowntime += w.swapMin;
+        swapped++;
+      }
+    });
+    if (swapped > 0) addXP(swapped * 25);
+    renderWear();
+  }
+
+  function resetWear() {
+    totalHours = 0;
+    totalDowntime = 0;
+    wearItems.forEach(w => w.used = 0);
+    renderWear();
+  }
+
+  // EXAM LOGIC
+  const examQuestions = [
+    {
+      q: '1. Preheating feedwater from 25 °C to 90 °C using recycled exhaust heat reduces the cavitation pressure barrier by approximately what percentage?',
+      opts: ['18.5%', '68.2%', '99.9%'],
+      ans: 1
+    },
+    {
+      q: '2. Why does the Cool Power Core prohibit net-positive continuous electricity from water alone without a waste hydrocarbon or mineral fuel trim?',
+      opts: ['First Law of Thermodynamics: bulk H₂O dissociation requires 2,380 W vs. 65 W plasma/cavitation input', 'Water freezes at 90 °C inside the linear alternator', 'Graphene dissolves in cold steam'],
+      ans: 0
+    },
+    {
+      q: '3. What is the maximum response latency allowed for the optical LIBS spectrometer to trigger ERR-P05 if virgin living biomass is detected?',
+      opts: ['5.0 seconds', '500 ms', '< 10 ms (8.4 ms verified)'],
+      ans: 2
+    },
+    {
+      q: '4. How does the Coandă vortex exhaust collar couple to host semi-trucks, locomotives, and ships without hurting host engine fuel economy?',
+      opts: ['It creates a slight negative static pressure draw (-0.20 kPa) with zero parasitic backpressure', 'It blocks 80% of the host exhaust pipe', 'It injects raw diesel into the ocean'],
+      ans: 0
+    },
+    {
+      q: '5. Before servicing the 33.6 kV Cockcroft-Walton high-voltage stack (CPC-L3), what Lockout/Tagout (LOTO) check is mandatory?',
+      opts: ['Verify primary 4.2 V disconnect, bleed HV capacitors, and confirm < 50 V with a calibrated HV probe', 'Spray saltwater onto the Al₂O₃ dielectric barrier', 'Run the opposed pistons at 100 Hz'],
+      ans: 0
+    },
+    {
+      q: '6. How are chlorine, fluorine, and sulfur halides safely neutralized when remediating PVC, PFAS, or high-sulfur rubber waste?',
+      opts: ['Captured via dry CaO / Na₂CO₃ sorbent into inert solid CaCl₂, CaF₂, and CaSO₄ mineral cake with zero washwater', 'Vented directly into the atmosphere', 'Flushed into municipal storm drains'],
+      ans: 0
+    }
+  ];
+
+  function renderExam() {
+    const c = document.getElementById('exam-container');
+    c.innerHTML = '';
+    examQuestions.forEach((item, qIdx) => {
+      const div = document.createElement('div');
+      div.className = 'exam-q';
+      let html = `<h4>${item.q}</h4>`;
+      item.opts.forEach((opt, oIdx) => {
+        html += `<label class="exam-opt"><input type="radio" name="eq_${qIdx}" value="${oIdx}"> ${opt}</label>`;
+      });
+      div.innerHTML = html;
+      c.appendChild(div);
+    });
+  }
+
+  function gradeExam() {
+    let correct = 0;
+    examQuestions.forEach((item, qIdx) => {
+      const sel = document.querySelector(`input[name="eq_${qIdx}"]:checked`);
+      if (sel && parseInt(sel.value, 10) === item.ans) correct++;
+    });
+    const pct = Math.round((correct / examQuestions.length) * 100);
+    const holder = document.getElementById('trainee-name').value.trim() || 'Field Specialist Trainee';
+    if (pct >= 80) {
+      addXP(300);
+      ['badge-l1', 'badge-l2', 'badge-l3'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        const labels = ['CPC-L1 OPERATOR: CERTIFIED', 'CPC-L2 FIELD TECH: CERTIFIED', 'CPC-L3 MASTER HV: CERTIFIED'];
+        el.textContent = labels[i];
+        el.classList.add('earned');
+      });
+      const box = document.getElementById('cert-output');
+      box.style.display = 'block';
+      document.getElementById('cert-holder').textContent = holder;
+      document.getElementById('cert-meta').textContent = `SCORE: ${pct}% (${correct}/${examQuestions.length}) | TIER: CPC-L3 MASTER SPECIALIST | DATE: ${new Date().toISOString().split('T')[0]} | VERIFICATION ID: CPC-MK10.6-EDU`;
+    } else {
+      alert(`Score: ${pct}% (${correct}/${examQuestions.length}). You need at least 80% to earn certification. Review the simulator reference cards and try again!`);
+    }
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  renderWear();
+  renderExam();
+</script>
+</body>
+</html>

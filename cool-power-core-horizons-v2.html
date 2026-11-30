@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Power Core: Horizons Unbound (v2 — Full Tech & EVA Suit Edition)</title>
+<style>
+  :root {
+    --bg: #0b111e; --panel: #131c2e; --border: #24334d; --accent: #38bdf8;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --text: #e2e8f0; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header { background: #0f172a; border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); letter-spacing: 0.5px; }
+  .hud { display: flex; gap: 16px; font-size: 0.88rem; }
+  .hud span { background: var(--panel); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); }
+  .hud strong { color: var(--green); }
+  nav { display: flex; gap: 8px; padding: 12px 24px; background: #0d1526; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  nav button { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+  nav button.active, nav button:hover { background: var(--accent); color: #0b111e; border-color: var(--accent); }
+  main { padding: 20px 24px; max-width: 1280px; margin: 0 auto; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--accent); }
+  .stat { font-size: 1.5rem; font-weight: 700; color: var(--green); margin: 4px 0; }
+  .btn { background: var(--accent); color: #09101d; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; margin-top: 8px; margin-right: 6px; }
+  .btn-warn { background: var(--amber); color: #09101d; }
+  .btn-danger { background: var(--red); color: #09101d; }
+  .btn-ok { background: var(--green); color: #09101d; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; background: #1e293b; color: var(--accent); border: 1px solid var(--border); }
+  .log { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: monospace; font-size: 0.85rem; max-height: 180px; overflow-y: auto; color: #cbd5e1; }
+  select, input[type=range] { width: 100%; margin: 6px 0 12px; background: #0b111e; color: var(--text); border: 1px solid var(--border); padding: 6px; border-radius: 6px; }
+  .bar-bg { background: #09101d; height: 10px; border-radius: 5px; overflow: hidden; margin: 6px 0; }
+  .bar-fill { background: var(--green); height: 100%; transition: width 0.3s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>COOL POWER CORE: HORIZONS UNBOUND v2 (Mk11.1)</h1>
+  <div class="hud">
+    <span>Rank: <strong id="hud-rank">Cadet Operator</strong></span>
+    <span>XP: <strong id="hud-xp">0</strong></span>
+    <span>Quests: <strong id="hud-quests">0 / 13</strong></span>
+    <span>Governance: <strong style="color:#38bdf8;">ERR-P05 LIBS Active</strong></span>
+  </div>
+</header>
+<nav>
+  <button class="active" onclick="showTab('hub', this)">1. Mission Hub (Q01–Q13)</button>
+  <button onclick="showTab('suit', this)">2. EVA & Disaster Suit Bay</button>
+  <button onclick="showTab('diag', this)">3. Core Diagnostics & Wear</button>
+  <button onclick="showTab('sandbox', this)">4. 52-Sector Sandbox</button>
+</nav>
+<main>
+  <!-- TAB 1: MISSION HUB -->
+  <div id="tab-hub" class="tab active">
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Remediation & Disaster-Response Campaign (13 Quests)</h3>
+      <p style="color:var(--muted);margin:0;">Every Cool Power Core deployment enforces strict <strong>&lt;10 ms optical LIBS virgin-biomass lockout (ERR-P05)</strong>—remediating anthropogenic plastics, smog, mineral tailings, and off-world ISRU waste without harming living ecosystems.</p>
+    </div>
+    <div class="grid" id="quest-list"></div>
+  </div>
+
+  <!-- TAB 2: SUIT BAY & QUICK-DOFF HELMET -->
+  <div id="tab-suit" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h3>Suit Variant Selector</h3>
+        <select id="suit-variant" onchange="updateSuitStats()">
+          <option value="CPC-S01">CPC-S01: Urban Disaster & Smoke/CBRN Responder (5.4 kg, 110 W)</option>
+          <option value="CPC-S02">CPC-S02: Wildfire & Ash-Plume Rescue Suit (5.8 kg, 115 W)</option>
+          <option value="CPC-S03">CPC-S03: Hazardous Flood & Chemical Spill Suit (6.2 kg, 120 W)</option>
+          <option value="CPC-S04">CPC-S04: Lunar / Martian Vacuum EVA Suit (6.8 kg, 120 W)</option>
+        </select>
+        <div id="suit-specs" style="font-size:0.88rem;color:var(--muted);line-height:1.5;"></div>
+        <hr style="border-color:var(--border);margin:12px 0;">
+        <h3>Quick-Don / Quick-Doff Mag-Collar Helmet ("The Ark" Style)</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Electro-permanent NdFeB magnetic neck ring + dual-lip silicone pneumatic bladders. Instant 1.8 s don/doff for victim triage, hydration, or speech.</p>
+        <div>Helmet State: <strong id="helmet-state" style="color:var(--green);">SEALED (Positive Pressure +450 Pa)</strong></div>
+        <button class="btn" onclick="toggleHelmet()">Toggle Helmet (1.8 s Don / Doff)</button>
+        <button class="btn btn-ok" onclick="runSuitSortie()">Run 1-Hr Disaster/EVA Sortie (+50 XP)</button>
+      </div>
+      <div class="card">
+        <h3>Suit Micro-Core Telemetry & Maintenance</h3>
+        <div>YSZ O₂ Membrane Health: <span id="w-ysz">100%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="b-ysz" style="width:100%"></div></div>
+        <div>Mini WC-Co Pellet Die Health: <span id="w-die">100%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="b-die" style="width:100%"></div></div>
+        <div>Mag-Collar Bladder & HEPA Seal: <span id="w-seal">100%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="b-seal" style="width:100%"></div></div>
+        <div>CaO Halide/Smoke Scrubber: <span id="w-cao">100%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="b-cao" style="width:100%"></div></div>
+        <button class="btn btn-ok" onclick="serviceSuit()">Bench Service All Suit Modules (+40 XP)</button>
+        <button class="btn btn-danger" onclick="testSuitLibs()">Test Virgin-Wood Lockout (ERR-P05)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: CORE DIAGNOSTICS -->
+  <div id="tab-diag" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h3>100 Hz ECU & Fault Injection (ERR-P01 to ERR-P05)</h3>
+        <div id="diag-status" style="margin-bottom:10px;font-weight:700;color:var(--green);">NOMINAL — 33.6 kV Plasma | 90°C Reservoir | -0.20 kPa Coandă</div>
+        <button class="btn btn-warn" onclick="injectErr('ERR-P01')">Inject ERR-P01 (High Moisture)</button>
+        <button class="btn btn-warn" onclick="injectErr('ERR-P02')">Inject ERR-P02 (Die Jam)</button>
+        <button class="btn btn-warn" onclick="injectErr('ERR-P03')">Inject ERR-P03 (High Sulfur/PVC)</button>
+        <button class="btn btn-danger" onclick="injectErr('ERR-P05')">Inject ERR-P05 (Virgin Biomass)</button>
+        <button class="btn btn-ok" onclick="clearErr()">Execute Automated Recovery (+75 XP)</button>
+      </div>
+      <div class="card">
+        <h3>25,000-Hr Predictive Wear (WEAR-01 to WEAR-06)</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Mineral "Rock Fuel" increases abrasive die wear by 3.11× while CaO neutralizes sulfur.</p>
+        <button class="btn" onclick="simRuntime(1000, 1.0)">Sim +1,000 h Plastic/Sludge</button>
+        <button class="btn btn-warn" onclick="simRuntime(1000, 3.11)">Sim +1,000 h Mineral Rock Tailings</button>
+        <button class="btn btn-ok" onclick="swapCoreWear()">Swap WC-Co Die & Zirconia Burr (+35 XP)</button>
+        <div style="margin-top:10px;">Cumulative Core Hours: <strong id="core-hrs">0</strong> h | Die Life Remaining: <strong id="die-life">100%</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: 52-SECTOR SANDBOX -->
+  <div id="tab-sandbox" class="tab">
+    <div class="card">
+      <h3>52-Sector Remediation & Exhaust-Coupling Sandbox</h3>
+      <label>Deployment Domain:</label>
+      <select id="sb-sector" onchange="calcSandbox()">
+        <option value="port">Port Drayage & Container Ship (Exhaust Coandă -0.20 kPa, 495 W/pod)</option>
+        <option value="muni">Municipal MRF Plastic & Leachate ZLD Micro-Plant (485 W/pod)</option>
+        <option value="mine">Coal-Spoil Tailings & Acid-Mine Drainage ATEX Skid (475 W/pod)</option>
+        <option value="fab">Semiconductor Fab PFC/VOC & UPW Recovery Skid (485 W/pod)</option>
+        <option value="space">Lunar Shackleton / Mars Jezero Oxy-Fuel ISRU Base (445 W/pod)</option>
+      </select>
+      <label>Pod Array Count: <strong id="sb-count-lbl">40</strong> Pods</label>
+      <input type="range" id="sb-count" min="1" max="250" value="40" oninput="calcSandbox()">
+      <div class="grid" style="margin-top:10px;">
+        <div class="card"><div>Net Continuous Output</div><div class="stat" id="sb-kw">19.80 kW</div></div>
+        <div class="card"><div>Distilled Water (&lt;10 ppm)</div><div class="stat" id="sb-h2o">71,232 L/yr</div></div>
+        <div class="card"><div>Waste / Tailings Remediated</div><div class="stat" id="sb-waste">93.7 t/yr</div></div>
+        <div class="card"><div>CO₂e Abated</div><div class="stat" id="sb-co2">296.4 t/yr</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Telemetry & Event Log</h3>
+    <div class="log" id="sys-log">[BOOT] Cool Power Core: Horizons Unbound v2 initialized. ERR-P05 optical LIBS lockout armed.</div>
+  </div>
+</main>
+
+<script>
+const quests = [
+  { id: "Q01", title: "Seattle Port Drayage Retrofit", desc: "Install zero-backpressure (-0.20 kPa) Coandă collar on Class-8 truck.", xp: 250 },
+  { id: "Q02", title: "Municipal Plastic & Leachate ZLD", desc: "Convert 50-pod ISO plant waste plastics into 485 W/pod & <10 ppm water.", xp: 300 },
+  { id: "Q03", title: "Appalachian Coal-Spoil & AMD", desc: "Process pyritic rock tailings below 600°C with dry CaO sulfur capture.", xp: 350 },
+  { id: "Q04", title: "Marine Container Ship MARPOL Array", desc: "Parallel 40 pods on 800 V DC droop bus with zero overboard washwater.", xp: 350 },
+  { id: "Q05", title: "Sub-Fab PFAS & PFC Destruction", desc: "Achieve 99.99995% DRE and mineralize fluorine into inert CaF₂.", xp: 400 },
+  { id: "Q06", title: "Lithium Black-Mass Plasma Smelt", desc: "Strip PVDF binders at 3,000°C to liberate clean Li/Ni/Co/Mn oxides.", xp: 400 },
+  { id: "Q07", title: "End-of-Life PV & Wind Blade Core", desc: "Reclaim intact silicon wafers and E-glass fibers from composite waste.", xp: 350 },
+  { id: "Q08", title: "Sustainable Aviation Fuel Syngas", desc: "Tune H₂:CO = 2.05:1 plasma reforming for Fischer-Tropsch syncrude.", xp: 450 },
+  { id: "Q09", title: "Lunar Shackleton PSR ISRU Base", desc: "Run 10 oxy-fuel pods with 12.94 m² NaK-78 radiator at 120°C noon.", xp: 500 },
+  { id: "Q10", title: "Mars Jezero Sabatier Co-Loop", desc: "Close 98.2% ECLSS water loop using Martian CO₂ and crew waste.", xp: 500 },
+  { id: "Q11", title: "Urban Collapse & Smoke Triage (Suit)", desc: "Deploy CPC-S01 suit; use 1.8 s mag-collar doff to share O₂/water.", xp: 400 },
+  { id: "Q12", title: "Wildfire Smoke-Plume Rescue (Suit)", desc: "Scrub toxic wildfire PM2.5/CO with CPC-S02 while enforcing ERR-P05.", xp: 450 },
+  { id: "Q13", title: "Lunar Lava-Tube EVA Sortie (Suit)", desc: "Complete 4-hr vacuum EVA in CPC-S04 and bench-service YSZ sleeve.", xp: 550 }
+];
+
+let state = JSON.parse(localStorage.getItem("cpc_horizons_v2") || '{"xp":0,"completed":[],"helmetSealed":true,"ysz":100,"die":100,"seal":100,"cao":100,"hrs":0,"coreDie":100,"activeErr":null}');
+
+function save() {
+  localStorage.setItem("cpc_horizons_v2", JSON.stringify(state));
+  document.getElementById("hud-xp").textContent = state.xp;
+  document.getElementById("hud-quests").textContent = `${state.completed.length} / ${quests.length}`;
+  let rank = "Cadet Operator";
+  if (state.xp >= 3000) rank = "Planetary Chief Engineer";
+  else if (state.xp >= 1500) rank = "CPC-L3 Master Specialist";
+  else if (state.xp >= 600) rank = "CPC-L2 Field Technician";
+  document.getElementById("hud-rank").textContent = rank;
+}
+
+function logMsg(msg) {
+  const el = document.getElementById("sys-log");
+  el.innerHTML = `[${new Date().toLocaleTimeString()}] ${msg}<br>` + el.innerHTML;
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function renderQuests() {
+  const container = document.getElementById("quest-list");
+  container.innerHTML = quests.map(q => {
+    const done = state.completed.includes(q.id);
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge">${q.id}</span>
+        <span class="badge" style="color:${done?'#34d399':'#fbbf24'}">${done?'COMPLETED':'+'+q.xp+' XP'}</span>
+      </div>
+      <h3 style="margin-top:8px;">${q.title}</h3>
+      <p style="font-size:0.86rem;color:var(--muted);">${q.desc}</p>
+      <button class="btn ${done?'btn-ok':''}" onclick="completeQuest('${q.id}', ${q.xp})">${done?'Replay Mission (+50 XP)':'Execute Mission'}</button>
+    </div>`;
+  }).join("");
+}
+
+function completeQuest(id, xp) {
+  if (!state.completed.includes(id)) {
+    state.completed.push(id);
+    state.xp += xp;
+    logMsg(`Quest ${id} verified complete! Awarded +${xp} XP.`);
+  } else {
+    state.xp += 50;
+    logMsg(`Quest ${id} replayed. Awarded +50 XP.`);
+  }
+  save(); renderQuests();
+}
+
+function updateSuitStats() {
+  const v = document.getElementById("suit-variant").value;
+  const info = {
+    "CPC-S01": "Mass: 5.4 kg | Output: 110 W DC | Water: +0.055 L/h | Mag-Collar: 1.8 s Doff | scrubs urban smoke, CO, VOCs, and particulates.",
+    "CPC-S02": "Mass: 5.8 kg | Output: 115 W DC | Thermal Cooling: 280 W Peltier vest | Blocks 99.97% wildfire PM2.5/PAH smoke.",
+    "CPC-S03": "Mass: 6.2 kg | Output: 120 W DC | Hastelloy/PTFE micro-scrubber | Neutralizes HCl/SO₂/HF vapors + distills floodwater.",
+    "CPC-S04": "Mass: 6.8 kg | Output: 120 W DC | Oxy-Fuel + 0.35 m² Radiative Cape | Vacuum-rated dual-redundant neck ring lock."
+  };
+  document.getElementById("suit-specs").textContent = info[v];
+}
+
+function toggleHelmet() {
+  const v = document.getElementById("suit-variant").value;
+  if (v === "CPC-S04" && state.helmetSealed) {
+    logMsg("SAFETY INTERLOCK: Cannot unseal CPC-S04 helmet in vacuum without airlock pressurization!");
+    return;
+  }
+  state.helmetSealed = !state.helmetSealed;
+  const el = document.getElementById("helmet-state");
+  if (state.helmetSealed) {
+    el.textContent = "SEALED (Positive Pressure +450 Pa)";
+    el.style.color = "var(--green)";
+    logMsg("Mag-collar energized: Helmet sealed in 1.8 s (+450 Pa positive pressure verified).");
+  } else {
+    el.textContent = "DOFFED / OPEN (Standby Ambient)";
+    el.style.color = "var(--amber)";
+    logMsg("Mag-collar released in 1.8 s: Helmet removed for victim triage / hydration.");
+  }
+  save();
+}
+
+function runSuitSortie() {
+  if (!state.helmetSealed) {
+    logMsg("WARNING: Seal Mag-Collar Helmet before entering hazardous sortie zone!");
+    return;
+  }
+  state.ysz = Math.max(0, state.ysz - 4);
+  state.die = Math.max(0, state.die - 3);
+  state.seal = Math.max(0, state.seal - 2);
+  state.cao = Math.max(0, state.cao - 5);
+  state.xp += 50;
+  updateSuitBars(); save();
+  logMsg("1-Hr Suit Sortie complete: +0.055 L distilled water produced, toxic plume scrubbed. +50 XP.");
+}
+
+function serviceSuit() {
+  state.ysz = 100; state.die = 100; state.seal = 100; state.cao = 100;
+  state.xp += 40;
+  updateSuitBars(); save();
+  logMsg("Suit bench maintenance complete: YSZ sleeve, mini WC-Co die, mag-collar bladder, and CaO cartridge restored to 100%. +40 XP.");
+}
+
+function testSuitLibs() {
+  logMsg("ERR-P05 TRIGGERED (8.2 ms): Virgin living wood fiber detected in micro-hopper! Auger halted; ecosystem protected.");
+}
+
+function updateSuitBars() {
+  ["ysz","die","seal","cao"].forEach(k => {
+    document.getElementById("w-"+k).textContent = state[k] + "%";
+    document.getElementById("b-"+k).style.width = state[k] + "%";
+  });
+}
+
+function injectErr(code) {
+  state.activeErr = code;
+  const el = document.getElementById("diag-status");
+  el.textContent = `FAULT ACTIVE: ${code} — Automated ECU containment engaged.`;
+  el.style.color = "var(--red)";
+  logMsg(`Fault ${code} injected into 100 Hz ECU telemetry stream.`);
+}
+
+function clearErr() {
+  if (!state.activeErr) { logMsg("No active fault to clear."); return; }
+  logMsg(`Cleared ${state.activeErr} via ECU recovery protocol. Awarded +75 XP.`);
+  state.activeErr = null;
+  state.xp += 75;
+  const el = document.getElementById("diag-status");
+  el.textContent = "NOMINAL — 33.6 kV Plasma | 90°C Reservoir | -0.20 kPa Coandă";
+  el.style.color = "var(--green)";
+  save();
+}
+
+function simRuntime(hrs, mult) {
+  state.hrs += hrs;
+  state.coreDie = Math.max(0, +(state.coreDie - (hrs / 14000) * 100 * mult).toFixed(1));
+  document.getElementById("core-hrs").textContent = state.hrs;
+  document.getElementById("die-life").textContent = state.coreDie + "%";
+  logMsg(`Simulated +${hrs} h runtime (abrasion multiplier ${mult}×). Die life: ${state.coreDie}%.`);
+  save();
+}
+
+function swapCoreWear() {
+  state.coreDie = 100;
+  state.xp += 35;
+  document.getElementById("die-life").textContent = "100%";
+  logMsg("Swapped WC-Co ring die & Y-TZP ceramic burr (6 min scheduled swap). Awarded +35 XP.");
+  save();
+}
+
+function calcSandbox() {
+  const n = +document.getElementById("sb-count").value;
+  const sec = document.getElementById("sb-sector").value;
+  document.getElementById("sb-count-lbl").textContent = n;
+  const map = {
+    port: { w: 495, h2o: 1780.8, waste: 2.342, co2: 7.41 },
+    muni: { w: 485, h2o: 1857.1, waste: 2.444, co2: 6.33 },
+    mine: { w: 475, h2o: 1738.4, waste: 6.085, co2: 5.95 },
+    fab:  { w: 485, h2o: 4692.0, waste: 6.802, co2: 8.12 },
+    space:{ w: 445, h2o: 1708.5, waste: 2.249, co2: 0.00 }
+  };
+  const d = map[sec];
+  document.getElementById("sb-kw").textContent = ((n * d.w) / 1000).toFixed(2) + " kW";
+  document.getElementById("sb-h2o").textContent = Math.round(n * d.h2o).toLocaleString() + " L/yr";
+  document.getElementById("sb-waste").textContent = (n * d.waste).toFixed(1) + " t/yr";
+  document.getElementById("sb-co2").textContent = (n * d.co2).toFixed(1) + " t/yr";
+}
+
+renderQuests(); updateSuitStats(); updateSuitBars(); calcSandbox(); save();
+</script>
+</body>
+</html>

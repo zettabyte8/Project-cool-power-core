@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cool Power Core: Horizons Unbound — EVA Suit & Micro-Core Bay</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --panel: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 18px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    background: linear-gradient(135deg, #0f172a, #172554);
+    border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 18px;
+  }
+  header h1 { font-size: 1.35rem; color: var(--cyan); letter-spacing: 0.4px; }
+  header p { font-size: 0.86rem; color: var(--muted); }
+  .hud {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+  .pill {
+    background: #0b1120; border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 0.82rem; font-weight: 600;
+  }
+  .pill span { color: var(--green); }
+  .nav-links { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .nav-btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: 0.2s;
+  }
+  .nav-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  }
+  .panel h2 { font-size: 1.05rem; color: var(--cyan); margin-bottom: 10px; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
+  .metric-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 0.88rem; }
+  .bar-wrap { width: 100%; height: 10px; background: #0b1120; border-radius: 6px; overflow: hidden; margin-bottom: 10px; border: 1px solid #1e293b; }
+  .bar { height: 100%; transition: width 0.35s ease, background 0.35s ease; }
+  .btn {
+    background: #0284c7; color: #fff; border: none; border-radius: 8px; padding: 8px 13px;
+    font-size: 0.83rem; font-weight: 600; cursor: pointer; margin: 4px 4px 4px 0; transition: 0.2s;
+  }
+  .btn:hover { background: #0369a1; }
+  .btn.warn { background: #d97706; }
+  .btn.warn:hover { background: #b45309; }
+  .btn.danger { background: #dc2626; }
+  .btn.danger:hover { background: #b91c1c; }
+  .btn.success { background: #059669; }
+  .btn.success:hover { background: #047857; }
+  .part-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 10px;
+  }
+  .part-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+  .log-box {
+    background: #050914; border: 1px solid #1e293b; border-radius: 8px; padding: 10px;
+    height: 155px; overflow-y: auto; font-family: monospace; font-size: 0.8rem; color: #cbd5e1;
+  }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; }
+  .ok { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+  .alert { background: rgba(248, 113, 113, 0.2); color: var(--red); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>COOL POWER CORE: HORIZONS UNBOUND — EVA SUIT & MICRO-CORE BAY (Mk11.0)</h1>
+      <p>Personal Hazmat & Lunar/Mars EVA Life-Support Backpack • 120 W Micro-Core • Closed-Loop Water & O2</p>
+    </div>
+    <div class="hud">
+      <div class="pill">Rank: <span id="hud-rank">Cadet Technician</span></div>
+      <div class="pill">XP: <span id="hud-xp">0</span></div>
+      <div class="pill">Suit Status: <span id="hud-status">NOMINAL</span></div>
+    </div>
+  </header>
+
+  <div class="nav-links">
+    <a class="nav-btn" href="index.html">← Mission Hub (index.html)</a>
+    <a class="nav-btn" href="cool-power-core-diagnostic-simulator-v2.html">Pod Diagnostic Simulator v2</a>
+    <a class="nav-btn" href="cool-power-core-planetary-sandbox.html">Planetary Sector Sandbox</a>
+  </div>
+
+  <div class="grid">
+    <!-- Panel 1: Active EVA Suit Deployment & Field Use -->
+    <div class="panel">
+      <h2>1. Active Field EVA Suit Telemetry & Deployment</h2>
+      <div style="margin-bottom:10px;">
+        <label style="font-size:0.83rem;color:var(--muted);">Mission Environment:</label>
+        <select id="env-select" onchange="changeEnv()" style="background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:5px 8px;border-radius:6px;font-size:0.83rem;">
+          <option value="earth_hazmat">Earth Hazmat / Superfund Remediation (Air + Plastic Pellet)</option>
+          <option value="lunar_psr">Lunar Shackleton PSR EVA (Oxy-Fuel + Regolith Volatile Brick)</option>
+          <option value="mars_jezero">Mars Jezero Crater EVA (CO2-Buffered Oxy-Fuel + Habitat Waste)</option>
+        </select>
+      </div>
+
+      <div class="metric-row"><span>Micro-Core Bus & Heater Charge</span><strong id="val-power">96% (120 W)</strong></div>
+      <div class="bar-wrap"><div id="bar-power" class="bar" style="width:96%;background:var(--cyan);"></div></div>
+
+      <div class="metric-row"><span>Closed-Loop Hydration Reservoir (90°C Steam / Chilled)</span><strong id="val-water">98.4% (2.80 L)</strong></div>
+      <div class="bar-wrap"><div id="bar-water" class="bar" style="width:98.4%;background:var(--green);"></div></div>
+
+      <div class="metric-row"><span>YSZ / 33.6 kV Plasma O2 Scrub Purity</span><strong id="val-o2">99.6%</strong></div>
+      <div class="bar-wrap"><div id="bar-o2" class="bar" style="width:99.6%;background:var(--amber);"></div></div>
+
+      <div class="metric-row"><span>Suit Micro-Pellet Cartridge (420 g Waste/ISRU)</span><strong id="val-fuel">100% (420 g)</strong></div>
+      <div class="bar-wrap"><div id="bar-fuel" class="bar" style="width:100%;background:#818cf8;"></div></div>
+
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="runEvaStep(1)">Simulate 1-Hr EVA Sortie (+40 XP)</button>
+        <button class="btn success" onclick="reloadPelletCartridge()">Reload Waste Pellet Cartridge (+25 XP)</button>
+        <button class="btn danger" onclick="testVirginBiomassSuit()">Test Virgin Wood Block (ERR-P05)</button>
+      </div>
+    </div>
+
+    <!-- Panel 2: Suit Micro-Core Bench Maintenance -->
+    <div class="panel">
+      <h2>2. Suit Micro-Core Bench Maintenance (SUIT-WEAR-01–04)</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Service worn suit sub-assemblies before health drops below 25% to maintain EVA flight certification.</p>
+
+      <div class="part-card">
+        <div class="part-head"><span>SUIT-WEAR-01: Mini WC-Co Pelletizer Die</span><span id="w1-txt">94%</span></div>
+        <div class="bar-wrap"><div id="w1-bar" class="bar" style="width:94%;background:var(--green);"></div></div>
+        <button class="btn" onclick="servicePart(1, 'Mini WC-Co Pelletizer Die')">Swap Die (+35 XP)</button>
+      </div>
+
+      <div class="part-card">
+        <div class="part-head"><span>SUIT-WEAR-02: YSZ O2-Ion Membrane & Al2O3 Sleeve</span><span id="w2-txt">91%</span></div>
+        <div class="bar-wrap"><div id="w2-bar" class="bar" style="width:91%;background:var(--green);"></div></div>
+        <button class="btn" onclick="servicePart(2, 'YSZ O2-Ion Membrane')">Replace Sleeve (+35 XP)</button>
+      </div>
+
+      <div class="part-card">
+        <div class="part-head"><span>SUIT-WEAR-03: 5 µm Micro-Air Bearing & Purge HEPA</span><span id="w3-txt">95%</span></div>
+        <div class="bar-wrap"><div id="w3-bar" class="bar" style="width:95%;background:var(--green);"></div></div>
+        <button class="btn" onclick="servicePart(3, '5 µm Air Bearing HEPA')">Purge & Replace HEPA (+35 XP)</button>
+      </div>
+
+      <div class="part-card">
+        <div class="part-head"><span>SUIT-WEAR-04: Graphene Thermal Liner & CaO Scrubber</span><span id="w4-txt">89%</span></div>
+        <div class="bar-wrap"><div id="w4-bar" class="bar" style="width:89%;background:var(--green);"></div></div>
+        <button class="btn" onclick="servicePart(4, 'Graphene Liner & CaO Cartridge')">Swap CaO Cartridge (+35 XP)</button>
+      </div>
+    </div>
+
+    <!-- Panel 3: Suit Fault Drills & Telemetry Log -->
+    <div class="panel">
+      <h2>3. Suit Fault Diagnostics & Telemetry Console</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Inject a suit life-support anomaly and execute the field recovery procedure:</p>
+      <div style="margin-bottom:10px;">
+        <button class="btn warn" onclick="injectSuitFault('SUIT-ERR-01')">Inject Visor Condensation / Steam Drop</button>
+        <button class="btn warn" onclick="injectSuitFault('SUIT-ERR-02')">Inject Regolith Dust in Bearing Purge</button>
+        <button class="btn success" onclick="resolveSuitFault()">Execute Auto-Purge & Recalibrate (+60 XP)</button>
+      </div>
+      <div class="metric-row"><span>Active Fault Code:</span><span id="fault-badge" class="badge ok">NONE (0x00)</span></div>
+      <div class="metric-row"><span>EVA Sorties Logged:</span><strong id="sortie-count">0</strong></div>
+      <div class="log-box" id="sys-log">[SYSTEM] CPC-Mk11.0 Personal EVA Micro-Core online. 120 W bus steady. Ready for sortie.</div>
+    </div>
+  </div>
+</div>
+
+<script src="cool-power-core-horizons-bridge.js"></script>
+<script>
+  let state = {
+    power: 96, water: 98.4, o2: 99.6, fuel: 100,
+    w1: 94, w2: 91, w3: 95, w4: 89,
+    fault: null, sorties: 0, env: 'earth_hazmat'
+  };
+
+  function logMsg(msg) {
+    const box = document.getElementById('sys-log');
+    const ts = new Date().toLocaleTimeString();
+    box.innerHTML = `[${ts}] ${msg}<br>` + box.innerHTML;
+  }
+
+  function awardXP(pts, reason) {
+    if (window.HorizonsBridge && typeof window.HorizonsBridge.addXP === 'function') {
+      window.HorizonsBridge.addXP(pts, reason);
+      refreshHud();
+    } else {
+      const raw = localStorage.getItem('cpc_horizons_unbound_save_v1');
+      let save = raw ? JSON.parse(raw) : { xp: 0, rank: 'Cadet Technician', certs: [], quests: [] };
+      save.xp = (save.xp || 0) + pts;
+      if (save.xp >= 2500) save.rank = 'Master Planetary Architect';
+      else if (save.xp >= 1200) save.rank = 'Senior Field Engineer';
+      else if (save.xp >= 500) save.rank = 'Certified Pod Specialist';
+      localStorage.setItem('cpc_horizons_unbound_save_v1', JSON.stringify(save));
+      refreshHud();
+    }
+  }
+
+  function refreshHud() {
+    const raw = localStorage.getItem('cpc_horizons_unbound_save_v1');
+    const save = raw ? JSON.parse(raw) : { xp: 0, rank: 'Cadet Technician' };
+    document.getElementById('hud-xp').textContent = save.xp || 0;
+    document.getElementById('hud-rank').textContent = save.rank || 'Cadet Technician';
+  }
+
+  function updateBars() {
+    document.getElementById('val-power').textContent = `${state.power.toFixed(1)}% (120 W)`;
+    document.getElementById('bar-power').style.width = `${state.power}%`;
+    document.getElementById('val-water').textContent = `${state.water.toFixed(1)}% (${(2.85 * state.water / 100).toFixed(2)} L)`;
+    document.getElementById('bar-water').style.width = `${state.water}%`;
+    document.getElementById('val-o2').textContent = `${state.o2.toFixed(1)}%`;
+    document.getElementById('bar-o2').style.width = `${state.o2}%`;
+    document.getElementById('val-fuel').textContent = `${state.fuel.toFixed(0)}% (${Math.round(420 * state.fuel / 100)} g)`;
+    document.getElementById('bar-fuel').style.width = `${state.fuel}%`;
+
+    [1,2,3,4].forEach(i => {
+      const val = state['w' + i];
+      document.getElementById(`w${i}-txt`).textContent = `${val.toFixed(0)}%`;
+      const bar = document.getElementById(`w${i}-bar`);
+      bar.style.width = `${val}%`;
+      bar.style.background = val < 35 ? 'var(--red)' : (val < 65 ? 'var(--amber)' : 'var(--green)');
+    });
+    document.getElementById('sortie-count').textContent = state.sorties;
+  }
+
+  function changeEnv() {
+    state.env = document.getElementById('env-select').value;
+    logMsg(`Environment switched to ${state.env.toUpperCase()}. Thermal loop & oxidizer valve auto-adjusted.`);
+  }
+
+  function runEvaStep(hrs) {
+    if (state.fault) {
+      logMsg(`[BLOCKED] Resolve active suit fault (${state.fault}) before starting EVA sortie!`);
+      return;
+    }
+    if (state.fuel < 15) {
+      logMsg(`[LOW FUEL] Reload waste/ISRU micro-pellet cartridge before continuing EVA!`);
+      return;
+    }
+    const mult = state.env === 'lunar_psr' ? 1.8 : (state.env === 'mars_jezero' ? 1.4 : 1.0);
+    state.fuel = Math.max(0, state.fuel - 14 * hrs);
+    state.power = Math.max(65, state.power - 2.5 * hrs);
+    state.water = Math.min(99.5, Math.max(85, state.water - 0.15 * hrs));
+    state.w1 = Math.max(10, state.w1 - 4 * mult);
+    state.w2 = Math.max(10, state.w2 - 3 * mult);
+    state.w3 = Math.max(10, state.w3 - 5 * mult);
+    state.w4 = Math.max(10, state.w4 - 4.5 * mult);
+    state.sorties += 1;
+    updateBars();
+    awardXP(40, 'Completed EVA Suit Micro-Core Sortie');
+    logMsg(`[EVA +1h] 120 W continuous life-support maintained. +0.052 L distilled H2O recovered. (+40 XP)`);
+  }
+
+  function reloadPelletCartridge() {
+    state.fuel = 100;
+    state.power = Math.min(100, state.power + 12);
+    updateBars();
+    awardXP(25, 'Reloaded Suit Waste Pellet Cartridge');
+    logMsg(`[RELOAD] 420 g remediation/ISRU pellet cartridge locked in. Micro-core bus restored. (+25 XP)`);
+  }
+
+  function testVirginBiomassSuit() {
+    logMsg(`[ERR-P05 LOCKOUT] Optical LIBS detected live chlorophyll/virgin wood in 8.2 ms! Suit auger halted.`);
+  }
+
+  function servicePart(idx, name) {
+    state['w' + idx] = 100;
+    updateBars();
+    awardXP(35, `Serviced ${name}`);
+    logMsg(`[MAINTENANCE] ${name} replaced & leak-checked to 5 µm tolerance. (+35 XP)`);
+  }
+
+  function injectSuitFault(code) {
+    state.fault = code;
+    document.getElementById('fault-badge').textContent = code;
+    document.getElementById('fault-badge').className = 'badge alert';
+    document.getElementById('hud-status').textContent = 'FAULT ALERT';
+    document.getElementById('hud-status').style.color = 'var(--red)';
+    if (code === 'SUIT-ERR-01') {
+      state.water = 79.0;
+      logMsg(`[ALERT SUIT-ERR-01] 90°C steam condenser loop drop detected! Visor anti-fog heater throttling.`);
+    } else {
+      state.o2 = 91.2;
+      logMsg(`[ALERT SUIT-ERR-02] Lunar/Martian dust ingress on 5 µm bearing purge HEPA! O2 scrub purity dipping.`);
+    }
+    updateBars();
+  }
+
+  function resolveSuitFault() {
+    if (!state.fault) {
+      logMsg(`[INFO] No active suit faults to clear.`);
+      return;
+    }
+    const cleared = state.fault;
+    state.fault = null;
+    state.water = 98.4;
+    state.o2 = 99.6;
+    document.getElementById('fault-badge').textContent = 'NONE (0x00)';
+    document.getElementById('fault-badge').className = 'badge ok';
+    document.getElementById('hud-status').textContent = 'NOMINAL';
+    document.getElementById('hud-status').style.color = 'var(--green)';
+    updateBars();
+    awardXP(60, `Resolved ${cleared}`);
+    logMsg(`[RECOVERED] ${cleared} cleared via VGT cold-bleed purge & Coandă vortex reset. (+60 XP)`);
+  }
+
+  refreshHud();
+  updateBars();
+</script>
+</body>
+</html>

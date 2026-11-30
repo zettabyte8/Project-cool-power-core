@@ -1,0 +1,51 @@
+name: Deploy Cool Power Core Horizons Unbound to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML, JS, and JSON educational assets
+        run: |
+          test -f index.html
+          test -f cool-power-core-diagnostic-simulator-v2.html
+          test -f cool-power-core-planetary-sandbox.html
+          test -f cool-power-core-horizons-bridge.js
+          python3 -c "import json; json.load(open('cool-power-core-horizons-quest-pack.json'))"
+          echo "All Horizons Unbound web and quest assets verified."
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: validate-and-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

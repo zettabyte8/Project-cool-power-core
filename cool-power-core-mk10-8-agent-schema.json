@@ -1,0 +1,29 @@
+{
+  "checkpoint_id": "CPC-MK10.8-M80-EDU-V2-QUESTS",
+  "revision": "CPC-Mk10.8",
+  "milestone": 80,
+  "verified_equations_total": 279,
+  "repository": "zettabyte8/project-cool-power-core",
+  "deliverables": [
+    "cool-power-core-diagnostic-simulator-v2.html",
+    "cool-power-core-horizons-quest-pack.json",
+    "cool-power-core-horizons-quest-pack.md",
+    "cool-power-core-mk10-8-agent-schema.json",
+    "cool-power-core-complete-session-archive-mk10-8.zip"
+  ],
+  "bridge_compatibility": {
+    "script": "cool-power-core-horizons-bridge.js",
+    "storage_key": "cpc_horizons_unbound_save_v1",
+    "xp_events": {
+      "fault_resolved": 75,
+      "wear_part_swapped": 25,
+      "certification_exam_passed": 500,
+      "campaign_quests_range": "250 - 600 XP"
+    }
+  },
+  "governance_invariants": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS gate)",
+    "zero_backpressure_limit_kpa": 0.0,
+    "carbonate_calcination_temp_cap_c": 600
+  }
+}

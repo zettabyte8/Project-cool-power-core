@@ -1,0 +1,162 @@
+{
+  "schema_version": "CPC-MK10.4-M76-SERIES-A-FINANCE",
+  "milestone": 76,
+  "lineage": "Mk0 -> Mk10.4 (M-01 through M-275)",
+  "governance_lockout": "ERR-P05 (<10 ms Optical LIBS Virgin-Biomass Lockout; Waste & Tailings Only)",
+  "unit_economics": {
+    "msrp_usd": 2850.0,
+    "cogs_usd": 1125.86,
+    "gross_profit_usd": 1724.14,
+    "gross_margin_pct": 60.5,
+    "saas_credit_arpu_usd_yr": 103.94
+  },
+  "capital_stack": {
+    "series_a_equity_usd": 18500000.0,
+    "project_finance_debt_usd": 15000000.0,
+    "debt_apr_pct": 7.5,
+    "annual_debt_service_usd": 3707470.77,
+    "equity_irr_pct": 39.43,
+    "npv_10pct_usd": 30867620.34
+  },
+  "five_year_projection": [
+    {
+      "Year": "Year 1",
+      "Pods_Sold": 2500,
+      "Active_Fleet_Avg": 1250,
+      "Hardware_Rev_USD": 7125000.0,
+      "SaaS_Credit_Rev_USD": 129925.0,
+      "Total_Revenue_USD": 7254925.0,
+      "Total_COGS_USD": 2830241.0,
+      "Gross_Profit_USD": 4424684.0,
+      "Gross_Margin_Pct": 60.99,
+      "OpEx_USD": 4562500.0,
+      "EBITDA_USD": -137816.0,
+      "EBITDA_Margin_Pct": -1.9,
+      "Net_Income_USD": -4962816.0,
+      "Free_Cash_Flow_USD": -1444189.12,
+      "Cumulative_FCF_USD": -19944189.12,
+      "Debt_Service_USD": 3707470.77,
+      "DSCR_x": -0.04
+    },
+    {
+      "Year": "Year 2",
+      "Pods_Sold": 6000,
+      "Active_Fleet_Avg": 5500,
+      "Hardware_Rev_USD": 17100000.0,
+      "SaaS_Credit_Rev_USD": 571670.0,
+      "Total_Revenue_USD": 17671670.0,
+      "Total_COGS_USD": 6823760.4,
+      "Gross_Profit_USD": 10847909.6,
+      "Gross_Margin_Pct": 61.39,
+      "OpEx_USD": 5070000.0,
+      "EBITDA_USD": 5777909.6,
+      "EBITDA_Margin_Pct": 32.7,
+      "Net_Income_USD": 930548.58,
+      "Free_Cash_Flow_USD": 4188756.83,
+      "Cumulative_FCF_USD": -15755432.29,
+      "Debt_Service_USD": 3707470.77,
+      "DSCR_x": 1.49
+    },
+    {
+      "Year": "Year 3",
+      "Pods_Sold": 12000,
+      "Active_Fleet_Avg": 14500,
+      "Hardware_Rev_USD": 34200000.0,
+      "SaaS_Credit_Rev_USD": 1507130.0,
+      "Total_Revenue_USD": 35707130.0,
+      "Total_COGS_USD": 13691175.6,
+      "Gross_Profit_USD": 22015954.4,
+      "Gross_Margin_Pct": 61.66,
+      "OpEx_USD": 5940000.0,
+      "EBITDA_USD": 16075954.4,
+      "EBITDA_Margin_Pct": 45.02,
+      "Net_Income_USD": 9243753.98,
+      "Free_Cash_Flow_USD": 12051075.73,
+      "Cumulative_FCF_USD": -3704356.56,
+      "Debt_Service_USD": 3707470.77,
+      "DSCR_x": 3.67
+    },
+    {
+      "Year": "Year 4",
+      "Pods_Sold": 20000,
+      "Active_Fleet_Avg": 30500,
+      "Hardware_Rev_USD": 57000000.0,
+      "SaaS_Credit_Rev_USD": 3170170.0,
+      "Total_Revenue_USD": 60170170.0,
+      "Total_COGS_USD": 22897620.4,
+      "Gross_Profit_USD": 37272549.6,
+      "Gross_Margin_Pct": 61.95,
+      "OpEx_USD": 7100000.0,
+      "EBITDA_USD": 30172549.6,
+      "EBITDA_Margin_Pct": 50.15,
+      "Net_Income_USD": 20557814.18,
+      "Free_Cash_Flow_USD": 22753559.93,
+      "Cumulative_FCF_USD": 19049203.37,
+      "Debt_Service_USD": 3707470.77,
+      "DSCR_x": 6.66
+    },
+    {
+      "Year": "Year 5",
+      "Pods_Sold": 30000,
+      "Active_Fleet_Avg": 55500,
+      "Hardware_Rev_USD": 85500000.0,
+      "SaaS_Credit_Rev_USD": 5768670.0,
+      "Total_Revenue_USD": 91268670.0,
+      "Total_COGS_USD": 34468040.4,
+      "Gross_Profit_USD": 56800629.6,
+      "Gross_Margin_Pct": 62.23,
+      "OpEx_USD": 8550000.0,
+      "EBITDA_USD": 48250629.6,
+      "EBITDA_Margin_Pct": 52.87,
+      "Net_Income_USD": 35017247.38,
+      "Free_Cash_Flow_USD": 36435530.63,
+      "Cumulative_FCF_USD": 55484734.0,
+      "Debt_Service_USD": 3707470.77,
+      "DSCR_x": 10.5
+    }
+  ],
+  "verified_equations": [
+    {
+      "id": "M-270",
+      "metric": "Unit Hardware Contribution Margin",
+      "formula": "GM_unit = (MSRP - COGS_hub) / MSRP",
+      "substitution": "($2,850.00 - $1,125.86) / $2,850.00",
+      "result": "60.5% ($1724.14/pod)"
+    },
+    {
+      "id": "M-271",
+      "metric": "5-Year Consolidated Revenue Rollup",
+      "formula": "Rev_5yr = Sum(Pods_t * $2,850 + Fleet_t * $103.94)",
+      "substitution": "Years 1-5 Scaling (70,500 Pods)",
+      "result": "$212,072,565.00"
+    },
+    {
+      "id": "M-272",
+      "metric": "Project-Finance Annual Debt Service",
+      "formula": "ADS = P * [r(1+r)^n] / [(1+r)^n - 1]",
+      "substitution": "$15.0M @ 7.5% APR, 5-Yr Term",
+      "result": "$3,707,470.77/yr"
+    },
+    {
+      "id": "M-273",
+      "metric": "Minimum & Average Project DSCR",
+      "formula": "DSCR_t = (EBITDA_t - Tax_t) / ADS",
+      "substitution": "Min Yr-1 vs. 5-Yr Average",
+      "result": "Min -0.04x | Avg 4.46x"
+    },
+    {
+      "id": "M-274",
+      "metric": "Series A Equity Internal Rate of Return",
+      "formula": "0 = -CapEx_0 + Sum(FCF_t / (1 + IRR)^t)",
+      "substitution": "-$18.5M Initial CapEx + 5-Yr FCF",
+      "result": "39.43% IRR"
+    },
+    {
+      "id": "M-275",
+      "metric": "10% Discounted Project NPV & Year-5 Impact",
+      "formula": "NPV_10% = Sum(FCF_t / 1.10^t)",
+      "substitution": "5-Yr Institutional Horizon",
+      "result": "$30,867,620.34 NPV | 1,727,250 t CO2e"
+    }
+  ]
+}
