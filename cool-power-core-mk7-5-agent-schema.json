@@ -1,0 +1,354 @@
+{
+  "system": "Cool Power Core (CPC-Mk7.5)",
+  "milestone": 49,
+  "revision_range": "Mk0 -> Mk7.5",
+  "equation_range": "M-01 -> M-196",
+  "governance_mandate": {
+    "purpose": "Strict environmental remediation of anthropogenic waste, industrial byproducts, and air/water pollution without disrupting existing global enterprises or harming virgin ecosystems.",
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS + moisture gate halting feed on living tissue or virgin timber)"
+  },
+  "track_a_planetary_benchmark_1M_pods": {
+    "pod_count": 1000000,
+    "lifecycle_hours": 25000,
+    "net_clean_electricity_gwh": 12250.0,
+    "distilled_water_million_liters": 8250.0,
+    "waste_remediated_metric_tons": 8375000.0,
+    "co2e_abated_metric_tons": 24500000.0
+  },
+  "track_b_28pod_ndfeb_motor_reclamation_skid": {
+    "pod_count": 28,
+    "operating_hours_per_year": 8400,
+    "composite_pellet_lhv_mj_kg": 24.72,
+    "motor_rotor_throughput_tyr": 923.23,
+    "polymer_insulation_destroyed_tyr": 60.01,
+    "recovered_ndfeb_magnets_tyr": 129.25,
+    "recovered_oxygen_free_copper_tyr": 203.11,
+    "recovered_silicon_steel_tyr": 530.86,
+    "net_ac_power_kw": 13.254,
+    "annual_ac_energy_mwh": 111.334,
+    "distilled_water_ly": 49862.4,
+    "co2e_abated_tyr": 483.68,
+    "net_capex_usd": 58520.0,
+    "annual_net_cash_flow_usd": 142387.52,
+    "simple_payback_years": 0.411,
+    "simple_payback_months": 4.93
+  },
+  "equations_M193_to_M196": [
+    {
+      "id": "M-193",
+      "name": "1M-Pod Planetary Power & Water",
+      "result": "12,250.00 GWh (12.25 TWh); 8,250.00 Million L (8.25 Billion L)"
+    },
+    {
+      "id": "M-194",
+      "name": "1M-Pod Planetary Waste & CO2e",
+      "result": "8,375,000 metric tons waste; 24,500,000 metric tons CO2e"
+    },
+    {
+      "id": "M-195",
+      "name": "28-Pod NdFeB Skid Mass & Alloy Recovery",
+      "result": "60.01 t/yr polymer destroyed; 129.25 t/yr NdFeB; 203.11 t/yr OFC; 530.86 t/yr Si-steel"
+    },
+    {
+      "id": "M-196",
+      "name": "28-Pod NdFeB Power, Cash Flow & Payback",
+      "result": "13.254 kW AC; $142,387.41/yr net cash flow; 0.411 yr (4.93 mo) payback"
+    }
+  ],
+  "complete_lineage": [
+    {
+      "rev": "Mk0",
+      "focus": "Water-Only Prototype Baseline",
+      "equations": "M-01..M-08",
+      "metrics": "-47.0 W deficit; -68.23% cavitation barrier at 90C"
+    },
+    {
+      "rev": "Mk1",
+      "focus": "Dual-Mode Pellet & Micro-Powder Core",
+      "equations": "M-09..M-12",
+      "metrics": "500 W net DC; 279 g/h pellet; 68.4% H2O closed-loop"
+    },
+    {
+      "rev": "Mk2",
+      "focus": "Field Multi-Fuel & Planetary ISRU",
+      "equations": "M-13..M-15",
+      "metrics": "Earth/Mars/Lunar fuels; CO2/H2O oxy-fuel thermal buffer"
+    },
+    {
+      "rev": "Mk3.0",
+      "focus": "15 W On-The-Fly Waste Pelletizer",
+      "equations": "M-16..M-18",
+      "metrics": "+0.212 L/h distilled water; 1.65 m2 NaK-78 lunar radiator"
+    },
+    {
+      "rev": "Mk3.1",
+      "focus": "CAD Dimensions & 33.6 kV Dielectric Stack",
+      "equations": "M-19..M-20",
+      "metrics": "Al2O3/quartz 90-100 kV barriers; cold-start LTO bank"
+    },
+    {
+      "rev": "Mk3.2",
+      "focus": "AI Math Audit Log & Global Impact",
+      "equations": "M-01..M-15",
+      "metrics": "64.21% CHPW efficiency; +45.6% efficiency vs micro-ICE"
+    },
+    {
+      "rev": "Mk3.3",
+      "focus": "Remediation Mandate & Mineral Rock Fuel",
+      "equations": "M-16..M-20",
+      "metrics": "<600C carbonate cap; CaO acid-gas capture; rock fuel"
+    },
+    {
+      "rev": "Mk3.4",
+      "focus": "Zero-Backpressure Exhaust Coupling",
+      "equations": "M-21..M-26",
+      "metrics": "-0.20 kPa Coanda collar; 495 W DC export; truck/ship/kiln"
+    },
+    {
+      "rev": "Mk3.5",
+      "focus": "Commercial Retrofit & Fleet ROI",
+      "equations": "M-27..M-31",
+      "metrics": "2.69 yr truck / 1.02 yr ship payback; EPA/MARPOL/WHO"
+    },
+    {
+      "rev": "Mk3.6",
+      "focus": "5 Standardized Pellets & OpenSCAD CAD",
+      "equations": "M-32..M-35",
+      "metrics": "CPC-P01..P05 recipes; 8-gate FAT; OpenSCAD auger/die"
+    },
+    {
+      "rev": "Mk3.7",
+      "focus": "25,000-Hr Wear & Retort/Mill CAD",
+      "equations": "M-36..M-39",
+      "metrics": "$0.0140/h O&M; ERR-P01..P05 fault recovery; retort CAD"
+    },
+    {
+      "rev": "Mk3.8",
+      "focus": "Master Assembly CAD & 25k-Hr Kit",
+      "equations": "M-40..M-43",
+      "metrics": "21.60 kg pod; 7.83 kg spare kit; full assembly SCAD"
+    },
+    {
+      "rev": "Mk3.9",
+      "focus": "C++17 Predictive ECU & 50-Pod ISO Plant",
+      "equations": "M-44..M-47",
+      "metrics": "100 Hz C++17 firmware; 24.25 kW ISO container plant"
+    },
+    {
+      "rev": "Mk4.0",
+      "focus": "33.6 kV PCB BOM & HIL Simulator",
+      "equations": "M-48..M-51",
+      "metrics": "$132 PCB BOM; Python HIL suite; 100-host pilot cohort"
+    },
+    {
+      "rev": "Mk4.1",
+      "focus": "IPC-2221B PCB Routing & Port Pilot",
+      "equations": "M-52..M-58",
+      "metrics": "90 mm slotted creepage; 75-pod Seattle/Tacoma pilot"
+    },
+    {
+      "rev": "Mk4.2",
+      "focus": "KiCad 8 PCB & EPA/Carbon Ledger",
+      "equations": "M-59..M-63",
+      "metrics": "104 mm creepage; 0.84 yr grant payback; ECDSA ledger"
+    },
+    {
+      "rev": "Mk4.3",
+      "focus": "Gerber Fab Pack, FastAPI & RFQ",
+      "equations": "M-64..M-68",
+      "metrics": "RS-274X Gerbers; FastAPI Merkle server; $985/pod scale"
+    },
+    {
+      "rev": "Mk4.4",
+      "focus": "SCPI QA Bench, Patent & Portal",
+      "equations": "M-69..M-72",
+      "metrics": "28-min QA bench script; utility claims; 100k-pod model"
+    },
+    {
+      "rev": "Mk4.5",
+      "focus": "PCT Patent & Interactive HTML Portal",
+      "equations": "M-73..M-76",
+      "metrics": "Ref. 100-146 claims; offline HTML portal; $14.25M IP"
+    },
+    {
+      "rev": "Mk4.6",
+      "focus": "Pitch Deck, CFD/Plasma & Port Blueprint",
+      "equations": "M-77..M-80",
+      "metrics": "S=0.84 vortex CFD; 145 Td DBD plasma; 6-slide PPTX"
+    },
+    {
+      "rev": "Mk4.7",
+      "focus": "ISO 9001 Work Instructions & Exergy Paper",
+      "equations": "M-81..M-84",
+      "metrics": "WI-01..06 travelers; 30.55% exergy eff.; 208-pod grant"
+    },
+    {
+      "rev": "Mk4.8",
+      "focus": "CM Onboarding, Lunar ISRU & FAQ",
+      "equations": "M-85..M-88",
+      "metrics": "61.66% gross margin; 10-pod Lunar micro-grid; FAQ"
+    },
+    {
+      "rev": "Mk4.9",
+      "focus": "ISO 14040 LCA, Commissioning & Calc",
+      "equations": "M-89..M-92",
+      "metrics": "88.82x Carbon EROI (11.73 d payback); HTML calculator"
+    },
+    {
+      "rev": "Mk5.0",
+      "focus": "ABS/DNV Marine & Municipal Leachate",
+      "equations": "M-93..M-96",
+      "metrics": "800 V DC marine class; 50-pod municipal leachate plant"
+    },
+    {
+      "rev": "Mk5.1",
+      "focus": "ATEX Mining Skid & IEEE 1547 Microgrid",
+      "equations": "M-97..M-100",
+      "metrics": "20-pod Ex d mining skid; 100-pod port cold-ironing"
+    },
+    {
+      "rev": "Mk5.2",
+      "focus": "Disaster Hospital Trailer & Ag Skid",
+      "equations": "M-101..M-104",
+      "metrics": "4-pod air-droppable hospital; 12-pod ag mulch/brine"
+    },
+    {
+      "rev": "Mk5.3",
+      "focus": "Island Seawater & Airport GSE Skid",
+      "equations": "M-105..M-108",
+      "metrics": "30-pod coastal ghost-net/desal; 20-pod airport GPU"
+    },
+    {
+      "rev": "Mk5.4",
+      "focus": "Data-Center E-Waste & WWTP Biosolids",
+      "equations": "M-109..M-112",
+      "metrics": "40-pod DC e-waste/heat; 25-pod sludge/PFAS/microplastic"
+    },
+    {
+      "rev": "Mk5.5",
+      "focus": "Hospital RMW & Wildfire Slash Trailer",
+      "equations": "M-113..M-116",
+      "metrics": "16-pod sterile RMW; 10-pod deadfall slash + smoke scrub"
+    },
+    {
+      "rev": "Mk5.6",
+      "focus": "Offshore Bilge-Sludge & Compendium",
+      "equations": "M-117..M-120",
+      "metrics": "24-pod ATEX/DNV bilge skid; 100k-pod 25k-hr benchmark"
+    },
+    {
+      "rev": "Mk5.7",
+      "focus": "Cement/Steel Kiln & Spacecraft ECLSS",
+      "equations": "M-121..M-124",
+      "metrics": "50-pod kiln stack; 6-pod 98.2% closed-loop space ECLSS"
+    },
+    {
+      "rev": "Mk5.8",
+      "focus": "Textile Microfiber & Oilfield Flare Skid",
+      "equations": "M-125..M-128",
+      "metrics": "32-pod PET/PA6 dye-house; 18-pod flare-gas/brine skid"
+    },
+    {
+      "rev": "Mk5.9",
+      "focus": "Brewery Spent-Grain & Auto ASR/Tire Skid",
+      "equations": "M-129..M-132",
+      "metrics": "28-pod food/CIP skid; 36-pod shredder fluff/tire skid"
+    },
+    {
+      "rev": "Mk6.0",
+      "focus": "Pulp/Paper Rejects & Unified Handbook",
+      "equations": "M-133..M-136",
+      "metrics": "30-pod paper mill skid; M-01..M-136 unified handbook"
+    },
+    {
+      "rev": "Mk6.1",
+      "focus": "Semiconductor Fab PFC & Arctic CHP",
+      "equations": "M-137..M-140",
+      "metrics": "24-pod 99.65% PFC/UPW skid; 20-pod -45C permafrost CHP"
+    },
+    {
+      "rev": "Mk6.2",
+      "focus": "Pharma Solvent & Rail Shunting Hybrid",
+      "equations": "M-141..M-144",
+      "metrics": "20-pod 6-nines DRE skid; 8-pod yard switcher retrofit"
+    },
+    {
+      "rev": "Mk6.3",
+      "focus": "Regional Assembly Hub & Franchise Playbook",
+      "equations": "M-145..M-148",
+      "metrics": "10k pods/yr hub ($1,118.80 COGS); 3-tier IP licensing"
+    },
+    {
+      "rev": "Mk6.4",
+      "focus": "40-Pod Container Ship & 24-Pod C&D Skid",
+      "equations": "M-149..M-152",
+      "metrics": "MARPOL dry CaO ship array; C&D CCA-wood vitrification"
+    },
+    {
+      "rev": "Mk6.5",
+      "focus": "150-Pod Turnkey Municipal/Port RFP",
+      "equations": "M-153..M-156",
+      "metrics": "1.24-yr grant payback; 250k-pod planetary benchmark"
+    },
+    {
+      "rev": "Mk6.6",
+      "focus": "12-Pod Military FOB & 60-Pod Steel Mill",
+      "equations": "M-157..M-160",
+      "metrics": "46.5 dBA burn-pit replacement; EAF oily-scale skid"
+    },
+    {
+      "rev": "Mk6.7",
+      "focus": "48-Pod Smelter/Glass & 16-Pod TBM Tunnel",
+      "equations": "M-161..M-164",
+      "metrics": "SPL fluoride CaF2 capture; underground TBM air/waste"
+    },
+    {
+      "rev": "Mk6.8",
+      "focus": "20-Pod Aquaculture RAS & 300k Benchmark",
+      "equations": "M-165..M-168",
+      "metrics": "Fish sludge/nylon net skid; 300k-pod global benchmark"
+    },
+    {
+      "rev": "Mk6.9",
+      "focus": "24-Pod Dairy/Poultry & 36-Pod EV Kiosk",
+      "equations": "M-169..M-172",
+      "metrics": "Manure/silage-wrap skid; 501k EV mi/yr street kiosk"
+    },
+    {
+      "rev": "Mk7.0",
+      "focus": "60-Pod SAF Precursor & 400k Benchmark",
+      "equations": "M-173..M-176",
+      "metrics": "68,544 L/yr ASTM D7566 SAF; 400k-pod global benchmark"
+    },
+    {
+      "rev": "Mk7.1",
+      "focus": "48-Pod Marine E-Methanol & 32-Pod DAC",
+      "equations": "M-177..M-180",
+      "metrics": "65,538 L/yr e-methanol; 124.3 t/yr mineral CO2 DAC"
+    },
+    {
+      "rev": "Mk7.2",
+      "focus": "56-Pod Green Ammonia & 500k Benchmark",
+      "equations": "M-181..M-184",
+      "metrics": "89.67 t/yr zero-C NH3; 500k-pod global benchmark"
+    },
+    {
+      "rev": "Mk7.3",
+      "focus": "36-Pod Li-Ion Black-Mass & 1,000-Pod VPP",
+      "equations": "M-185..M-188",
+      "metrics": "77.47 t/yr Li/Ni/Co/Mn oxides; 4.01 GWh/yr VPP SCADA"
+    },
+    {
+      "rev": "Mk7.4",
+      "focus": "32-Pod Solar PV & 40-Pod Wind Blade Skid",
+      "equations": "M-189..M-192",
+      "metrics": "24.62 t/yr Si/Ag/Cu wafers; 48.42 t/yr E-glass fibers"
+    },
+    {
+      "rev": "Mk7.5",
+      "focus": "Master Compendium (1M-Pod) & NdFeB Skid",
+      "equations": "M-193..M-196",
+      "metrics": "12.25 TWh / 8.25B L 1M-pod; 129.25 t/yr NdFeB recovery"
+    }
+  ]
+}

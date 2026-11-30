@@ -1,0 +1,38 @@
+{
+  "checkpoint_id": "CPC-MK10.2-M74-SUPPLY-METRO",
+  "version": "CPC-Mk10.2",
+  "milestone": 74,
+  "total_equations": 264,
+  "total_sectors": 52,
+  "governance": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS spectral verification)",
+    "exhaust_coupling": "Coanda vortex collar (<= 0.00 kPa backpressure)"
+  },
+  "equations_mk10_2": {
+    "M-261": {
+      "resilient_bom_usd_pod": 992.06,
+      "annual_10k_hub_usd": 9920560.0
+    },
+    "M-262": {
+      "pods": 60,
+      "net_ac_kw": 28.4016,
+      "annual_mwh": 238.57,
+      "waste_remediated_t_yr": 134.31,
+      "distilled_water_l_yr": 283248.0,
+      "co2e_abated_t_yr": 437.47
+    },
+    "M-263": {
+      "gross_capex_usd": 195000,
+      "net_capex_usd": 107250.00000000001,
+      "net_cash_flow_usd_yr": 76516.42,
+      "simple_payback_yr": 1.4
+    },
+    "M-264": {
+      "tam_pods": 3205000,
+      "tam_twh": 39.26,
+      "tam_water_billion_l": 26.441,
+      "tam_waste_million_t": 26.842,
+      "tam_co2_million_t": 78.522
+    }
+  }
+}

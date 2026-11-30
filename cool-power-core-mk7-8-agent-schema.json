@@ -1,0 +1,56 @@
+{
+  "system": "Cool Power Core (CPC-Mk7.8)",
+  "milestone": 52,
+  "total_verified_equations": 208,
+  "governance_lockout": {
+    "fault_code": "ERR-P05",
+    "mechanism": "Optical LIBS plasma spectroscopy + moisture impedance (<10 ms cutoff)",
+    "policy": "Strict environmental remediation only; virgin timber and living biomass prohibited."
+  },
+  "deployments": {
+    "track_a_subsea_nodule_vessel": {
+      "pods": 48,
+      "net_ac_kw": 23.19,
+      "annual_mwh_ac": 194.79,
+      "waste_remediated_t_yr": 49.01,
+      "dry_nodules_processed_t_yr": 1634.21,
+      "refined_metals_t_yr": 455.78,
+      "distilled_water_l_yr": 657453.5,
+      "co2e_abated_t_yr": 382.84,
+      "net_capex_usd": 91080.0,
+      "annual_net_cashflow_usd": 160865.16,
+      "simple_payback_yr": 0.566
+    },
+    "track_b_biogas_leachate_zld": {
+      "pods": 36,
+      "net_ac_kw": 17.041,
+      "annual_mwh_ac": 143.14,
+      "rng_h2_mwh_th_yr": 374.08,
+      "waste_remediated_t_yr": 101.04,
+      "leachate_zld_t_yr": 2352.31,
+      "distilled_water_l_yr": 2345854.3,
+      "co2e_abated_t_yr": 982.38,
+      "net_capex_usd": 66330.0,
+      "annual_net_cashflow_usd": 210350.07,
+      "simple_payback_yr": 0.315
+    }
+  },
+  "equations_M205_M208": {
+    "M-205": {
+      "dry_nodules_t_yr": 1634.21,
+      "metals_t_yr": 455.78
+    },
+    "M-206": {
+      "water_l_yr": 657453.5,
+      "payback_yr": 0.566
+    },
+    "M-207": {
+      "rng_h2_mwh_th_yr": 374.08,
+      "leachate_zld_t_yr": 2352.31
+    },
+    "M-208": {
+      "water_l_yr": 2345854.3,
+      "payback_yr": 0.315
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "system": "Cool Power Core (CPC-Mk7.6)",
+  "milestone": 50,
+  "total_verified_equations": 200,
+  "remediation_governance": {
+    "rule_id": "ERR-P05",
+    "lockout_latency_ms": 10,
+    "virgin_timber_allowed": false,
+    "permitted_feedstocks": [
+      "De-populated PCB e-waste",
+      "MRF non-recyclable plastics",
+      "Dewatered sewage/marine sludge",
+      "RO reject brine"
+    ]
+  },
+  "track_a_pcb_plasma_smelter": {
+    "pods": 36,
+    "composite_lhv_mj_kg": 21.71,
+    "pcb_scrap_remediated_t_yr": 160.2,
+    "precious_metal_concentrate_t_yr": 38.45,
+    "inert_vitrified_slag_t_yr": 75.98,
+    "net_ac_power_kw": 17.04,
+    "annual_electricity_mwh": 143.14,
+    "distilled_di_water_l_yr": 64108.8,
+    "co2e_abated_t_yr": 484.68,
+    "net_capex_usd": 76230.0,
+    "net_cash_flow_usd_yr": 129771.92,
+    "simple_payback_yr": 0.59
+  },
+  "track_b_desalination_brine_zld": {
+    "pods": 44,
+    "composite_lhv_mj_kg": 24.26,
+    "recovered_waste_heat_kw_th": 54.78,
+    "ro_brine_remediated_t_yr": 2978.98,
+    "dry_mineral_salt_cake_t_yr": 193.63,
+    "total_distilled_water_l_yr": 2863700.0,
+    "net_ac_power_kw": 20.83,
+    "annual_electricity_mwh": 174.95,
+    "co2e_abated_t_yr": 320.67,
+    "net_capex_usd": 95370.0,
+    "net_cash_flow_usd_yr": 105556.55,
+    "simple_payback_yr": 0.9
+  },
+  "equations_m197_to_m200": [
+    {
+      "Eq_ID": "M-197",
+      "Domain": "PCB Pellet LHV & Feedstock",
+      "Formula": "LHV = 0.62(18.5)+0.32(32.0); M_PCB = (0.29052*36*8400/1000)*0.62/0.34",
+      "Result": "21.710 MJ/kg; 160.20 t/yr PCB"
+    },
+    {
+      "Eq_ID": "M-198",
+      "Domain": "PCB Precious Metals & ROI",
+      "Formula": "M_metal = 160.2033*0.24; PB = $76,230.00 / $129,771.93",
+      "Result": "38.45 t/yr Cu/Au/Ag/Pd; 0.59 yr PB"
+    },
+    {
+      "Eq_ID": "M-199",
+      "Domain": "ZLD Crystallizer Water & Brine",
+      "Formula": "W_tot = (54.78*3600*3.8/2260)*8400 + 78,355.2; M_brine = 2785.395/0.935",
+      "Result": "2,863,750.6 L/yr H2O; 2,979.03 t/yr Brine"
+    },
+    {
+      "Eq_ID": "M-200",
+      "Domain": "ZLD Mineral Salt & ROI",
+      "Formula": "M_salt = 2979.0325*0.065; PB = $95,370.00 / $105,557.72",
+      "Result": "193.64 t/yr NaCl/Mg/Li; 0.90 yr PB"
+    }
+  ]
+}

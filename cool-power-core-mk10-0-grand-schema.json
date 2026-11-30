@@ -1,0 +1,46 @@
+{
+  "checkpoint_id": "CPC-GRAND-MASTER-MK10.0-M72-FINAL",
+  "timestamp": "2026-11-29T15:44:00-08:00",
+  "status": "COMPLETE_GRAND_MASTER_RELEASE",
+  "lineage": {
+    "revisions": "Mk0 -> Mk10.0",
+    "total_milestones": 72,
+    "total_equations": 255,
+    "total_sectors": 52
+  },
+  "governance_invariants": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS spectral gate)",
+    "exhaust_backpressure_kpa": -0.2,
+    "hv_isolation_kv": 50.0,
+    "pcb_slotted_creepage_mm": 104.0
+  },
+  "hardware_deep_dives": {
+    "Mk8_4_PFAS_Reactor": {
+      "pods": 32,
+      "dre_pfas": 0.9999995,
+      "pfas_emitted_g_yr": 0.009,
+      "caf2_mineralized_kg_yr": 25.845,
+      "net_power_kw_ac": 15.15,
+      "distilled_water_l_yr": 56985.6
+    },
+    "Mk9_6_Submarine_Core": {
+      "pods": 24,
+      "net_power_kw_dc": 10.68,
+      "potable_water_l_hr": 5.088,
+      "liquefied_co2_kg_hr": 13.996
+    }
+  },
+  "planetary_tam_25k_hr": {
+    "deployable_pods": 3205000,
+    "clean_energy_gwh": 39261.25,
+    "distilled_water_million_l": 26441.25,
+    "waste_remediated_metric_tons": 26841875.0,
+    "co2e_abated_metric_tons": 78522500.0,
+    "total_planetary_value_billion_usd": 11.887
+  },
+  "series_a_economics": {
+    "raise_usd": 18500000.0,
+    "year3_total_revenue_usd": 153933840.0,
+    "hardware_gross_margin_pct": 60.74
+  }
+}

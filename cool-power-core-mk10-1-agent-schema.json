@@ -1,0 +1,43 @@
+{
+  "checkpoint_id": "CPC-MK10.1-M73-REG-FAB",
+  "timestamp_utc": "2026-11-29T23:53:00Z",
+  "revision": "Mk10.1",
+  "milestone_number": 73,
+  "total_equations_verified": 260,
+  "total_sectors_modeled": 52,
+  "governance_lockouts": {
+    "ERR_P05_virgin_biomass_lockout_ms": 10,
+    "coanda_exhaust_backpressure_kpa": -0.2,
+    "hv_pcb_slotted_creepage_mm": 104.0
+  },
+  "mk10_1_metrics": {
+    "seattle_150_pod_corridor": {
+      "net_ac_kw": 71.98,
+      "annual_mwh": 530.28,
+      "distilled_water_l_yr": 275400.0,
+      "waste_remediated_t_yr": 345.6,
+      "co2e_abated_t_yr": 1042.2,
+      "net_capex_usd": 235125.0,
+      "simple_payback_yr": 1.12
+    },
+    "imo_marpol_dry_scrubber_40_pod": {
+      "cao_dose_kg_h": 0.428,
+      "so2_captured_kg_yr": 3097.69,
+      "gypsum_byproduct_kg_yr": 6952.99,
+      "overboard_washwater_l_yr": 0.0
+    },
+    "federal_grant_cost_effectiveness": {
+      "grant_request_usd": 192375.0,
+      "usd_per_t_co2e_10yr": 18.46,
+      "usd_per_t_waste_10yr": 55.66
+    },
+    "semiconductor_fab_48_pod_skid": {
+      "net_ac_kw": 22.96,
+      "annual_mwh": 195.16,
+      "pfc_voc_destroyed_t_yr": 146.36,
+      "cleanroom_waste_t_yr": 180.12,
+      "pre_upw_distillate_l_yr": 225216.0,
+      "simple_payback_yr": 0.3
+    }
+  }
+}

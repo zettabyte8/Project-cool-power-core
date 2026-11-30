@@ -1,0 +1,38 @@
+{
+  "system": "Cool Power Core (CPC-Mk7.7)",
+  "milestone": 51,
+  "equation_range": "M-01 to M-204",
+  "governance": {
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS + >18% moisture halt)",
+    "host_backpressure_limit_kpa": 0.0,
+    "operating_draw_kpa": -0.2
+  },
+  "track_a_planetary_1_5M_pods": {
+    "pod_count": 1500000,
+    "lifecycle_hours": 25000,
+    "clean_energy_gwh": 18375.0,
+    "distilled_water_million_liters": 12375.0,
+    "waste_remediated_metric_tons": 12562500,
+    "co2e_abated_metric_tons": 36750000
+  },
+  "track_b_geothermal_dle_40_pods": {
+    "pod_count": 40,
+    "annual_hours": 8400,
+    "net_ac_power_kw": 18.9344,
+    "annual_energy_mwh": 159.05,
+    "waste_remediated_mt_yr": 84.35,
+    "brine_processed_mt_yr": 3691.46,
+    "distilled_water_l_yr": 2537877.5,
+    "battery_grade_li2co3_mt_yr": 3.2543,
+    "co2e_abated_mt_yr": 314.59,
+    "net_capex_usd": 100100.0,
+    "net_annual_cash_flow_usd": 93412.25,
+    "simple_payback_years": 1.07
+  },
+  "verified_equations_mk7_7": {
+    "M-201": "18,375.00 GWh clean electricity; 12,375.00 Million Liters distilled water",
+    "M-202": "12,562,500 MT anthropogenic waste remediated; 36,750,000 MT CO2e abated",
+    "M-203": "2,537,877.5 L/yr <10 ppm distillate; 3.2543 MT/yr battery-grade Li2CO3",
+    "M-204": "$93,412.93/yr net cash flow; 1.07-year simple payback after 45% DOE grant"
+  }
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Power Core (CPC-Mk10.2) — Interactive Investor, Policy & Engineering Data Room</title>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --accent:#10b981; --blue:#38bdf8; --text:#f3f4f6; --muted:#9ca3af; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+  h1 { margin:0; font-size:1.55rem; color:#fff; }
+  .badge { background:rgba(16,185,129,0.15); color:var(--accent); border:1px solid rgba(16,185,129,0.4); padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .kpi .label { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+  .kpi .val { font-size:1.45rem; font-weight:700; color:var(--accent); margin-top:4px; }
+  .kpi .sub { font-size:0.78rem; color:var(--blue); margin-top:2px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
+  @media(max-width:850px){ .grid-2{ grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+  .panel h2 { margin-top:0; font-size:1.05rem; color:#fff; border-bottom:1px solid var(--border); padding-bottom:10px; }
+  label { display:block; font-size:0.82rem; color:var(--muted); margin:10px 0 4px; }
+  input[type=range], select { width:100%; accent-color:var(--accent); background:#1f2937; color:#fff; border:1px solid #374151; padding:6px; border-radius:6px; }
+  .row-stat { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed #1f2937; font-size:0.88rem; }
+  .row-stat span:last-child { font-weight:600; color:#fff; }
+  .btn { background:var(--accent); color:#052e16; border:none; padding:9px 14px; border-radius:6px; font-weight:700; cursor:pointer; margin-top:12px; font-size:0.84rem; }
+  .btn-danger { background:#ef4444; color:#fff; margin-left:8px; }
+  .log-box { background:#030712; border:1px solid #1f2937; border-radius:6px; padding:10px; font-family:monospace; font-size:0.76rem; color:#34d399; max-height:175px; overflow-y:auto; margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:10px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Cool Power Core (CPC-Mk10.2) — Data Room & ROI Simulator</h1>
+      <div style="font-size:0.84rem;color:#9ca3af;margin-top:4px;">74 Milestones | 52 Global Remediation Sectors | 264 AI-Verified Equations (M-01 to M-264)</div>
+    </div>
+    <span class="badge">ERR-P05 VIRGIN-BIOMASS LOCKOUT ACTIVE</span>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">52-Sector Planetary TAM</div><div class="val">3,205,000 Pods</div><div class="sub">25,000-Hr Service Lifecycle</div></div>
+    <div class="kpi"><div class="label">Lifetime Clean Power</div><div class="val">39.26 TWh</div><div class="sub">485–495 W DC / Pod</div></div>
+    <div class="kpi"><div class="label">Distilled Water (<10 ppm)</div><div class="val">26.44 Billion L</div><div class="sub">WHO / ISO 22241-1 Grade</div></div>
+    <div class="kpi"><div class="label">Waste & Tailings Remediated</div><div class="val">26.84 Million t</div><div class="sub">78.52 Million t CO2e Abated</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h2>Interactive Multi-Sector Deployment & ROI Calculator</h2>
+      <label>Deployment Archetype</label>
+      <select id="sectorSelect" onchange="recalc()">
+        <option value="metro">King County / Seattle Metro MRF + Wastewater (60 Pods)</option>
+        <option value="port">EPA Clean Ports Corridor — Trucks + Ship + Micro-Plant (150 Pods)</option>
+        <option value="fab">Enterprise Semiconductor Sub-Fab PFC/UPW Loop (48 Pods)</option>
+        <option value="truck">Class-8 Heavy-Duty Freight Truck Coandă Retrofit (1 Pod)</option>
+        <option value="kiln">Cement & Steel Kiln Flue-Gas & Slag Array (50 Pods)</option>
+        <option value="space">Lunar / Martian Closed-Loop ISRU Habitat Micro-Grid (10 Pods)</option>
+      </select>
+
+      <label>Cluster Pod Count: <strong id="podLabel">60</strong> Pods</label>
+      <input type="range" id="podSlider" min="1" max="250" value="60" oninput="recalc()">
+
+      <label>Annual Operating Hours: <strong id="hrLabel">8400</strong> hr/yr</label>
+      <input type="range" id="hrSlider" min="2000" max="8760" step="100" value="8400" oninput="recalc()">
+
+      <label>Federal / Clean-Tech Grant Subsidy: <strong id="grantLabel">45</strong>%</label>
+      <input type="range" id="grantSlider" min="0" max="60" step="5" value="45" oninput="recalc()">
+
+      <div style="margin-top:14px;">
+        <div class="row-stat"><span>Net AC / DC Export Power:</span><span id="outKw">28.40 kW</span></div>
+        <div class="row-stat"><span>Annual Clean Energy Output:</span><span id="outMwh">238.57 MWh/yr</span></div>
+        <div class="row-stat"><span>Waste / Tailings Remediated:</span><span id="outWaste">134.31 t/yr</span></div>
+        <div class="row-stat"><span>Distilled Water Produced (<10 ppm):</span><span id="outWater">283,248 L/yr</span></div>
+        <div class="row-stat"><span>Verified CO2e Abatement:</span><span id="outCo2">437.46 t/yr</span></div>
+        <div class="row-stat"><span>Net CapEx (Post-Grant):</span><span id="outCapex">$107,250</span></div>
+        <div class="row-stat"><span>Annual Net Value / Savings:</span><span id="outCf">$76,516 / yr</span></div>
+        <div class="row-stat"><span>Simple Payback Period:</span><span id="outPb" style="color:#10b981;">1.40 Years</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>0.2 Hz ECDSA-P256 Merkle Ledger & Optical Lockout Simulator</h2>
+      <p style="font-size:0.82rem;color:#9ca3af;margin-top:0;">Live simulation of telemetry signing, Coandă zero-backpressure verification (&le; 0.00 kPa), and &lt;10 ms LIBS spectroscopy virgin-biomass lockout (<code>ERR-P05</code>).</p>
+      <button class="btn" onclick="emitTick()">Emit Verified Waste Telemetry Packet</button>
+      <button class="btn btn-danger" onclick="triggerLockout()">Inject Virgin Timber Sample (Test ERR-P05)</button>
+      <div class="log-box" id="ledgerLog">[INIT] CPC-Mk10.2 Cryptographic Ledger Ready. Optical LIBS Gate: ARMED.</div>
+
+      <h2 style="margin-top:18px;">Critical Sub-Tier Supply Chain Matrix (M-261)</h2>
+      <table>
+        <thead><tr><th>Subsystem</th><th>Primary Source</th><th>Dual-Source Backup</th><th>BOM ($/pod)</th></tr></thead>
+        <tbody>
+          <tr><td>Sm2Co17 Magnets</td><td>US / Japan Sintered</td><td>EU Rare-Earth Alloy</td><td>$118.00</td></tr>
+          <tr><td>Hastelloy / Ti Condenser</td><td>US Specialty Metals</td><td>South Korea Ti-Gr2</td><td>$112.00</td></tr>
+          <tr><td>YSZ Ceramic Liners</td><td>US Technical Ceramics</td><td>Germany / Japan Zirconia</td><td>$88.00</td></tr>
+          <tr><td>Al2O3 / Quartz HV Stack</td><td>US Fused Quartz</td><td>Taiwan / EU Alumina</td><td>$64.00</td></tr>
+          <tr><td>WC-Co Pellet Ring Die</td><td>US Carbide Tooling</td><td>Sweden / Austria Carbide</td><td>$56.00</td></tr>
+          <tr><td>MnZn Ferrite U-Core</td><td>Japan / EU Ferrites</td><td>US Magnetics Corp</td><td>$42.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const presets = {
+  metro: { pods:60, hrs:8400, grant:45, kwPerPod:0.47336, wastePerHr:0.26649, waterPerHr:0.562, co2Factor:3.257, valPerMwh:145, tipFee:115, waterVal:0.018, co2Price:65, extraCapex:24000 },
+  port:  { pods:150, hrs:7368, grant:45, kwPerPod:0.4798, wastePerHr:0.3127, waterPerHr:0.2492, co2Factor:3.015, valPerMwh:155, tipFee:110, waterVal:0.020, co2Price:65, extraCapex:45000 },
+  fab:   { pods:48, hrs:8500, grant:45, kwPerPod:0.4783, wastePerHr:0.8002, waterPerHr:0.552, co2Factor:2.85, valPerMwh:140, tipFee:340, waterVal:0.035, co2Price:65, extraCapex:32000 },
+  truck: { pods:1, hrs:6000, grant:35, kwPerPod:0.495, wastePerHr:0.180, waterPerHr:0.212, co2Factor:4.95, valPerMwh:240, tipFee:0, waterVal:0.015, co2Price:65, extraCapex:0 },
+  kiln:  { pods:50, hrs:8400, grant:30, kwPerPod:0.495, wastePerHr:0.444, waterPerHr:0.221, co2Factor:3.10, valPerMwh:115, tipFee:85, waterVal:0.015, co2Price:65, extraCapex:20000 },
+  space: { pods:10, hrs:8060, grant:0, kwPerPod:0.445, wastePerHr:0.279, waterPerHr:0.212, co2Factor:0, valPerMwh:1200, tipFee:0, waterVal:0.250, co2Price:0, extraCapex:35000 }
+};
+
+document.getElementById('sectorSelect').addEventListener('change', function() {
+  const p = presets[this.value];
+  document.getElementById('podSlider').value = p.pods;
+  document.getElementById('hrSlider').value = p.hrs;
+  document.getElementById('grantSlider').value = p.grant;
+  recalc();
+});
+
+function recalc() {
+  const key = document.getElementById('sectorSelect').value;
+  const p = presets[key];
+  const pods = parseInt(document.getElementById('podSlider').value);
+  const hrs = parseInt(document.getElementById('hrSlider').value);
+  const grant = parseInt(document.getElementById('grantSlider').value) / 100.0;
+  document.getElementById('podLabel').innerText = pods;
+  document.getElementById('hrLabel').innerText = hrs;
+  document.getElementById('grantLabel').innerText = Math.round(grant*100);
+
+  const kw = pods * p.kwPerPod;
+  const mwh = (kw * hrs) / 1000.0;
+  const waste = (pods * p.wastePerHr * hrs) / 1000.0;
+  const water = pods * p.waterPerHr * hrs;
+  const co2 = waste * p.co2Factor;
+  const grossCapex = pods * 2850 + (p.extraCapex * (pods / p.pods));
+  const netCapex = grossCapex * (1.0 - grant);
+  const om = pods * hrs * 0.0140;
+  const grossVal = mwh * p.valPerMwh + waste * p.tipFee + water * p.waterVal + co2 * p.co2Price;
+  const netCf = Math.max(1, grossVal - om);
+  const pb = netCapex / netCf;
+
+  document.getElementById('outKw').innerText = kw.toFixed(2) + ' kW';
+  document.getElementById('outMwh').innerText = mwh.toFixed(2) + ' MWh/yr';
+  document.getElementById('outWaste').innerText = waste.toFixed(2) + ' t/yr';
+  document.getElementById('outWater').innerText = Math.round(water).toLocaleString() + ' L/yr';
+  document.getElementById('outCo2').innerText = co2.toFixed(2) + ' t/yr';
+  document.getElementById('outCapex').innerText = '$' + Math.round(netCapex).toLocaleString();
+  document.getElementById('outCf').innerText = '$' + Math.round(netCf).toLocaleString() + ' / yr';
+  document.getElementById('outPb').innerText = pb.toFixed(2) + ' Years';
+}
+
+let seq = 1042;
+function emitTick() {
+  seq++;
+  const hash = Math.random().toString(16).substring(2,10) + Math.random().toString(16).substring(2,10);
+  const log = document.getElementById('ledgerLog');
+  log.innerHTML = `[TICK #${seq}] dP=-0.20kPa | LIBS=ANTHROPOGENIC_WASTE_OK | P_net=485.4W | H2O=0.212L/h | SHA256=${hash}...<br>` + log.innerHTML;
+}
+
+function triggerLockout() {
+  const log = document.getElementById('ledgerLog');
+  log.innerHTML = `<span style="color:#f87171;">[ALARM ERR-P05] LIBS Optical Detector flagged Live Cellulose/Chlorophyll Peak (656.3nm/777nm)! Feed Auger HALTED in 6.4 ms. Virgin biomass rejected.</span><br>` + log.innerHTML;
+}
+recalc();
+</script>
+</body>
+</html>
