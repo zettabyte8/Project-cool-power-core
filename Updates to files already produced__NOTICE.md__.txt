@@ -1,0 +1,4 @@
+The copyright holder is Thomas G. Coleman. Contributions require the CLA in
+`CONTRIBUTING-CLA.md`, which grants the holder a perpetual, worldwide, royalty-free,
+sublicensable licence to the contribution, including the right to relicense
+commercially. Contributions without a CLA are not merged.
