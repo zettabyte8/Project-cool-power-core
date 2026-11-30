@@ -1,0 +1,56 @@
+{
+  "system_name": "Cool Power Core (CPC-Mk5.4)",
+  "revision": "Mk5.4",
+  "total_revisions_in_lineage": 25,
+  "verified_equation_range": "M-01 through M-112",
+  "governance_lockout": "ERR-P05 (<10 ms optical LIBS virgin-biomass lockout)",
+  "track_a_data_center_skid": {
+    "pods": 40,
+    "server_coolant_preheat_c": 55.0,
+    "net_ac_kw": 19.1296,
+    "annual_mwh": 167.575,
+    "ewaste_polymers_remediated_t_yr": 90.0528,
+    "distilled_cooling_water_l_yr": 74284.8,
+    "ghg_abatement_t_co2e_yr": 257.29,
+    "capex_usd": 130500.0,
+    "net_cash_flow_usd_yr": 57170.9,
+    "simple_payback_yr": 2.28
+  },
+  "track_b_wwtp_module": {
+    "pods": 25,
+    "feedstock_ratio": "80% dewatered biosolids / 20% screened microplastics",
+    "composite_hhv_mj_kg": 17.44,
+    "net_ac_kw": 11.834,
+    "annual_mwh": 97.0388,
+    "total_waste_remediated_t_yr": 74.21,
+    "microplastics_destroyed_t_yr": 14.842,
+    "sterile_phosphate_ash_t_yr": 8.3115,
+    "distilled_water_l_yr": 43460.0,
+    "ghg_abatement_t_co2e_yr": 157.09,
+    "capex_usd": 85250.0,
+    "net_cash_flow_usd_yr": 32672.56,
+    "simple_payback_yr": 2.61
+  },
+  "math_audit_log": [
+    {
+      "id": "M-109",
+      "result": 19129.6,
+      "unit": "W AC"
+    },
+    {
+      "id": "M-110",
+      "result": 90.0528,
+      "unit": "metric tons/yr"
+    },
+    {
+      "id": "M-111",
+      "result": 17.44,
+      "unit": "MJ/kg"
+    },
+    {
+      "id": "M-112",
+      "result": 14.842,
+      "unit": "metric tons/yr"
+    }
+  ]
+}

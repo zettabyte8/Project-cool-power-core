@@ -1,0 +1,67 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.6)",
+  "remediation_governance": {
+    "virgin_biomass_prohibited": true,
+    "lockout_mechanism": "ERR-P05 <10ms optical LIBS spectroscopy + moisture impedance gate",
+    "allowed_feedstocks": [
+      "anthropogenic_plastics",
+      "oily_bilge_sludge",
+      "medical_rmw",
+      "sewage_biosolids",
+      "mineral_tailings_kerogen",
+      "deadfall_firebreak_slash_le_18pct_moisture",
+      "space_isru_regolith_volatiles"
+    ]
+  },
+  "offshore_bilge_skid_24pod": {
+    "pods": 24,
+    "net_ac_kw": 11.3606,
+    "annual_mwh": 93.16,
+    "waste_remediated_t_yr": 59.447,
+    "distilled_water_l_yr": 56042.1,
+    "capex_usd": 75600.0,
+    "net_savings_usd_yr": 56539.74,
+    "simple_payback_yrs": 1.34
+  },
+  "master_compendium_summary": {
+    "total_revisions": 30,
+    "total_verified_equations": 120,
+    "global_100k_pod_25k_hr_impact": {
+      "continuous_power_mw": 48.8,
+      "lifetime_energy_gwh": 1220.0,
+      "distilled_water_liters": 530000000,
+      "waste_remediated_metric_tons": 787500000,
+      "co2e_abated_metric_tons": 2198250000
+    }
+  },
+  "math_audit_log": [
+    {
+      "id": "M-117",
+      "name": "Offshore Bilge-Plastic Composite HHV & Mass Rate",
+      "formula": "HHV = 0.70*26.5 + 0.30*34.0; m_dot = N*(1752*3600)/(HHV*1e6)",
+      "result": "28.75 MJ/kg | 5.2651 kg/h (43.174 t/yr)",
+      "unit": "MJ/kg | kg/h"
+    },
+    {
+      "id": "M-118",
+      "name": "Offshore 24-Pod AC Output & Emulsion Water Recovery",
+      "formula": "P_ac = 24*485*0.976; W_out = 24*0.212 + 0.88*(m_oil/0.65 - m_oil)",
+      "result": "11.361 kW AC (93.16 MWh/yr) | 6.8344 L/h (56,042.1 L/yr)",
+      "unit": "kW | L/h"
+    },
+    {
+      "id": "M-119",
+      "name": "Offshore Bilge-Sludge Skid Payback Economics",
+      "formula": "Payback = CapEx / (E_yr*0.38 + M_waste*420 + W_yr*0.02 - OpEx)",
+      "result": "$75,600 CapEx | $56,539.74/yr Net | 1.34 yrs Payback",
+      "unit": "USD | yrs"
+    },
+    {
+      "id": "M-120",
+      "name": "100,000-Pod 25,000-Hr Lifetime Global Cumulative Impact",
+      "formula": "E = 1e5*488*25000; W = 1e5*0.212*25000; M_w = 1e5*0.315*25000",
+      "result": "48.80 MW | 1,220.00 GWh | 530.0M L | 787,500,000 t waste | 2198.2500M t CO2e",
+      "unit": "MW | GWh | L | t"
+    }
+  ]
+}

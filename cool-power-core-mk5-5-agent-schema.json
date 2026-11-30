@@ -1,0 +1,60 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.5)",
+  "revision": "Mk5.5",
+  "timestamp_utc": "2026-11-29T21:25:00Z",
+  "remediation_governance": {
+    "mandate": "Pollution, medical waste, and wildfire-hazard remediation only; zero virgin ecosystem harvesting",
+    "lockout_mechanism": "ERR-P05 optical LIBS + capacitive moisture sensor (<10 ms halt if moisture >18% or live chlorophyll/cambium detected)"
+  },
+  "lineage_summary": {
+    "total_revisions": 26,
+    "revision_chain": "Mk0 -> Mk1.0 -> Mk2.0 -> Mk3.0..Mk3.9 -> Mk4.0..Mk4.9 -> Mk5.0 -> Mk5.1 -> Mk5.2 -> Mk5.3 -> Mk5.4 -> Mk5.5",
+    "verified_equations_range": "M-01 through M-116"
+  },
+  "track_a_hospital_rmw_16pod": {
+    "pods": 16,
+    "duty_hours_yr": 8000,
+    "net_ac_kw": 7.57376,
+    "annual_mwh": 60.5901,
+    "rmw_destroyed_tyr": 26.7325,
+    "sterile_water_lyr": 27136.0,
+    "capex_usd": 64100.0,
+    "net_savings_usd_yr": 44709.54,
+    "payback_years": 1.43
+  },
+  "track_b_wildfire_trailer_10pod": {
+    "pods": 10,
+    "duty_hours_yr": 6000,
+    "net_ac_kw": 4.7336,
+    "annual_mwh": 28.4016,
+    "dry_slash_remediated_tyr": 19.71,
+    "ambient_air_scrubbed_m3h": 70.69,
+    "direct_pm25_captured_kgyr": 0.1461,
+    "potable_water_lyr": 12720.0,
+    "capex_usd": 40000.0,
+    "payback_years_standard": 3.11,
+    "payback_years_with_45pct_grant": 1.71
+  },
+  "math_audit_log": [
+    {
+      "id": "M-113",
+      "formula": "P_ac = N * P_dc * eta_inv / 1000",
+      "result": "7.57376 kW AC (60.5901 MWh/yr)"
+    },
+    {
+      "id": "M-114",
+      "formula": "M_rmw = 16 * (1752 / 8388.89) * 8000 / 1000",
+      "result": "26.7325 t/yr; Payback 1.43 yrs"
+    },
+    {
+      "id": "M-115",
+      "formula": "M_wf = 10 * (1752 / 5333.33) * 6000 / 1000",
+      "result": "4.7336 kW AC; 19.710 t/yr slash"
+    },
+    {
+      "id": "M-116",
+      "formula": "M_pm = Q_air * C_pm * eta_cap * t",
+      "result": "0.1461 kg/yr direct PM2.5 + ~315 kg/yr open-burn avoided"
+    }
+  ]
+}

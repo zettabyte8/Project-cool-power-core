@@ -1,0 +1,66 @@
+{
+  "system": "Cool Power Core (CPC-Mk6.0)",
+  "milestone": 34,
+  "revision_lineage": "Mk0 -> Mk6.0",
+  "total_verified_equations": 136,
+  "governance_lockout": {
+    "fault_code": "ERR-P05",
+    "mechanism": "Optical LIBS spectroscopy + moisture impedance gating (<10 ms)",
+    "policy": "Zero virgin timber or intact ecosystem harvesting; anthropogenic waste, sludges, mineral tailings, and exhaust pollutants only"
+  },
+  "track_a_pulp_paper_skid": {
+    "pods": 30,
+    "operating_hours_yr": 8000,
+    "feedstock_blend": "60% de-inking reject fiber sludge (15.2 MJ/kg) + 36% MRF plastic rejects (32.0 MJ/kg) + 4% CaO sorbent",
+    "composite_lhv_mj_kg": 20.64,
+    "net_ac_kw": 14.29,
+    "annual_energy_mwh": 114.31,
+    "annual_waste_remediated_t": 66.31,
+    "annual_inert_filler_t": 9.67,
+    "annual_boiler_water_l": 108480.0,
+    "capex_usd": 104000.0,
+    "annual_net_savings_usd": 25310.22,
+    "simple_payback_yr": 4.11
+  },
+  "track_b_global_100k_pod_25k_hr_benchmark": {
+    "pods": 100000,
+    "lifetime_hours": 25000,
+    "net_power_mw": 48.95,
+    "lifetime_energy_gwh": 1223.75,
+    "lifetime_distilled_water_million_l": 787.5,
+    "lifetime_waste_remediated_kt": 812.5,
+    "lifetime_co2e_abated_mt": 2.38
+  },
+  "equations_m133_m136": {
+    "M-133": {
+      "name": "Pulp & Paper Composite LHV",
+      "value": 20.64,
+      "unit": "MJ/kg"
+    },
+    "M-134": {
+      "name": "30-Pod Skid Net AC & Waste Throughput",
+      "value": {
+        "net_ac_kw": 14.29,
+        "waste_t_yr": 66.31
+      },
+      "unit": "kW AC / metric tons per yr"
+    },
+    "M-135": {
+      "name": "Zero-TDS Boiler Water & Simple Payback",
+      "value": {
+        "water_l_yr": 108480.0,
+        "payback_yr": 4.11
+      },
+      "unit": "L/yr / years"
+    },
+    "M-136": {
+      "name": "100,000-Pod 25,000-Hr Global Impact",
+      "value": {
+        "energy_gwh": 1223.75,
+        "water_ml": 787.5,
+        "waste_kt": 812.5
+      },
+      "unit": "GWh / Million L / kt"
+    }
+  }
+}

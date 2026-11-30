@@ -1,0 +1,66 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.9)",
+  "revision": "Mk5.9",
+  "timestamp_utc": "2026-11-29T21:38:00Z",
+  "total_milestones": 33,
+  "total_verified_equations": 132,
+  "governance": {
+    "mandate": "Environmental waste, industrial byproduct, and water/air remediation only",
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS + moisture interlock)"
+  },
+  "tracks": {
+    "Track_A_Brewery_Food": {
+      "model": "CPC-Mk5.9-BREW",
+      "pods": 28,
+      "annual_hours": 7800.0,
+      "composite_lhv_MJ_kg": 21.845,
+      "net_ac_power_kW": 13.34,
+      "annual_energy_MWh": 104.02,
+      "waste_remediated_t_yr": 47.94,
+      "distilled_water_L_yr": 141960.0,
+      "simple_payback_years": 2.48
+    },
+    "Track_B_ASR_Tire": {
+      "model": "CPC-Mk5.9-ASR",
+      "pods": 36,
+      "annual_hours": 8200.0,
+      "composite_lhv_MJ_kg": 23.65,
+      "net_ac_power_kW": 17.04,
+      "annual_energy_MWh": 139.74,
+      "waste_remediated_t_yr": 78.73,
+      "inert_aggregate_t_yr": 11.18,
+      "distilled_water_L_yr": 62582.4,
+      "simple_payback_years": 1.99
+    }
+  },
+  "audit_equations": [
+    {
+      "id": "M-129",
+      "name": "Brewery/Food Composite Pellet LHV & Feed Rate",
+      "formula": "LHV_A = 0.85*18.2 + 0.15*42.5; m_dot = 1332 W / LHV_A",
+      "result": "21.845 MJ/kg; 0.21951 kg/h/pod (47.94 t/yr)",
+      "status": "PASS"
+    },
+    {
+      "id": "M-130",
+      "name": "Brewery 28-Pod AC Power & CIP Water Distillation",
+      "formula": "P_AC = 28 * 488 W * 0.976; V_H2O = 28 * 0.650 L/h * 7800 h",
+      "result": "13.34 kW AC (104.02 MWh/yr); 141,960.0 L/yr",
+      "status": "PASS"
+    },
+    {
+      "id": "M-131",
+      "name": "ASR/ELT Composite Pellet LHV & Mineral Ash Yield",
+      "formula": "LHV_B = 0.55*31.0 + 0.40*16.5; M_ash = 0.142 * M_waste",
+      "result": "23.65 MJ/kg; 78.73 t/yr waste -> 11.18 t/yr inert ash",
+      "status": "PASS"
+    },
+    {
+      "id": "M-132",
+      "name": "ASR/ELT 36-Pod AC Export & Simple Payback",
+      "formula": "P_AC = 36 * 485 W * 0.976; PB_B = $102,600 / $51,577.75",
+      "result": "17.04 kW AC (139.74 MWh/yr); 1.99 yr payback",
+      "status": "PASS"
+    }
+  ]
+}

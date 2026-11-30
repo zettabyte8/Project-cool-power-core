@@ -1,0 +1,55 @@
+{
+  "schema_version": "5.8.0",
+  "system_name": "Cool Power Core (CPC-Mk5.8)",
+  "total_milestones": 32,
+  "verified_equations_range": "M-01 to M-128",
+  "remediation_governance": {
+    "virgin_biomass_prohibited": true,
+    "lockout_code": "ERR-P05",
+    "lockout_latency_ms": 10
+  },
+  "mk5_8_tracks": {
+    "track_a_textile_microfiber": {
+      "pods": 32,
+      "net_ac_kw": 15.3,
+      "annual_mwh": 114.78,
+      "waste_remediated_t_yr": 62.7939,
+      "distilled_water_l_yr": 147264.0,
+      "payback_years": 1.58
+    },
+    "track_b_oilfield_flare_brine": {
+      "pods": 18,
+      "net_ac_kw": 8.7,
+      "annual_mwh": 73.05,
+      "flare_gas_eliminated_t_yr": 20.1657,
+      "distilled_water_l_yr": 108138.2,
+      "payback_years": 1.12
+    }
+  },
+  "equations_mk5_8": [
+    {
+      "id": "M-125",
+      "name": "Textile Feed Rate",
+      "value": 8.3725,
+      "unit": "kg/h"
+    },
+    {
+      "id": "M-126",
+      "name": "Textile Water Yield",
+      "value": 147264.0,
+      "unit": "L/yr"
+    },
+    {
+      "id": "M-127",
+      "name": "Flare Gas Mass Eliminated",
+      "value": 20.1657,
+      "unit": "t/yr"
+    },
+    {
+      "id": "M-128",
+      "name": "Oilfield Brine Distillate",
+      "value": 108138.2,
+      "unit": "L/yr"
+    }
+  ]
+}

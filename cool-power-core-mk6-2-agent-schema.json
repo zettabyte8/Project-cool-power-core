@@ -1,0 +1,53 @@
+{
+  "system": "Cool Power Core (CPC-Mk6.2)",
+  "revision": "Mk6.2",
+  "milestone_count": 36,
+  "verified_equations": "M-01 through M-144",
+  "governance": {
+    "remediation_only": true,
+    "virgin_biomass_lockout": "ERR-P05 (<10 ms optical LIBS + moisture gate)",
+    "exhaust_backpressure_kPa": -0.2
+  },
+  "deployments": {
+    "track_a_pharma_api_skid": {
+      "pods": 20,
+      "waste_remediated_t_yr": 39.39,
+      "net_ac_kw": 9.526,
+      "annual_mwh": 76.21,
+      "distilled_water_l_yr": 56320.0,
+      "payback_yr": 1.09
+    },
+    "track_b_rail_shunter_hybrid": {
+      "pods": 8,
+      "waste_remediated_t_yr": 5.98,
+      "net_dc_kw": 3.96,
+      "annual_mwh": 25.74,
+      "diesel_saved_l_yr": 9620.0,
+      "distilled_water_l_yr": 11024.0,
+      "co2e_abated_t_yr": 142.76,
+      "grant_adjusted_payback_yr": 0.68
+    }
+  },
+  "audit_equations": [
+    {
+      "id": "M-141",
+      "value": 4.9237,
+      "unit": "kg/h"
+    },
+    {
+      "id": "M-142",
+      "value": 1.089,
+      "unit": "years"
+    },
+    {
+      "id": "M-143",
+      "value": 9620.0,
+      "unit": "L/yr"
+    },
+    {
+      "id": "M-144",
+      "value": 0.6837,
+      "unit": "years"
+    }
+  ]
+}

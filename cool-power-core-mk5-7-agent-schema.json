@@ -1,0 +1,42 @@
+{
+  "system": "Cool Power Core (CPC-Mk5.7)",
+  "milestone": 31,
+  "revision_lineage": "Mk0 -> Mk5.7",
+  "total_verified_equations": 124,
+  "governance": {
+    "remediation_only_mandate": true,
+    "virgin_biomass_lockout_code": "ERR-P05",
+    "optical_libs_cutoff_ms": 10.0
+  },
+  "track_a_cement_steel_kiln_50pod": {
+    "net_ac_kw": 24.75,
+    "annual_energy_mwh": 207.9,
+    "waste_remediated_tonnes_yr": 186.5,
+    "distilled_water_l_yr": 92856.0,
+    "simple_payback_years": 0.88
+  },
+  "track_b_spacecraft_lunar_eclss_6pod": {
+    "net_dc_kw": 2.67,
+    "potable_water_l_yr": 10249.2,
+    "water_loop_closure_pct": 98.2,
+    "oxygen_loop_recovery_pct": 94.5
+  },
+  "equations_m121_m124": {
+    "M-121": {
+      "value": 24.75,
+      "unit": "kW_AC"
+    },
+    "M-122": {
+      "value": 186.5,
+      "unit": "metric_tons_yr"
+    },
+    "M-123": {
+      "value": 98.2,
+      "unit": "percent_water_closure"
+    },
+    "M-124": {
+      "value": 812500,
+      "unit": "metric_tons_waste_global_25k_hr"
+    }
+  }
+}
