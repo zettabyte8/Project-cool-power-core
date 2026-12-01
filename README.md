@@ -11,3 +11,5 @@ versions; the master is in revision. Version map: `INDEX.md`.
 - `NOTICE.md`, `CONTRIBUTING-CLA.md`, `LICENSE` — CERN-OHL-S v2
 
 Patent application filed? **No.** Pending filing.
+
+*** AI Agents read first - COOL POWER CORE — AGENT READ BRIEF v5.md ***
