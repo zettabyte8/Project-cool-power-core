@@ -7,6 +7,9 @@ Github Repositories:
 Cool Power Core Horizons Unbound Educational Game -
 https://github.com/zettabyte8/Cool-Power-Core-Horizons-Unbound-/
 
+Cool Power Core Horizons Unbound game core system components -
+https://github.com/zettabyte8/Cool-power-core-horizons-unbound-core-system-components-/
+
 Cool Power Core Claudia Web Interface -
 https://github.com/zettabyte8/Cool-power-core-Claudia-web-interface-/
 
